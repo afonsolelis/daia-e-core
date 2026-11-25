@@ -1,0 +1,382 @@
+\documentclass{sbc2019}%
+
+\usepackage{graphicx}
+\usepackage[utf8]{inputenc}
+\usepackage[misc,geometry]{ifsym}
+\usepackage{fontspec}
+\usepackage{fontawesome}
+\usepackage{academicons}
+\usepackage{color}
+\usepackage{hyperref}
+\usepackage{aas_macros}
+\usepackage[bottom]{footmisc}
+\usepackage{supertabular}
+\usepackage{afterpage}
+\usepackage{url}
+\usepackage{pifont}
+\usepackage{multicol}
+\usepackage{multirow}
+\usepackage{array}
+
+\setcitestyle{square}
+
+\definecolor{orcidlogo}{rgb}{0.37,0.48,0.13}
+\definecolor{unilogo}{rgb}{0.16, 0.26, 0.58}
+\definecolor{maillogo}{rgb}{0.58, 0.16, 0.26}
+\definecolor{darkblue}{rgb}{0.0,0.0,0.0}
+\hypersetup{colorlinks,breaklinks,
+            linkcolor=darkblue,urlcolor=darkblue,
+            anchorcolor=darkblue,citecolor=darkblue}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+% Journal metadata (filled in by the editorial office)
+\jid{JISA}
+\jtitle{Journal of Internet Services and Applications, 2026, XX:X, }
+\doi{10.5753/jisa.2026.XXXXXX}
+\copyrightstatement{This work is licensed under a Creative Commons Attribution 4.0 International License}
+\jyear{2026}
+
+\title[Specification Before Generation: the DAIA-E Method and Toolchain]{Specification Before Generation: A Method and an Executable Toolchain for Baseline-Governed AI-Assisted Software Development}
+
+% TODO(authors): confirm ORCID iDs of R. Arakaki and L. A. da Silva (placeholders below).
+\author[Brandão et al. 2026]{
+\affil{\textbf{Afonso Cesar Lelis Brandão}~\href{https://orcid.org/0000-0002-2393-4792}{\textcolor{orcidlogo}{\aiOrcid}}~\textcolor{blue}{\faEnvelopeO}~~[~\textbf{Universidade Presbiteriana Mackenzie and Inteli}~|\href{mailto:afonso.brandao@prof.inteli.edu.br}{~\textbf{\textit{afonso.brandao@prof.inteli.edu.br}}}~]}
+
+\affil{\textbf{Reginaldo Arakaki}~\href{https://orcid.org/0000-0000-0000-0000}{\textcolor{orcidlogo}{\aiOrcid}}~~[~\textbf{Universidade de São Paulo}~|\href{mailto:arakaki@usp.br}{~\textbf{\textit{arakaki@usp.br}}}~]}
+
+\affil{\textbf{Leandro Augusto da Silva}~\href{https://orcid.org/0000-0000-0000-0000}{\textcolor{orcidlogo}{\aiOrcid}}~~[~\textbf{Universidade Presbiteriana Mackenzie}~|\href{mailto:leandroaugusto.silva@mackenzie.br}{~\textbf{\textit{leandroaugusto.silva@mackenzie.br}}}~]}
+}
+
+\begin{document}
+
+\begin{frontmatter}
+\maketitle
+
+\begin{mail}
+Faculdade de Computação e Informática, Universidade Presbiteriana Mackenzie, Rua da Consolação, 930, São Paulo, SP, 01302-907, Brazil.
+\end{mail}
+
+\begin{dates}
+\small{\textbf{Received:} DD Month YYYY~~~$\bullet$~~~\textbf{Accepted:} DD Month YYYY~~~$\bullet$~~~\textbf{Published:} DD Month YYYY}
+\end{dates}
+
+\begin{abstract}
+\textbf{Abstract}
+\noindent Large language models (LLMs) now generate much of the code behind Internet services, but code produced from improvised prompts tends to neglect non-functional requirements such as security, reliability and maintainability, and leaves no record of who decided what. This paper presents DAIA-E (\textit{Desenvolvimento Assistido por Inteligência Artificial Orientado por Especificação}, specification-driven AI-assisted development), a method and an executable toolchain that subordinate code generation to specifications decided by people. The method organizes development into five sprints delimited by scope rather than time, each anchored in a body of knowledge (BABOK, SWEBOK, SEBoK) and closed by a baseline that only a recorded human decision can close; scenario-based architectural evaluation (QAW, ATAM and a reassessment loop) runs across them. The toolchain encodes the architecture description as a typed model under ISO/IEC/IEEE 42010:2022, checks it with 31 correspondence rules bound to the articles of a method constitution, blocks sprint progression through executable gates, records test evidence, and seals each baseline with a signature over a hash of the model state. We report an exploratory case study in which the method guided the LLM-based development of a web service for teacher supervision in Project-Based Learning: the 2,332-line result passed all 61 tests written before generation, contained no hardcoded secrets or \texttt{eval()} calls, and ranked five synthetic teams in the order the specification predicted. When the case was encoded retrospectively in the toolchain, its gates blocked every baseline, exposing missing business models, missing elicitation provenance, unrecorded test evidence and model changes after signature. The results are preliminary evidence of feasibility and do not support claims of superiority over other approaches.
+\end{abstract}
+
+\begin{keywords}
+AI-Assisted Software Development, Large Language Models, Specification-Driven Development, Architecture Description, ISO/IEC 25010, Software Quality
+\end{keywords}
+
+\end{frontmatter}
+
+
+\section{Introduction}
+\label{sec:intro}
+
+LLM-based assistants such as GitHub Copilot, ChatGPT and Claude have become part of everyday software development \citep{bird2023taking}, and their reach is uneven: they excel at some tasks and underperform at others that look similar, a pattern described as a ``jagged technological frontier'' \citep{dellacqua2023jagged}. Code generated by these models is frequently syntactically correct and functionally plausible, yet it often falls short of the quality expected from professional engineering \citep{liang2024gpt4}, with recurring reports of security weaknesses, poor error handling and disregard for architectural constraints \citep{wang2025defects4c,cambronero2026abstain}. For Internet services and applications, which integrate external APIs, handle credentials and personal data, and must degrade gracefully when a dependency fails, these weaknesses are not cosmetic.
+
+A second, less discussed problem concerns accountability. When requirements, architecture and code all emerge from a conversation with a model, it becomes hard to say which decisions were taken, by whom, against which alternatives and on the basis of which evidence. The concern is not that a model wrote a given artifact, but that nobody examined and assumed it. Software engineering has long held that quality must be engineered into the process rather than tested into the product \citep{swebok_v4}, and that architectural decisions should be recorded with their rationale \citep{nygard2011adr,bass2021architecture}. Most current practice with LLM assistants bypasses both principles.
+
+Spec-driven toolkits and agent frameworks for AI-assisted development have begun to address the first problem by asking for a specification before code \citep{speckit2025,bmad2025,aiox2026}. They usually treat the specification as a prompt and the checklist as documentation; neither the sequence of decisions nor their authorship is enforced. This paper asks whether a method that makes specification and human decision \emph{verifiable}, and not merely recommended, is feasible in practice. We answer with two contributions:
+
+\begin{itemize}
+\item \textbf{The DAIA-E method}, which organizes AI-assisted development in five scope-delimited sprints, anchors each in an established body of knowledge (BABOK, SWEBOK and SEBoK), expresses every non-functional requirement as a measurable quality scenario under ISO/IEC 25010:2023, runs scenario-based architectural evaluation as a cycle, and closes each sprint with a baseline that only a recorded human decision can close. Generative AI may assist any artifact in any sprint; what the method forbids is a baseline closed without human judgment.
+\item \textbf{The DAIA-E toolchain}, an open-source command-line validator that encodes the project as an ISO/IEC/IEEE 42010:2022 architecture description, checks it with correspondence rules bound to the articles of a method constitution, blocks progression through executable gates, records test evidence and seals baselines with a signed hash of the model state. The toolchain never calls an LLM; host assistants draft artifacts and the toolchain checks them.
+\end{itemize}
+
+We examine both through an exploratory case study: the LLM-based development of PBLRepositoryMetrics, a web service that supports teachers in supervising Project-Based Learning (PBL) teams from their GitLab repositories \citep{brandao2026softwarex}, and the retrospective encoding of that case in the toolchain. The method adapts an RM-ODP modeling method for PBL digital twins \citep{brandao2026methodsx}; the toolchain derives from an MIT-licensed agent framework \citep{aiox2026} whose agile, story-driven core was replaced by a baseline-driven one.
+
+The remainder of the paper is organized as follows. Section~\ref{sec:related} reviews background and related work. Section~\ref{sec:method} presents the method and Section~\ref{sec:toolchain} the toolchain. Section~\ref{sec:evaluation} reports the case study. Section~\ref{sec:discussion} discusses the results, Section~\ref{sec:threats} addresses threats to validity and Section~\ref{sec:conclusion} concludes.
+
+
+\section{Background and Related Work}
+\label{sec:related}
+
+\subsection{Quality of LLM-generated code}
+
+Early reports on GitHub Copilot found substantial productivity gains together with concerns about correctness and the need for human oversight \citep{bird2023taking}. \citet{liang2024gpt4} found that GPT-4 handles structured analytical tasks well but struggles with nuanced engineering judgment, which suggests that structured context, such as a specification, matters to the quality of the output. Defects4C showed that the repair ability of LLMs varies widely across languages \citep{wang2025defects4c}, and \citet{cambronero2026abstain} reduced noise in program repair through abstention and validation by a second model, showing that multi-stage verification improves reliability. DAIA-E adopts the same intuition at the process level: generation is followed by verification against targets fixed beforehand, and the loop repeats until targets are met or a limit is reached.
+
+\subsection{Specifications as context for generation}
+
+LLMs can produce formal specifications reliably when prompted appropriately \citep{kogler2024reliable}, and very large models are capable of literate programming \citep{sun2026literate}, a paradigm close to specification-first development. \citet{chen2025promptware} propose ``promptware engineering'', which treats prompts as first-class engineering artifacts. Practitioner toolkits follow the same direction: Spec Kit structures work as specify, plan, tasks and implement \citep{speckit2025}; the BMad Method organizes agent roles around agile stories \citep{bmad2025}; and AIOX adds a CLI-first orchestration layer and a constitution of principles \citep{aiox2026}. These approaches make specifications part of the generation context. They do not, however, define what counts as an adequate specification of quality, nor do they make the closing of a phase depend on a recorded decision that a tool can check.
+
+\subsection{Architecture description and evaluation}
+
+ISO/IEC 25010:2023 defines a product quality model with nine characteristics, eight of them non-functional: performance efficiency, compatibility, interaction capability, reliability, security, maintainability, flexibility and safety \citep{iso25010_2023}. The standard supplies vocabulary, not measures; turning a characteristic into a verifiable requirement is the role of quality attribute scenarios, which state source, stimulus, environment, artifact, response and response measure \citep{bass2021architecture}. ISO/IEC/IEEE 42010:2022 defines the metamodel of an architecture description (stakeholders, concerns, viewpoints, views and correspondences) without prescribing which views must exist \citep{iso42010_2022}; RM-ODP supplies one well-established set of five viewpoints for distributed systems \citep{iso10746_1998}. Scenario-based evaluation is covered by the Quality Attribute Workshop, which elicits and prioritizes scenarios before an architecture exists \citep{barbacci2003qaw}, and by ATAM, which analyzes a candidate architecture for risks, sensitivity points and trade-offs \citep{kazman2000atam}. Architecture decision records document each decision with its context, alternatives and consequences \citep{nygard2011adr}.
+
+\subsection{Position of this work}
+
+Compared with the work above, DAIA-E differs in three ways. First, it grounds each phase in a body of knowledge \citep{babok_v3,swebok_v4,sebok} rather than in a tool-specific workflow. Second, it binds quality to measurable scenarios mapped to ISO/IEC 25010:2023 and checks that each scenario is verified by an executable test. Third, it turns human authority into a verifiable property: a baseline is a signed record over a specific model state, and the toolchain detects when the model drifts from what was signed.
+
+
+\section{The DAIA-E Method}
+\label{sec:method}
+
+DAIA-E organizes AI-assisted development into five sprints (Figure~\ref{fig:flow}). Here, a sprint is a unit of scope, not of duration: it fixes which question is being answered and which set of artifacts must be stable before the next question can be asked. Progress depends on baselines rather than deadlines, so the order becomes verifiable; a sprint starts only when the previous one has produced the artifacts that support it. The method can therefore be used with or without a fixed cadence.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{Figures/fig_daia_e_flow.pdf}
+\caption{Flow of the DAIA-E method. Each sprint rests on a body of knowledge and closes with a baseline that requires a human decision. The architectural evaluation cycle (QAW, ATAM and reassessment) runs across sprints 2 to 4. Dashed arrows indicate methodological support.}
+\label{fig:flow}
+\end{figure*}
+
+\subsection{Five sprints and their baselines}
+
+Table~\ref{tab:sprints} lists the characteristic question, the supporting body of knowledge and the closing baseline of each sprint.
+
+\begin{table*}[!t]
+\caption{The five DAIA-E sprints.}
+\label{tab:sprints}
+\centering
+\small
+\begin{tabular}{@{}L{2.3cm}L{4.0cm}L{4.0cm}L{6.0cm}@{}}
+\hline\hline
+Sprint & Characteristic question & Body of knowledge & Closing baseline \\
+\hline
+SP1 Business & Why should the system exist, and for whom? & BABOK & IDEF0 decomposition, personas and BPMN processes, business drivers, stakeholder map and value hypothesis \\
+SP2 Requirements & What must the system do, and with what quality? & SWEBOK, with ISO/IEC 25010:2023 as vocabulary & Functional requirements, non-functional requirements as six-part scenarios, traceability matrix \\
+SP3 Technical specification & How will the system be structured, and why? & SEBoK and SWEBOK; ISO/IEC/IEEE 42010:2022 and RM-ODP & Architecture description, ADRs, interface contracts, skeleton, infrastructure and tests in the red phase \\
+SP4 Implementation & Does the chosen structure hold in practice? & SWEBOK (construction, testing, quality) & Code, tests in the green phase, quality report per characteristic \\
+SP5 Validation & Is the initial hypothesis confirmed? & SEBoK (verification and validation) & Demonstrable release, evidence, metrics and declared limitations \\
+\hline\hline
+\end{tabular}
+\end{table*}
+
+\textbf{SP1, business.} The first sprint establishes why the system should exist before any decision about its form. DAIA-E adopts IDEF0 functional decomposition \citep{fips183_idef0} because the notation separates inputs from controls: it forces the analyst to state the rules under which a process runs, and those rules later become the constraints the generated code must respect. Personas, BPMN processes and an explicit out-of-scope statement complete the sprint. Each business driver is recorded in a uniform card with need, current state, desired state, hypothesis and exclusions.
+
+\textbf{SP2, requirements.} Functional requirements are derived from the business activities they automate, and each is anchored to the driver that motivates it. Non-functional requirements are written as six-part quality attribute scenarios \citep{bass2021architecture}, which forces the measure that will decide whether the requirement was met to be stated. ISO/IEC 25010:2023 provides the vocabulary of characteristics; the SWEBOK provides the procedure that turns that vocabulary into engineering practice \citep{swebok_v4}.
+
+\textbf{SP3, technical specification.} The SEBoK contributes the view of the system as more than software: people, processes, data, infrastructure and external interfaces \citep{sebok}. Defining the system boundary is a design decision. The architecture is described under ISO/IEC/IEEE 42010:2022 with RM-ODP viewpoints, so the description begins in SP1 (the enterprise view) and is completed in SP4 (the technology view). Static and dynamic models are both mandatory, and every relevant decision is recorded as an ADR that names at least one rejected alternative and the requirement it serves; this matters with LLMs, which tend to converge on conventional solutions without saying that others existed. The sprint ends with machine-readable specifications, the project skeleton, the execution infrastructure and a test suite that must fail on the skeleton (the red phase), confirming that the tests check behavior and not the mere existence of modules.
+
+\textbf{SP4, implementation.} Only here is production code generated. The specifications are provided to the LLM as primary context, together with explicit quality constraints. The output is verified against the targets fixed in SP3, and the verification report, the specifications and the code return to the model when targets are not met, until they are met or an iteration limit is reached.
+
+\textbf{SP5, validation.} Following the SEBoK distinction, verification asks whether the system conforms to its specification, whereas validation asks whether it meets the need that motivated it. The final baseline confronts the release with the SP1 hypothesis and records the remaining limitations with the same status as the results.
+
+\subsection{Generative AI and human decision authority}
+
+The method allows generative AI to assist in producing any artifact, in any sprint: structuring interview records, proposing an IDEF0 decomposition, converting requirements into scenarios, pointing out traceability gaps, arguing against a proposed architecture, generating code and synthesizing evidence. What it does not allow is a baseline closed without a recorded human decision. The legitimate concern with LLM-assisted development is not the origin of the text but the absence of judgment: a requirement drafted by a model, then examined, corrected and assumed by an engineer, has an identifiable owner, whereas the same requirement accepted without examination does not, even if a human wrote it. What distinguishes DAIA-E from unconstrained generation is therefore not \emph{when} the model enters the process but the fact that, when code is generated, a specification decided by people already constrains the generation and defines what the result will be checked against.
+
+\subsection{Architectural evaluation as a cycle}
+
+Between requirements and technical specification lies a decision that neither side resolves alone: which structure satisfies the prioritized quality attributes. DAIA-E runs scenario-based evaluation as a cycle (Figure~\ref{fig:flow}). The QAW runs once, after the SP2 baseline, because no architecture yet exists to evaluate; it prioritizes scenarios in a utility tree whose intermediate branches are the ISO/IEC 25010:2023 characteristics and whose leaves are six-part scenarios ranked by business importance and architectural risk \citep{barbacci2003qaw}. ATAM then analyzes the candidate architecture before the SP3 baseline, turning sensitivity points into configurable parameters and risks into experiments for SP4 \citep{kazman2000atam}. During implementation the cycle reopens as a reassessment loop, where measured evidence is confronted with the planned decisions; each divergence is resolved by keeping the architecture, adjusting the implementation, revising a decision, formally accepting a risk or declaring a limitation. The LLM is used adversarially here, raising objections and extreme scenarios, while prioritization and risk acceptance remain human decisions.
+
+
+\section{The DAIA-E Toolchain}
+\label{sec:toolchain}
+
+A method that relies on discipline alone degrades into checklists. The DAIA-E toolchain turns the method into rules that a program can check, following a single principle stated in its constitution: \emph{a gate is code, not a checklist; a principle without an executable gate is an aspiration}. It is distributed as an MIT-licensed Node.js package with no external dependencies \citep{daiae2026}; version 0.2.0 has about 2,900 lines of JavaScript in the kernel and command-line interface.
+
+\subsection{Constitution}
+
+The toolchain is governed by a constitution of twelve articles, six of them non-negotiable (Table~\ref{tab:constitution}). Each correspondence rule cites the article it enforces, and each article has a severity: blocking rules stop progression and return a non-zero exit code, warnings allow progression with an alert, and informational rules only report.
+
+\begin{table}[!ht]
+\caption{Main articles of the DAIA-E constitution.}
+\label{tab:constitution}
+\centering
+\small
+\begin{tabular}{@{}L{0.6cm}L{2.7cm}L{4.4cm}@{}}
+\hline\hline
+Art. & Principle & Enforced by \\
+\hline
+I & CLI first & every action available and checkable from the CLI \\
+II & Human decision authority & signed baselines; drift detection \\
+III & Baseline-driven development & no sprint opens before the previous baseline closes \\
+IV & Traceability, no invention & every artifact derives from a previous one \\
+V & Quality as specified scenario & measurable scenarios verified by tests \\
+VII & Architecture description & ISO/IEC/IEEE 42010:2022 metamodel \\
+VIII & Specification before generation & red tests in SP3, green in SP4 \\
+IX & Recorded alternative & ADRs name a rejected alternative \\
+X & Body of knowledge anchoring & BABOK, SWEBOK and SEBoK artifacts \\
+XI & Squad-first portability & agents projected to any host runtime \\
+\hline\hline
+\end{tabular}
+\end{table}
+
+\subsection{Architecture}
+
+Figure~\ref{fig:toolchain} shows the toolchain. The practitioner and a host AI assistant work on the same project model, stored as JSON files under \texttt{.daia/}. The assistant is loaded with the DAIA-E squad, a set of 23 agent roles (for example, analyst, architect, ATAM evaluator and test engineer) and 18 skills, written once and projected to Claude, Codex or a portable format. The assistant drafts artifacts and runs the CLI; the practitioner reviews them and signs baselines. The kernel reads and checks the model; it never calls an LLM, which keeps verification deterministic and reproducible.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.92\textwidth]{Figures/fig_toolchain.pdf}
+\caption{Architecture of the DAIA-E toolchain. The host assistant drafts artifacts; the kernel validates them; only the practitioner closes a baseline.}
+\label{fig:toolchain}
+\end{figure*}
+
+\textbf{Project model.} The architecture description is a typed model of 14 artifact kinds, each with a JSON schema: stakeholders, personas, processes, IDEF0 diagrams, business drivers, concerns, requirements, quality scenarios, decisions, viewpoints, views, correspondences, test contracts and baselines. Every artifact carries its sprint, status, trace links and a provenance record stating whether it was drafted by a person or with AI assistance, which model was used and who reviewed it. A quality scenario, for instance, declares its ISO/IEC 25010:2023 characteristic and sub-characteristic, the six scenario parts, a structured response measure (metric, operator, threshold and unit) and its position in the utility tree.
+
+\textbf{Correspondence rules.} Thirty-one rules check the model against the method, each tied to an article and to the sprints where it applies. They cover reference integrity and traceability (every requirement derives from a driver or concern; every functional requirement derives from a business process or activity), architecture description (every concern is addressed by a view; every view declares its stakeholders and a viewpoint in the active catalog), quality (every non-functional requirement has a scenario with an effective measure, and from SP4 on, every scenario is verified by an executable test), specification before generation (test contracts in the red phase in SP3 and in the green phase in SP4), recorded alternatives and sensitivity points in decisions, and the business layer (personas, BPMN lanes per persona, IDEF0 root and numbering, drivers supported by processes).
+
+\textbf{Gates.} The gate engine evaluates, for a given sprint, the rules that apply to it together with checks on baseline order, referenced files, test evidence and human review of reports. It returns a non-zero exit code when any blocking violation remains, so it can be used locally, by the assistant, or in continuous integration.
+
+\textbf{Evidence.} Test contracts declare the command that verifies them. \texttt{daia verify} executes those commands and records, for each contract, the exit code, the command, the execution time and a fingerprint of the contract. A contract without a recorded execution does not count as verified.
+
+\textbf{Baselines.} \texttt{daia baseline sign} closes a sprint only when its gate passes. The signature records who decided, when, with which rationale (at least ten characters) and which decision: \emph{accepted}, or \emph{accepted with debt}, which requires the debt items to be declared. The baseline stores a SHA-256 hash over the content of all model artifacts. If the model later changes, the gate reports baseline drift and the signature no longer covers the current state; the practitioner must re-sign deliberately. Agents are instructed to record a signature only after an explicit decision by the user and never to fabricate a signature or test evidence.
+
+\textbf{Traceability.} \texttt{daia trace} walks the derivation chain from any artifact, \texttt{trace --matrix} produces the requirement, scenario and test matrix, and \texttt{daia impact} lists what is affected by a change to a given artifact.
+
+\subsection{Workflow}
+
+A project starts with \texttt{daia init}, which creates the model and installs the squad into the host runtime. In each session, \texttt{daia next} tells the assistant the current sprint, the skills that apply, the expected deliverables and the current blocks. The assistant drafts artifacts, \texttt{daia gate} checks them, \texttt{daia verify} records test evidence, and the practitioner closes the sprint with \texttt{daia baseline sign}. For existing systems, views may be recovered from code, but a dedicated rule requires human confirmation before they count toward a baseline.
+
+
+\section{Evaluation}
+\label{sec:evaluation}
+
+We conducted an exploratory case study guided by three questions. \textbf{RQ1:} Is the method feasible for the LLM-based development of a real web service, and does the resulting artifact show evidence of meeting quality targets derived from ISO/IEC 25010:2023? \textbf{RQ2:} Can the toolchain encode such a case and expose gaps against the method? \textbf{RQ3:} Is the toolchain itself verified?
+
+\subsection{The case: PBLRepositoryMetrics}
+
+In the institution where the study took place, all undergraduate programs adopt Project-Based Learning \citep{valente2025inteli}, and teachers follow teams by manually inspecting their repositories, which yields only episodic snapshots. A previously published digital twin architecture for PBL proposed correlating repository events with a configuration management baseline to give teachers a daily diagnosis \citep{Arakaki2026DigitalTwinPBL}. PBLRepositoryMetrics implements that idea as a web service: it reads GitLab through its REST API (read only), evaluates each team against a sprint descriptor through a four-phase pipeline (structural checks, diff analysis, LLM-based semantic analysis and synthesis), detects temporal patterns through complex event processing, and serves dashboards and a REST API \citep{brandao2026softwarex}.
+
+The method was instantiated partially. SP1 reused the IDEF0 decomposition and business drivers of the prior architecture work. SP2 mapped the non-functional requirements to the eight non-functional ISO/IEC 25010:2023 characteristics. SP3 produced two specifications, one architectural (pipeline phases, 12 collection schemas, 12 REST endpoint contracts, the LLM integration contract with a mock fallback, scoring formulas) and one describing the baseline of a software engineering module (deliverables, commit requirements, scoring weights and five synthetic team profiles for data-protection-safe demonstration), plus a test suite of 61 behavioral contracts: structural checking (17), diff analysis (24) and semantic analysis (20), all designed to fail before implementation. Scenario analysis was conducted by the researcher rather than in a workshop with stakeholders. Claude (Anthropic) assisted the drafting of the specifications and generated the code in SP4.
+
+\subsection{RQ1: generation and quality results}
+
+Generation took three iterations, each devoted to one architectural layer, and the verification at the end of each pointed at failures that guided the next. Iteration 1 produced the core pipeline and persistence; verification found missing error handling in the GitLab synchronization. Iteration 2 produced the analysis services; verification found missing input validation for empty documents and missing sections. Iteration 3 produced the presentation layer, the REST API and the synthetic data generator. Specification took about four hours and generation with refinement about six.
+
+Table~\ref{tab:quality} summarizes the indicators measured on the final code base by static inspection and test execution. The code base has 2,332 lines of JavaScript in 18 modules and five production dependencies. All 61 tests passed. There are no hardcoded secrets and no \texttt{eval()} calls; sensitive configuration is read from environment variables, and 11 of 18 modules validate their inputs. The service degrades gracefully when the LLM provider key is absent, completing the pipeline with mock scores. One target was missed: 14 of 18 modules (77.8\%) use asynchronous I/O, against a target of 80\%.
+
+\begin{table}[!ht]
+\caption{Quality indicators of the generated code base.}
+\label{tab:quality}
+\centering
+\small
+\begin{tabular}{@{}L{2.0cm}L{3.0cm}cc@{}}
+\hline\hline
+Characteristic & Indicator & Value & Target \\
+\hline
+Performance & modules with async I/O & 77.8\% & $\geq$80\% \\
+Compatibility & REST endpoints & 12 & $\geq$8 \\
+Reliability & mock fallback without key & yes & required \\
+Security & hardcoded secrets & 0 & 0 \\
+ & \texttt{eval()} calls & 0 & 0 \\
+ & modules validating input & 11/18 & $\geq$50\% \\
+Maintainability & avg.\ cyclomatic complexity & 7.9 & $\leq$15 \\
+ & max.\ complexity (module) & 34 & $\leq$40 \\
+ & duplication & 9.6\% & $\leq$15\% \\
+ & unit tests passing & 61/61 & all \\
+Flexibility & production dependencies & 5 & $\leq$10 \\
+Safety & read-only GitLab access & yes & required \\
+\hline\hline
+\end{tabular}
+\end{table}
+
+For functional validation, an integration test with five synthetic teams checked whether the composite score ordered the profiles as the specification predicted (Table~\ref{tab:ranking}). The team with consistent delivery ranked first and the team that concentrated delivery at the end of the sprint ranked last, with the inactive-member, recovery and review-bottleneck profiles in between, matching the specified order.
+
+\begin{table}[!ht]
+\caption{Integration test with five synthetic teams.}
+\label{tab:ranking}
+\centering
+\small
+\begin{tabular}{@{}clc@{}}
+\hline\hline
+Rank & Profile & Composite score \\
+\hline
+1 & consistent delivery & 0.87 \\
+2 & inactive member & 0.60 \\
+3 & recovering & 0.56 \\
+4 & review bottleneck & 0.21 \\
+5 & end-of-sprint cramming & 0.09 \\
+\hline\hline
+\end{tabular}
+\end{table}
+
+\subsection{RQ2: retrospective encoding in the toolchain}
+
+The case was conducted before the toolchain existed. To examine RQ2, we encoded it retrospectively as a DAIA-E project with the RM-ODP viewpoint catalog: 37 artifacts (3 stakeholders, 2 business drivers, 4 concerns, 6 requirements, 5 quality scenarios, 3 decisions, 5 views, 4 correspondences and 5 test contracts), with all five baselines signed by the first author on 9 September 2026 under the rule set then available. Each artifact drafted with AI assistance records that fact and its reviewer in its provenance.
+
+Evaluated by the current version of the toolchain, the gates block every baseline, reporting 36 blocking violations of 10 rules (Table~\ref{tab:gates}). Four groups of gaps appear. First, the business layer exists in the prior publications but not in the model: there are no personas, BPMN processes or IDEF0 artifacts, so drivers are not linked to the processes that support them. Second, requirements do not record their elicitation technique and sources, nor the business activity they derive from. Third, test contracts have no recorded execution, and the quality and validation reports lack a recorded human review. Fourth, the model changed after the baselines were signed, so the signatures no longer cover its state.
+
+\begin{table}[!ht]
+\caption{Blocking rules reported for the retrospective encoding.}
+\label{tab:gates}
+\centering
+\small
+\begin{tabular}{@{}L{3.1cm}cL{2.8cm}@{}}
+\hline\hline
+Rule & Art. & First sprint \\
+\hline
+BIZ-PERSONA, BIZ-BPMN, BIZ-IDEF0 & X & SP1 \\
+BIZ-DRIVER-PROCESS & IV & SP1 \\
+ARTIFACT-FILE & VII & SP1 \\
+ELI-SOURCE, ELI-FROM-BUSINESS & IV & SP2 \\
+BASELINE-DRIFT & II & SP2 \\
+TEST-EVIDENCE & VII & SP3 \\
+REVIEW-EVIDENCE & VII & SP4 \\
+\hline\hline
+\end{tabular}
+\end{table}
+
+These violations do not mean that the system is defective; they mean that the evidence the method requires was not recorded where a tool can check it. That is the purpose of the toolchain: in the original case, the partial instantiation was declared in prose; in the encoded case, it shows up as specific rules that fail on specific artifacts and block progression until they are addressed or a debt is formally accepted.
+
+\subsection{RQ3: verification of the toolchain}
+
+The toolchain is itself verified by a suite of 68 automated tests, which pass, covering onboarding through SP5, resumption, evidence recording, baseline invalidation after model changes and the idempotent installation of agents and skills, including refusal of symbolic links at the target. It has no external dependencies and runs on Node.js 18 or later.
+
+
+\section{Discussion}
+\label{sec:discussion}
+
+\textbf{Specifications played three roles.} In the case, the specifications constrained the generation space of the model, recorded domain knowledge (the pipeline, the scoring formulas and the team profiles) and defined targets against which the result could be inspected. The verification at the end of each iteration found real defects, such as missing error handling in the integration with GitLab, that the next iteration corrected. This is consistent with the view that LLM performance depends on how the task is structured \citep{dellacqua2023jagged}: the method turns an open-ended development task into a constrained engineering task.
+
+\textbf{Human decision as an operational criterion.} Requiring a recorded human decision at the end of each baseline proved more operational than restricting the model to certain phases. It allowed the model to draft any artifact without transferring responsibility for it, and, in the toolchain, it becomes a property that can be checked: who signed, what they signed, and whether what they signed is still the current state.
+
+\textbf{Gates instead of checklists.} The retrospective encoding showed that a method written in prose can be followed partially without anyone noticing, including its authors. The same omissions, once the method is encoded as rules, become blocking violations with a name and an article. The cost is the effort of keeping the model complete; the benefit is that declared limitations and accepted debts become explicit records rather than silent gaps.
+
+\textbf{Relevance to Internet services.} The generated system is a typical Internet service: it consumes a third-party REST API, calls a remote LLM, persists data, exposes an API and must remain available when a dependency fails. The quality scenarios that mattered most, such as graceful degradation when the LLM provider is unavailable and read-only access to the repository platform, are those that distinguish a service from a script. The toolchain itself keeps the LLM out of the verification path: assistants run as remote services, but the gates are deterministic and run offline.
+
+\textbf{Reuse.} The baseline specification produced in the case is reused for successive cohorts of the same module, and the squad and constitution are independent of the domain.
+
+
+\section{Threats to Validity}
+\label{sec:threats}
+
+\textbf{Internal validity.} The same researcher wrote the specifications, conducted the generation and encoded the case. Because the model that generated the code also assisted in drafting the specifications, there is a risk of circularity, mitigated only by human examination of each artifact. LLM output is non-deterministic, so regenerating the system from the same specifications could produce different code.
+
+\textbf{Construct validity.} The quality indicators are static approximations: complexity was estimated by counting decision points, duplication by line comparison, and performance efficiency by the presence of patterns rather than by runtime measurement. The retrospective encoding was made after the fact and is evaluated by a rule set that evolved after the baselines were signed; part of the violations reflects this evolution.
+
+\textbf{External validity.} The study involves a single system of moderate size, a single domain, a single language and a single model. The scenario analysis was not conducted with stakeholders, and the system was not evaluated with teachers or real teams, so nothing is claimed about its educational usefulness.
+
+\textbf{Conclusion validity.} There is no control condition, such as unconstrained generation of the same system. The results describe the artifact; the interpretation that the specifications contributed to them is plausible but cannot be isolated by this design, and the results do not support claims of superiority over other approaches.
+
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+This paper presented DAIA-E, a method and an executable toolchain for AI-assisted software development in which generation is subordinated to specifications decided by people. The method organizes the work in five scope-delimited sprints anchored in BABOK, SWEBOK and SEBoK, expresses quality as measurable scenarios under ISO/IEC 25010:2023, runs architectural evaluation as a cycle, and closes each sprint with a baseline that requires a recorded human decision. The toolchain encodes the project as an ISO/IEC/IEEE 42010:2022 architecture description, enforces the method through correspondence rules and gates, records test evidence and seals baselines with a signed hash of the model state, without calling any LLM itself.
+
+In the case study, the method guided the generation of a web service whose code passed all tests written before generation and met the security and maintainability targets, missing one performance target by a small margin. Encoding the case in the toolchain exposed, as named rule violations, the parts of the method that had been followed only partially. Future work includes applying the toolchain from the start of new projects, comparing it with unconstrained generation and with other spec-driven toolkits in controlled studies, involving stakeholders in the QAW and ATAM steps, and evaluating the effort that keeping the model complete adds to a project.
+
+\begin{acknowledgements}
+The authors thank the faculty of Inteli for the context that motivated the case study. Claude (Anthropic) was the object of the case study, in generating the code of the system and assisting in drafting its specifications, and was also used to assist in drafting and revising this manuscript from previous texts by the authors. All generated content was critically reviewed by the authors, who take full responsibility for the work.
+\end{acknowledgements}
+
+\begin{funding}
+% TODO(authors): confirm funding statement.
+This work was supported in part by the Graduate Program in Electrical Engineering and Computing of Universidade Presbiteriana Mackenzie.
+\end{funding}
+
+\begin{contributions}
+% TODO(authors): confirm the division of contributions.
+ACLB conceived the method, developed the toolchain, conducted the case study and wrote the manuscript. RA and LAS contributed to the conception of the method and supervised the research. All authors read and approved the final manuscript.
+\end{contributions}
+
+\begin{interests}
+The authors declare that they have no competing interests.
+\end{interests}
+
+\begin{materials}
+The DAIA-E toolchain, including the retrospective encoding of the case study under \texttt{examples/pblrepositorymetrics}, is available at \url{https://github.com/afonsolelis/daia-e-core} under the MIT license. The study involved no human participants and used only synthetic data generated by the system.
+\end{materials}
+
+
+\bibliographystyle{apalike-sol}
+\bibliography{refs}
+
+\end{document}

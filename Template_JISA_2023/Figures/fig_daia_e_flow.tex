@@ -1,0 +1,96 @@
+% English version of the DAIA-E flow figure (source: tese/artigos/20261_mackenzie_artigo_processo_code_ia/fig_daia_e_fluxo.tex)
+\documentclass[border=6pt]{standalone}
+\input{estilo-diagramas}
+
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+
+\def\dx{3.62}
+\def\yFund{3.80}
+\def\yEtapa{1.25}
+\def\yBase{-1.30}
+\def\yCiclo{-3.55}
+
+
+\node[tec, text width=17.2cm, minimum height=0.72cm, font=\scriptsize]
+  (ia) at (2*\dx,5.40)
+  {\textbf{Cross-cutting generative AI assistance}\quad
+   structures artifacts \textperiodcentered{} derives and checks traceability
+   \textperiodcentered{} proposes alternatives \textperiodcentered{} generates code
+   \textperiodcentered{} synthesizes evidence};
+
+\node[neg, text width=3.05cm, minimum height=1.40cm] (f1) at (0*\dx,\yFund)
+  {\textbf{BABOK}\\business analysis, strategy and elicitation};
+\node[req, text width=3.05cm, minimum height=1.40cm] (f2) at (1*\dx,\yFund)
+  {\textbf{SWEBOK}\\requirements and quality\\[-1pt]\textbf{ISO/IEC 25010:2023}};
+\node[comp, text width=3.05cm, minimum height=1.40cm] (f3) at (2*\dx,\yFund)
+  {\textbf{SEBoK and SWEBOK}\\[-1pt]\textbf{ISO/IEC/IEEE 42010:2022}\\[-1pt]\textbf{RM-ODP}};
+\node[eng, text width=3.05cm, minimum height=1.40cm] (f4) at (3*\dx,\yFund)
+  {\textbf{SWEBOK}\\construction, testing and quality management};
+\node[tec, text width=3.05cm, minimum height=1.40cm] (f5) at (4*\dx,\yFund)
+  {\textbf{SEBoK}\\system verification and validation};
+
+\node[neg2, rectangle split part fill={oiOrange!18,oiOrange!6},
+      text width=3.05cm, minimum height=1.86cm] (s1) at (0*\dx,\yEtapa)
+  {\textbf{SP1}\\Business
+   \nodepart{two}problem, stakeholders and value hypothesis};
+\node[req2, rectangle split part fill={oiSky!18,oiSky!6},
+      text width=3.05cm, minimum height=1.86cm] (s2) at (1*\dx,\yEtapa)
+  {\textbf{SP2}\\Requirements
+   \nodepart{two}FR, NFR and measurable quality scenarios};
+\node[bx2, rectangle split part fill={oiGreen!15,oiGreen!5},
+      draw=oiGreen!75!black, text width=3.05cm, minimum height=1.86cm] (s3) at (2*\dx,\yEtapa)
+  {\textbf{SP3}\\Technical specification
+   \nodepart{two}architecture, ADRs, contracts, infrastructure and red tests};
+\node[eng2, rectangle split part fill={oiBlue!13,oiBlue!4},
+      text width=3.05cm, minimum height=1.86cm] (s4) at (3*\dx,\yEtapa)
+  {\textbf{SP4}\\Implementation
+   \nodepart{two}guided generation, verification and refinement};
+\node[bx2, rectangle split part fill={oiPurple!15,oiPurple!5},
+      draw=oiPurple!75!black, text width=3.05cm, minimum height=1.86cm] (s5) at (4*\dx,\yEtapa)
+  {\textbf{SP5}\\Validation
+   \nodepart{two}demonstration, metrics, evidence and limitations};
+
+\foreach \a/\b in {s1/s2,s2/s3,s3/s4,s4/s5}
+  \draw[fx] (\a.east) -- (\b.west);
+
+\foreach \f/\s in {f1/s1,f2/s2,f3/s3,f4/s4,f5/s5}
+  \draw[ctl] (\f.south) -- (\s.north);
+\node[ster, anchor=east] at (-1.83,\yFund) {foundations};
+\node[ster, anchor=east] at (-1.83,\yEtapa) {execution};
+
+\node[scm, text width=3.05cm, minimum height=1.18cm] (b1) at (0*\dx,\yBase)
+  {\textbf{Baseline 1}\\business approved};
+\node[scm, text width=3.05cm, minimum height=1.18cm] (b2) at (1*\dx,\yBase)
+  {\textbf{Baseline 2}\\requirements approved};
+\node[scm, text width=3.05cm, minimum height=1.18cm] (b3) at (2*\dx,\yBase)
+  {\textbf{Baseline 3}\\specification approved};
+\node[scm, text width=3.05cm, minimum height=1.18cm] (b4) at (3*\dx,\yBase)
+  {\textbf{Baseline 4}\\product verified};
+\node[scm, text width=3.05cm, minimum height=1.18cm] (b5) at (4*\dx,\yBase)
+  {\textbf{Baseline 5}\\result validated};
+
+\foreach \s/\b in {s1/b1,s2/b2,s3/b3,s4/b4,s5/b5}
+  \draw[cfg] (\s.south) -- (\b.north)
+    node[rots,fill=white,pos=0.50] {human decision};
+\node[ster, text=oiVermilion!70!black, anchor=east, align=right]
+  at (-1.83,\yBase) {controlled\\evidence};
+
+\node[req, text width=3.05cm, minimum height=1.10cm] (qaw) at (1*\dx,\yCiclo)
+  {\textbf{QAW}\\prioritized scenarios and utility tree};
+\node[comp, text width=3.05cm, minimum height=1.10cm] (atam) at (2*\dx,\yCiclo)
+  {\textbf{ATAM}\\risks, sensitivities and trade-offs};
+\node[eng, text width=3.05cm, minimum height=1.10cm] (reav) at (3*\dx,\yCiclo)
+  {\textbf{Reassessment}\\planned vs.\ measured evidence};
+
+\draw[fxs] (b2.south) -- (qaw.north);
+\draw[fxs] (qaw.east) -- (atam.west);
+\draw[fxs] (atam.east) -- (reav.west);
+\draw[fxs] (reav.north) -- (b4.south);
+\draw[ctl] (atam.north) -- (b3.south);
+\draw[ctl] (reav.south) -- ++(0,-0.55) -| (atam.south)
+  node[rots,fill=white,pos=0.25,below] {revised risks and decisions};
+
+
+\end{tikzpicture}
+\end{document}

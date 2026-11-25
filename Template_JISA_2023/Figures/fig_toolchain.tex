@@ -1,0 +1,52 @@
+% DAIA-E toolchain: human, host assistant with squad, project model and kernel.
+% Facts taken from the daia-e repository (v0.2.0): bin/daia.js, kernel/*, squads/daia-e/*.
+\documentclass[border=6pt]{standalone}
+\input{estilo-diagramas}
+
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+
+% --- Actors -------------------------------------------------------------
+\node[neg, text width=4.2cm, minimum height=1.25cm] (human) at (0,4.2)
+  {\textbf{Practitioner}\\decides scope, measures and risks;\\signs each baseline};
+\node[tec, text width=5.6cm, minimum height=1.25cm] (host) at (6.6,4.2)
+  {\textbf{Host AI assistant} (Claude, Codex, \ldots)\\loaded with the DAIA-E squad:\\23 agent roles and 18 skills};
+
+% --- Project model ------------------------------------------------------
+\node[req, text width=12.2cm, minimum height=1.35cm, align=center] (model) at (3.3,2.05)
+  {\textbf{Project model} \texttt{.daia/}\quad
+   \texttt{model/}: stakeholders, concerns, drivers, requirements, quality scenarios,
+   decisions (ADR), views, correspondences, test contracts
+   \textperiodcentered{} \texttt{evidence/}: test runs and reviews
+   \textperiodcentered{} \texttt{baselines/}: SP1--SP5 signatures};
+
+% --- Kernel -------------------------------------------------------------
+\node[comp, text width=2.1cm, minimum height=1.45cm] (k1) at (-3.10,-0.35)
+  {\textbf{Schema validator}\\14 artifact kinds};
+\node[comp, text width=2.1cm, minimum height=1.45cm] (k2) at (-0.55,-0.35)
+  {\textbf{Correspondence rules}\\31 rules tied to articles};
+\node[comp, text width=2.1cm, minimum height=1.45cm] (k3) at (2.00,-0.35)
+  {\textbf{Gate engine}\\per sprint; block, warn, info};
+\node[comp, text width=2.1cm, minimum height=1.45cm] (k4) at (4.55,-0.35)
+  {\textbf{Verification runner}\\executes tests, records evidence};
+\node[comp, text width=2.1cm, minimum height=1.45cm] (k5) at (7.10,-0.35)
+  {\textbf{Baseline manager}\\SHA-256 state hash, drift};
+\node[comp, text width=2.1cm, minimum height=1.45cm] (k6) at (9.65,-0.35)
+  {\textbf{Traceability}\\trace, impact, matrix};
+\node[grupo, fit=(k1)(k6), label={[ster]below:kernel (Node.js, no external dependencies, no LLM calls)}] (kernel) {};
+
+% --- CLI ----------------------------------------------------------------
+\node[eng, text width=2.3cm, minimum height=0.8cm] (cli) at (12.3,2.05)
+  {\textbf{CLI} \texttt{daia}\\next, gate, verify,\\baseline sign, trace};
+
+% --- Flows --------------------------------------------------------------
+\draw[fx] (host.south) -- node[rot, right] {drafts artifacts} (host.south |- model.north);
+\draw[cfg] (human.south) -- node[rot, left] {reviews, decides} (human.south |- model.north);
+\draw[fxs] (host.east) -| node[rot, pos=0.25, above] {runs} (cli.north);
+\draw[cfg] (human.north) -- ++(0,0.45) -| node[rot, pos=0.25, above] {\texttt{baseline sign}} (cli.north west);
+\draw[fxs] (cli.west) -- (model.east);
+\draw[fxs] (model.south) -- node[rot, right] {read and checked} (model.south |- kernel.north);
+\draw[ctl] (cli.south) |- node[rot, pos=0.25, right] {exit $\neq 0$ on block} (kernel.east);
+
+\end{tikzpicture}
+\end{document}

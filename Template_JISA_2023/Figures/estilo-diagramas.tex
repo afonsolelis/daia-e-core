@@ -1,0 +1,417 @@
+% ==============================================================================
+% assets/tikz/estilo-diagramas.tex
+% Estilo canônico dos diagramas vetoriais da tese e dos artigos.
+%
+% Origem do padrão: figuras do artigo da RBIE
+% (artigos/20261_mackenzie_artigo_processo_code_ia/fig_method.tex, fig_cadeia.tex,
+% fig_utility.tex), consolidado em agosto de 2026.
+%
+% Uso, a partir de um diagrama standalone:
+%     \documentclass[border=6pt]{standalone}
+%     \input{../../assets/tikz/estilo-diagramas}   % ajuste o caminho relativo
+%     \begin{document}
+%     \begin{tikzpicture}[x=1cm, y=1cm]
+%       ...
+%     \end{tikzpicture}
+%     \end{document}
+%
+% Documentação de uso e checklist de revisão: assets/tikz/README.md
+% Skill que orquestra a produção: .claude/commands/escrita/diagrama-vetorial.md
+% ==============================================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usetikzlibrary{shapes.multipart, arrows.meta, positioning, calc, fit, backgrounds}
+
+% ------------------------------------------------------------------ paleta
+% Okabe-Ito, escolhida por ser segura para as formas mais comuns de daltonismo.
+% Aplicada como preenchimento claro (12--22%) com borda saturada (75--85%),
+% o que preserva o contraste na impressão em tons de cinza.
+% Nenhuma informação deve ser veiculada apenas por cor: sempre há rótulo,
+% posição ou forma redundante.
+\definecolor{oiOrange}{HTML}{E69F00}    % negócio, processo observado, enterprise
+\definecolor{oiSky}{HTML}{56B4E9}       % informação, estado, gêmeo digital
+\definecolor{oiGreen}{HTML}{009E73}     % computacional, mecanismo, automação
+\definecolor{oiYellow}{HTML}{F0E442}    % contrato, referência versionada, controle
+\definecolor{oiBlue}{HTML}{0072B2}      % engenharia, distribuição
+\definecolor{oiVermilion}{HTML}{D55E00} % configuração, SCM, autoridade humana
+\definecolor{oiPurple}{HTML}{CC79A7}    % tecnologia, produto concreto
+\definecolor{oiGrey}{HTML}{5F5E5A}      % estrutura neutra
+
+% ------------------------------- hifenização desligada dentro das caixas
+% Palavra quebrada por hífen dentro de nó é o defeito mais frequente e o mais
+% feio; desligar aqui evita ter de tratar caso a caso.
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\tolerance=2000
+\emergencystretch=3em
+
+% ------------------------------------------------------------------ macros
+% Rótulo discreto de ponto de vista, papel ou estereótipo, em itálico cinza.
+\newcommand{\vwlab}[1]{{\itshape\color{black!55}#1}}
+% Sigla seguida de glosa, para cabeçalho de caixa de duas partes.
+\newcommand{\gl}[2]{\textbf{#1}\\\emph{#2}}
+% Lista de atributos alinhada à esquerda dentro da segunda parte de um nó.
+% Uso: \attr{5.2cm}{campo : tipo\\campo : tipo}
+\newcommand{\attr}[2]{\nodepart{two}\begin{minipage}{#1}\raggedright\setlength{\parskip}{1pt}#2\end{minipage}}
+
+\tikzset{
+  % ---------------------------------------------------------- caixas
+  % bx  : caixa simples
+  % bx2 : caixa de duas partes, cabeçalho conceitual sobre conteúdo concreto.
+  %       É a forma preferida quando cada elemento tem um nome e uma realização.
+  bx/.style={rectangle, draw=black!75, rounded corners=2.5pt,
+    align=center, font=\scriptsize, inner sep=4pt},
+  bx2/.style={rectangle split, rectangle split parts=2, draw=black!75,
+    rounded corners=2.5pt, align=center, font=\scriptsize, inner sep=4.5pt},
+  % ------------------------------------------------- famílias semânticas
+  neg/.style={bx, fill=oiOrange!16, draw=oiOrange!85!black},
+  req/.style={bx, fill=oiSky!18, draw=oiSky!80!black},
+  comp/.style={bx, fill=oiGreen!14, draw=oiGreen!75!black},
+  eng/.style={bx, fill=oiBlue!12, draw=oiBlue!75!black},
+  tec/.style={bx, fill=oiPurple!14, draw=oiPurple!75!black},
+  scm/.style={bx, fill=oiVermilion!13, draw=oiVermilion!80!black},
+  ctr/.style={bx, fill=oiYellow!25, draw=black!60},
+  neu/.style={bx, fill=black!4, draw=black!55},
+  neg2/.style={bx2, draw=oiOrange!85!black},
+  req2/.style={bx2, draw=oiSky!80!black},
+  scm2/.style={bx2, draw=oiVermilion!80!black},
+  eng2/.style={bx2, draw=oiBlue!75!black},
+  % ---------------------------------------------------------- setas
+  fx/.style={-{Stealth[length=2.4mm]}, thick, black!65},        % fluxo principal
+  fxs/.style={-{Stealth[length=2.0mm]}, semithick, black!60},   % fluxo secundário
+  ctl/.style={-{Stealth[length=2.2mm]}, semithick, black!55, dashed}, % dependência
+  mec/.style={-{Stealth[length=2.2mm]}, semithick, oiGreen!60!black}, % mecanismo
+  cfg/.style={-{Stealth[length=2.2mm]}, semithick, oiVermilion!75!black}, % configuração
+  % ------------------------------------------------- rótulos e anotações
+  rot/.style={font=\scriptsize, inner sep=1.6pt, fill=white, text=black!70},
+  rots/.style={font=\tiny, inner sep=1.4pt, fill=white, text=black!70},
+  ster/.style={font=\scriptsize\itshape, text=black!55, inner sep=1.5pt},
+  mult/.style={font=\scriptsize, text=black!60, inner sep=1.5pt},
+  % nota de rodapé do diagrama: PROSA, nunca manchete (ver README, §Redação)
+  nota/.style={font=\scriptsize, align=center, text=oiVermilion!55!black},
+  % ------------------------------------------------- agrupamento
+  grupo/.style={draw=black!35, dashed, rounded corners=4pt, inner sep=7pt},
+}
+
+% -------------------------------------------------------- marcadores UML
+% Losango de agregação. #1 centro, #2 rotação em graus, #3 cor.
+\newcommand{\losango}[3]{%
+  \fill[white, draw=#3, semithick, rotate around={#2:#1}]
+    ($#1+(-0.16,0)$) -- ($#1+(0,0.10)$) -- ($#1+(0.16,0)$) -- ($#1+(0,-0.10)$) -- cycle;}
+% Losango cheio de composição. #1 centro, #2 cor.
+\newcommand{\losangocheio}[2]{%
+  \fill[#2] ($#1+(-0.16,0)$) -- ($#1+(0,0.10)$) -- ($#1+(0.16,0)$) -- ($#1+(0,-0.10)$) -- cycle;}
+% Triângulo de generalização apontando para cima (lado da superclasse).
+% #1 é o vértice superior, #2 a cor.
+\newcommand{\triangulo}[2]{%
+  \fill[white, draw=#2, semithick]
+    ($#1+(-0.17,-0.24)$) -- ($#1+(0.17,-0.24)$) -- ($#1+(0,0)$) -- cycle;}
+
+% ==============================================================================
+% Estilos UML e IDEF0 canônicos (acrescentados em 01/10/2026)
+%
+% Este bloco é idêntico em assets/tikz/estilo-diagramas.tex e em
+% assets/rev11ago/_estilo.tex; ao alterá-lo em um arquivo, replique no outro.
+% Ele apenas acrescenta nomes com os prefixos uml-, seq- e idef- (estilos) e
+% \uml..., \seq..., \idef... (macros), sem redefinir nada do que vem acima.
+%
+% Referências normativas: OMG UML 2.5.1 (classificação e classificadores
+% estruturados, cláusulas 9 e 11; interações, cláusula 17; máquinas de estado e
+% atividades, cláusulas 14 e 15) e IEEE 1320.1 / FIPS PUB 183 (IDEF0).
+% Documentação e exemplos: assets/tikz/README.md, seção "Estilos UML e IDEF0
+% canônicos".
+%
+% Convenções que estes estilos impõem:
+%  - linha tracejada só aparece em dependência, realização, ligação de nota,
+%    mensagem de retorno ou criação, linha de vida e separador de operandos;
+%    os estatutos "projetado" e "não exercitado" são marcados por
+%    \umlprojetado/\umlnaoexercitado ou \idefprojetado/\idefnaoexercitado,
+%    nunca por traço interrompido;
+%  - todas as pontas de seta vêm de arrows.meta e o traço termina na base da
+%    ponta, de modo que nenhuma linha atravessa o marcador;
+%  - os rótulos não têm fundo branco: devem ser posicionados ao lado da
+%    linha, e não sobre ela.
+% ==============================================================================
+\usetikzlibrary{shapes.geometric}
+
+% ------------------------------------------------- nota UML (canto dobrado)
+% Forma "uml nota": retângulo cujo canto superior direito é dobrado.
+% Herda âncoras e borda do retângulo; o tamanho da dobra vem de \umlNotaDobra,
+% ajustável por nó com a chave uml-dobra=<comprimento>.
+\newdimen\umlNotaXa \newdimen\umlNotaYa
+\newdimen\umlNotaXb \newdimen\umlNotaYb
+\newdimen\umlNotaDobra \umlNotaDobra=2mm
+\pgfdeclareshape{uml nota}{%
+  \inheritsavedanchors[from=rectangle]%
+  \inheritanchorborder[from=rectangle]%
+  \inheritanchor[from=rectangle]{center}%
+  \inheritanchor[from=rectangle]{north}%
+  \inheritanchor[from=rectangle]{south}%
+  \inheritanchor[from=rectangle]{east}%
+  \inheritanchor[from=rectangle]{west}%
+  \inheritanchor[from=rectangle]{north east}%
+  \inheritanchor[from=rectangle]{north west}%
+  \inheritanchor[from=rectangle]{south east}%
+  \inheritanchor[from=rectangle]{south west}%
+  \inheritanchor[from=rectangle]{mid}%
+  \inheritanchor[from=rectangle]{mid east}%
+  \inheritanchor[from=rectangle]{mid west}%
+  \inheritanchor[from=rectangle]{base}%
+  \inheritanchor[from=rectangle]{base east}%
+  \inheritanchor[from=rectangle]{base west}%
+  \inheritanchor[from=rectangle]{text}%
+  \backgroundpath{%
+    \pgfextractx{\umlNotaXa}{\southwest}\pgfextracty{\umlNotaYa}{\southwest}%
+    \pgfextractx{\umlNotaXb}{\northeast}\pgfextracty{\umlNotaYb}{\northeast}%
+    \pgfpathmoveto{\pgfqpoint{\umlNotaXa}{\umlNotaYa}}%
+    \pgfpathlineto{\pgfqpoint{\umlNotaXa}{\umlNotaYb}}%
+    \pgfpathlineto{\pgfpoint{\umlNotaXb-\umlNotaDobra}{\umlNotaYb}}%
+    \pgfpathlineto{\pgfpoint{\umlNotaXb}{\umlNotaYb-\umlNotaDobra}}%
+    \pgfpathlineto{\pgfqpoint{\umlNotaXb}{\umlNotaYa}}%
+    \pgfpathclose}%
+  \foregroundpath{%
+    \pgfextractx{\umlNotaXb}{\northeast}\pgfextracty{\umlNotaYb}{\northeast}%
+    \pgfpathmoveto{\pgfpoint{\umlNotaXb-\umlNotaDobra}{\umlNotaYb}}%
+    \pgfpathlineto{\pgfpoint{\umlNotaXb-\umlNotaDobra}{\umlNotaYb-\umlNotaDobra}}%
+    \pgfpathlineto{\pgfpoint{\umlNotaXb}{\umlNotaYb-\umlNotaDobra}}%
+    \pgfusepath{stroke}}%
+}
+
+% ----------------------------------------------------- macros UML: classes
+% Estereótipo ou palavra-chave entre aspas angulares: \umlest{enumeração}.
+\newcommand{\umlest}[1]{{\normalfont «#1»}}
+% Marcas de estatuto (substituem o tracejado): «projetado» para capacidade
+% especificada sem implementação; «não exercitado» para capacidade implementada
+% sem evidência de execução.
+\newcommand{\umlprojetado}{\umlest{projetado}}
+\newcommand{\umlnaoexercitado}{\umlest{não exercitado}}
+% Palavras-chave de propriedade, em português, como no restante da tese.
+\newcommand{\umlkwabstrata}{{\normalfont\{abstrata\}}}
+\newcommand{\umldisjcompleta}{\{disjunta, completa\}}
+% Compartimento de atributos ou operações: uma linha por item, separadas por
+% \\, alinhadas à esquerda. Vazio, o compartimento fica vazio (e é omitido
+% quando o nó usa uml-sem-vazios).
+\newcommand{\umlcomp}[1]{\if\relax\detokenize{#1}\relax\else
+  \begin{tabular}{@{}l@{}}#1\end{tabular}\fi}
+% Conteúdo completo de um nó uml-classe: nome, atributos, operações.
+%   \node[uml-classe] (s) {\umlclasse{Sprint}{- numero : Inteiro}{+ selar() : LinhaDeBase}};
+\newcommand{\umlclasse}[3]{\textbf{#1}\nodepart{two}\umlcomp{#2}\nodepart{three}\umlcomp{#3}}
+% Classe abstrata: nome em itálico e a propriedade {abstrata} abaixo do nome.
+\newcommand{\umlclasseabstrata}[3]{{\bfseries\itshape #1}\\\umlkwabstrata
+  \nodepart{two}\umlcomp{#2}\nodepart{three}\umlcomp{#3}}
+% Classe com estereótipo acima do nome: \umlclasseest{interface}{Nome}{...}{...}.
+\newcommand{\umlclasseest}[4]{\umlest{#1}\\\textbf{#2}
+  \nodepart{two}\umlcomp{#3}\nodepart{three}\umlcomp{#4}}
+% Enumeração (usar com o estilo uml-enum, de dois compartimentos).
+\newcommand{\umlenumeracao}[2]{\umlest{enumeração}\\\textbf{#1}\nodepart{two}\umlcomp{#2}}
+% Nome de associação com o triângulo do sentido de leitura.
+\newcommand{\umlleitura}[1]{#1\,$\blacktriangleright$}
+\newcommand{\umlleituraesq}[1]{$\blacktriangleleft$\,#1}
+\newcommand{\umlleituracima}[1]{#1\,$\blacktriangle$}
+\newcommand{\umlleiturabaixo}[1]{#1\,$\blacktriangledown$}
+% Multiplicidade (ou nome de papel) junto a uma ponta de associação.
+%   \umlmult[posição]{(ponta)}{(outro ponto da linha)}{texto}
+% A posição é a do rótulo em relação à linha (above, below, left, right) e o
+% segundo ponto é a outra ponta ou a primeira dobra do caminho. O rótulo é
+% recuado ao longo da linha o bastante para que sua borda mais próxima fique
+% a \umlmultfolga da ponta; a forma estrelada, \umlmult*, usa
+% \umlmultfolgamarcador e serve à ponta que tem marcador (losango, triângulo
+% ou ponta de navegabilidade), para que o rótulo não encoste nele.
+%   \umlmult{(a.east)}{(b.west)}{1}   \umlmult*[below]{(a.east)}{(b.west)}{0..*}
+\newcommand{\umlmultfolga}{1.6mm}
+\newcommand{\umlmultfolgamarcador}{4.2mm}
+\newsavebox{\umlMultCaixa}
+\NewDocumentCommand{\umlmult}{s O{above} m m m}{%
+  \sbox{\umlMultCaixa}{\scriptsize #5}%
+  \IfBooleanTF{#1}{\edef\umlMultF{\umlmultfolgamarcador}}{\edef\umlMultF{\umlmultfolga}}%
+  \path let \p1=($#4-#3$), \n1={scalar(atan2(\y1,\x1))},
+    \n2={abs(cos(\n1))*(0.5*\wd\umlMultCaixa+1.5pt)
+      +abs(sin(\n1))*(0.5*\ht\umlMultCaixa+0.5*\dp\umlMultCaixa+1.5pt)+\umlMultF}
+    in node[uml-mult, #2] at ($#3!\n2!#4$) {#5};}
+% Conjunto de generalização em árvore: cada subclasse sobe até o barramento
+% na altura y e um único triângulo chega à superclasse.
+%   \umlgeneralizacoes{super}{y do barramento}{sub1, sub2, sub3}
+\newcommand{\umlgeneralizacoes}[3]{%
+  \foreach \umlSub in {#3}{\draw[uml-associacao] (\umlSub.north) |- (#1.south |- 0,#2);}
+  \draw[uml-generalizacao] (#1.south |- 0,#2) -- (#1.south);}
+
+% -------------------------------------------------- macros UML: sequência
+% Cabeça da linha de vida no formato "nome : Tipo" (ou ": Tipo").
+\newcommand{\seqobj}[2]{#1\,:\,#2}
+% Linha de vida: cabeça com o topo em (x,y) e linha tracejada até y = #5.
+%   \seqvida[opções da cabeça]{nome}{(x,y)}{rótulo}{y final}
+\newcommand{\seqvida}[5][]{%
+  \node[seq-cabeca, anchor=north, #1] (#2) at #3 {#4};
+  \draw[seq-vida] (#2.south) -- (#2.south |- 0,#5);}
+% Ator humano como boneco palito no ponto #2 (topo da cabeça); o nó #1 é o
+% rótulo sob o boneco, do qual parte a linha de vida.
+%   \seqator{nome}{(x,y)}{rótulo}{y final}
+\newcommand{\seqator}[4]{%
+  \pic at #2 {seq-boneco};
+  \node[seq-rotulo, anchor=north] (#1) at ($#2+(0,-9.6mm)$) {#3};
+  \draw[seq-vida] (#1.south) -- (#1.south |- 0,#4);}
+% Especificação de execução (barra de ativação) de y1 a y2 sobre a vida #1.
+%   \seqativacao{nome}{y1}{y2}
+\newcommand{\seqativacao}[3]{%
+  \filldraw[seq-ativacao] ($(#1.center |- 0,#2)+(-1.1mm,0)$)
+    rectangle ($(#1.center |- 0,#3)+(1.1mm,0)$);}
+% Mensagem horizontal entre duas linhas de vida, com rótulo acima da seta.
+%   \seqmsg[seq-sinc | seq-assinc | seq-retorno | seq-criacao]{de}{para}{y}{rótulo}
+% Para começar ou terminar na borda de uma barra de ativação, acrescente
+% seq-sai-barra e/ou seq-chega-barra às opções.
+\newcommand{\seqmsg}[5][seq-sinc]{%
+  \draw[#1] (#2.center |- 0,#4) -- (#3.center |- 0,#4)
+    node[seq-rotulo, midway, above] {#5};}
+% Automensagem: laço à direita da linha de vida, rótulo à direita do laço.
+%   \seqauto[estilo]{nome}{y}{rótulo}
+\newcommand{\seqauto}[4][seq-sinc]{%
+  \draw[#1] ($(#2.center |- 0,#3)+(1.1mm,0)$) -- ++(7mm,0) -- ++(0,-4mm)
+    node[seq-rotulo, midway, right, align=left] {#4} -- ++(-7mm,0);}
+% Moldura genérica com rótulo no pentágono do canto superior esquerdo.
+% Cria o nó #1 (a moldura inteira) e o nó #1-op (o pentágono).
+%   \umlmoldura{nome}{rótulo}{(canto sup. esq.)}{(canto inf. dir.)}
+\newcommand{\umlmoldura}[4]{%
+  \node[inner sep=0pt, outer sep=0pt, fit={#3 #4}] (#1) {};
+  \draw[seq-moldura] (#1.north west) rectangle (#1.south east);
+  \node[seq-operador, anchor=north west] (#1-op) at (#1.north west) {\phantom{#2}};
+  \filldraw[seq-moldura, fill=white] (#1-op.north west)
+    -- ($(#1-op.north east)+(1.5mm,0)$) -- ($(#1-op.south east)+(1.5mm,1.5mm)$)
+    -- ($(#1-op.south east)+(0.4mm,0)$) -- (#1-op.south west) -- cycle;
+  \node[seq-operador] at (#1-op.center) {#2};}
+% Moldura do diagrama de sequência: "sd Nome".
+\newcommand{\seqmoldura}[4]{\umlmoldura{#1}{\textbf{sd}~#2}{#3}{#4}}
+% Fragmento combinado (alt, opt, loop, par, break, ref...) com a guarda do
+% primeiro operando à direita do pentágono; guarda vazia é omitida.
+%   \seqfragmento{nome}{alt}{(canto sup. esq.)}{(canto inf. dir.)}{condição}
+\newcommand{\seqfragmento}[5]{%
+  \umlmoldura{#1}{\textbf{#2}}{#3}{#4}%
+  \if\relax\detokenize{#5}\relax\else
+    \node[seq-guarda, anchor=west] at ($(#1-op.east)+(2.5mm,0)$) {[#5]};\fi}
+% Separador de operandos (alt, par) na altura y, com a guarda do novo operando.
+%   \seqseparador{nome do fragmento}{y}{condição}
+\newcommand{\seqseparador}[3]{%
+  \draw[seq-separador] (#1.west |- 0,#2) -- (#1.east |- 0,#2);
+  \if\relax\detokenize{#3}\relax\else
+    \node[seq-guarda, anchor=north west] at ($(#1.west |- 0,#2)+(1mm,-0.6mm)$) {[#3]};\fi}
+
+% ------------------------------------------------------------ macros IDEF0
+% Rótulos de estatuto para caixa ou seta: especificada sem implementação ou
+% implementada sem evidência de execução.
+\newcommand{\idefprojetado}{\textit{(projetado)}}
+\newcommand{\idefnaoexercitado}{\textit{(não exercitado)}}
+% Rabisco (squiggle) em S ligando o rótulo #1 à seta #2.
+%   \idefrabisco{(rótulo.south)}{(1.2,0.8)}
+\newcommand{\idefrabisco}[2]{%
+  \draw[idef-rabisco] let \p1=($#2-#1$), \n1={scalar(atan2(\y1,\x1))+70},
+    \n2={scalar(atan2(\y1,\x1))+250} in #1 to[out=\n1, in=\n2] #2;}
+% Tunelamento: par de parênteses desenhado em torno da seta no ponto #1;
+% #2 é a direção da seta em graus (0 para horizontal, 90 para vertical).
+\newcommand{\ideftunel}[2]{%
+  \begin{scope}[shift={#1}, rotate=#2]
+    \draw[idef-tunel] (-0.57mm,1.38mm) arc[start angle=145, end angle=215, radius=2.4mm];
+    \draw[idef-tunel] (0.57mm,1.38mm) arc[start angle=35, end angle=-35, radius=2.4mm];
+  \end{scope}}
+
+\tikzset{
+  % ---------------------------------------------------- UML: classificadores
+  % Classe de três compartimentos e cantos retos. O nome fica centralizado e
+  % os compartimentos de atributos e operações alinham à esquerda. Para
+  % alargar, use minimum width; não use text width.
+  uml-classe/.style={rectangle split, rectangle split parts=3,
+    rectangle split part align={center, left, left},
+    rectangle split part fill={black!4, white, white},
+    rectangle split empty part height=1.2ex,
+    draw=black!75, semithick, sharp corners, align=center,
+    font=\scriptsize, text=black!90, inner sep=3pt},
+  % Enumeração: nome e literais.
+  uml-enum/.style={uml-classe, rectangle split parts=2},
+  % Omite compartimentos vazios (UML permite suprimi-los).
+  uml-sem-vazios/.style={rectangle split ignore empty parts},
+  % Cor de família da paleta no cabeçalho e na borda: uml-cor=oiVermilion.
+  uml-cor/.style={draw=#1!80!black, rectangle split part fill={#1!16, white, white}},
+  % Nota de canto dobrado e sua ligação (tracejada, sem ponta).
+  uml-nota/.style={shape=uml nota, draw=black!65, semithick, fill=oiYellow!12,
+    font=\scriptsize, text=black!85, align=left, inner sep=3pt},
+  uml-dobra/.code={\pgfmathsetlength{\umlNotaDobra}{#1}},
+  uml-ligacao-nota/.style={semithick, black!55, dash pattern=on 2pt off 1.5pt},
+  % ---------------------------------------------------- UML: relacionamentos
+  uml-associacao/.style={semithick, black!75, -},
+  uml-navegavel/.style={semithick, black!75, -{Straight Barb[length=2.2mm, width=3mm]}},
+  uml-dependencia/.style={semithick, black!75, dash pattern=on 3pt off 2pt,
+    -{Straight Barb[length=2.2mm, width=3mm]}},
+  uml-realizacao/.style={semithick, black!75, dash pattern=on 3pt off 2pt,
+    -{Triangle[open, fill=white, length=3mm, width=3.4mm]}},
+  uml-generalizacao/.style={semithick, black!75,
+    -{Triangle[open, fill=white, length=3mm, width=3.4mm]}},
+  % Losango na ORIGEM do caminho, isto é, no lado do todo.
+  uml-agregacao/.style={semithick, black!75,
+    {Diamond[open, fill=white, length=3.6mm, width=2.4mm]}-},
+  uml-composicao/.style={semithick, black!75,
+    {Diamond[length=3.6mm, width=2.4mm]}-},
+  uml-agregacao-nav/.style={semithick, black!75,
+    {Diamond[open, fill=white, length=3.6mm, width=2.4mm]}-{Straight Barb[length=2.2mm, width=3mm]}},
+  uml-composicao-nav/.style={semithick, black!75,
+    {Diamond[length=3.6mm, width=2.4mm]}-{Straight Barb[length=2.2mm, width=3mm]}},
+  % Rótulos de relacionamento, sem fundo: ficam ao lado da linha.
+  uml-mult/.style={font=\scriptsize, text=black!85, inner sep=1.5pt},
+  uml-papel/.style={uml-mult},
+  uml-nome-assoc/.style={font=\scriptsize, text=black!85, inner sep=1.5pt},
+  uml-conjunto/.style={font=\scriptsize, text=black!85, inner sep=1.5pt},
+  uml-rotulo/.style={font=\scriptsize, text=black!85, inner sep=1.5pt, align=center},
+  % ------------------------------------------- UML: atividade e estados
+  uml-acao/.style={rectangle, rounded corners=2.2mm, draw=black!75, semithick,
+    fill=white, font=\scriptsize, align=center, inner sep=4pt, minimum height=7mm},
+  uml-estado/.style={uml-acao, rounded corners=1.4mm},
+  uml-inicial/.style={circle, fill=black!85, draw=none, minimum size=2.8mm, inner sep=0pt},
+  uml-final/.style={circle, draw=black!85, semithick, fill=white, minimum size=3.6mm,
+    inner sep=0pt, path picture={\fill[black!85] (path picture bounding box.center) circle (1.05mm);}},
+  uml-decisao/.style={diamond, aspect=1.4, draw=black!75, semithick, fill=white,
+    minimum width=5mm, minimum height=3.6mm, inner sep=0pt},
+  uml-barra/.style={rectangle, fill=black!85, draw=none, minimum width=12mm,
+    minimum height=1.2mm, inner sep=0pt},
+  uml-transicao/.style={semithick, black!75, -{Straight Barb[length=2.2mm, width=3mm]}},
+  % ---------------------------------------------------- UML: sequência
+  seq-cabeca/.style={rectangle, sharp corners, draw=black!75, semithick, fill=white,
+    font=\scriptsize, text=black!90, align=center, inner sep=3pt,
+    minimum height=7mm, minimum width=16mm},
+  seq-vida/.style={semithick, black!55, dash pattern=on 3pt off 2pt},
+  seq-ativacao/.style={draw=black!75, semithick, fill=black!6},
+  seq-boneco-linha/.style={semithick, black!80},
+  pics/seq-boneco/.style={code={
+    \draw[seq-boneco-linha] (0,-1.4mm) circle (1.4mm);
+    \draw[seq-boneco-linha] (0,-2.8mm) -- (0,-6.2mm)
+      (-2.4mm,-3.9mm) -- (2.4mm,-3.9mm)
+      (-2.2mm,-9mm) -- (0,-6.2mm) -- (2.2mm,-9mm);}},
+  seq-sinc/.style={semithick, black!80, -{Triangle[length=2.2mm, width=1.9mm]}},
+  seq-assinc/.style={semithick, black!80, -{Straight Barb[length=2.2mm, width=2.8mm]}},
+  seq-retorno/.style={semithick, black!80, dash pattern=on 3pt off 2pt,
+    -{Straight Barb[length=2.2mm, width=2.8mm]}},
+  seq-criacao/.style={seq-retorno},
+  seq-sai-barra/.style={shorten <=1.1mm},
+  seq-chega-barra/.style={shorten >=1.1mm},
+  seq-rotulo/.style={font=\scriptsize, text=black!85, inner sep=1.5pt, align=center},
+  seq-moldura/.style={draw=black!70, semithick, sharp corners},
+  seq-operador/.style={font=\scriptsize, text=black!90, inner sep=2pt},
+  seq-guarda/.style={font=\scriptsize, text=black!85, inner sep=1.5pt},
+  seq-separador/.style={draw=black!70, semithick, dash pattern=on 3pt off 2pt},
+  % ---------------------------------------------------- IDEF0
+  % Caixa de função de cantos retos; o número do nó entra com idef-no=<nº>,
+  % no canto inferior direito. Reserve espaço para ele com text width menor
+  % que minimum width.
+  idef-caixa/.style={rectangle, sharp corners, draw=black!80, semithick, fill=white,
+    align=center, font=\scriptsize, text=black!90, inner sep=4pt,
+    minimum width=2.8cm, minimum height=1.6cm},
+  idef-numero/.style={font=\scriptsize, text=black!75, inner sep=2pt},
+  idef-no/.style={label={[idef-numero, anchor=south east]south east:#1}},
+  % Seta IDEF0: contínua, ponta cheia e dobras em arco, como na FIPS PUB 183.
+  idef-seta/.style={semithick, black!80, rounded corners=1.5mm,
+    -{Triangle[length=2.2mm, width=1.8mm]}},
+  idef-rotulo/.style={font=\scriptsize, text=black!85, inner sep=1.5pt, align=center},
+  idef-icom/.style={font=\scriptsize, text=black!70, inner sep=1pt},
+  idef-rabisco/.style={thin, black!70},
+  idef-tunel/.style={semithick, black!80},
+}
