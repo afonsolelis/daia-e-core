@@ -115,7 +115,7 @@ Compared with the work above, DAIA-E differs in three ways. First, it grounds ea
 \section{The DAIA-E Method}
 \label{sec:method}
 
-DAIA-E organizes AI-assisted development into five sprints (Figure~\ref{fig:flow}). Here, a sprint is a unit of scope, not of duration: it fixes which question is being answered and which set of artifacts must be stable before the next question can be asked. Progress depends on baselines rather than deadlines, so the order becomes verifiable; a sprint starts only when the previous one has produced the artifacts that support it. The method can therefore be used with or without a fixed cadence.
+DAIA-E organizes AI-assisted development into five sprints (Figure~\ref{fig:flow}). Here, a sprint is a unit of scope, not of duration: it fixes which question is being answered and which set of artifacts must be stable before the next question can be asked. Progress depends on baselines rather than deadlines, so the order becomes verifiable; a sprint starts only when the previous one has produced the artifacts that support it. The method can therefore be used with or without a fixed cadence. The five sprints form one development cycle, and cycles repeat (Section~\ref{subsec:cycles}).
 
 \begin{figure*}[!t]
 \centering
@@ -164,11 +164,30 @@ The method allows generative AI to assist in producing any artifact, in any spri
 
 Between requirements and technical specification lies a decision that neither side resolves alone: which structure satisfies the prioritized quality attributes. DAIA-E runs scenario-based evaluation as a cycle (Figure~\ref{fig:flow}). The QAW runs once, after the SP2 baseline, because no architecture yet exists to evaluate; it prioritizes scenarios in a utility tree whose intermediate branches are the ISO/IEC 25010:2023 characteristics and whose leaves are six-part scenarios ranked by business importance and architectural risk \citep{barbacci2003qaw}. ATAM then analyzes the candidate architecture before the SP3 baseline, turning sensitivity points into configurable parameters and risks into experiments for SP4 \citep{kazman2000atam}. During implementation the cycle reopens as a reassessment loop, where measured evidence is confronted with the planned decisions; each divergence is resolved by keeping the architecture, adjusting the implementation, revising a decision, formally accepting a risk or declaring a limitation. The LLM is used adversarially here, raising objections and extreme scenarios, while prioritization and risk acceptance remain human decisions.
 
+\subsection{Iterative development cycles}
+\label{subsec:cycles}
+
+DAIA-E is not a one-pass waterfall. Following the agile principles of delivering working software frequently and of reflecting at regular intervals to adjust behavior \citep{beck2001manifesto}, the closing of SP5 starts a new development cycle that returns to SP1 (Figure~\ref{fig:cycle}). What makes the loop disciplined is what crosses it. The SP5 baseline records the verdict on the hypothesis, the remaining limitations and any debt accepted at signature, and, once the release is in use, it is joined by feedback from its users; these records become inputs to the business analysis of the next cycle, where they may confirm the current drivers, revise them or originate new ones. The signed baselines of cycle $k$ are the starting state of cycle $k{+}1$, so the new cycle changes an approved model rather than starting from a blank page, and every change must again pass through the five baselines and their human decisions.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\columnwidth]{Figures/fig_daia_e_cycle.pdf}
+\caption{DAIA-E as an iterative loop. The closing of SP5 starts a new cycle at SP1, carrying the hypothesis verdict, declared debt, limitations and user feedback; the architectural evaluation cycle runs inside each development cycle.}
+\label{fig:cycle}
+\end{figure}
+
+Two loops therefore coexist and should not be confused. The architectural evaluation cycle of the previous subsection is internal to a development cycle and questions the structure of the system between SP2 and SP4. The development cycle is external and questions the problem itself: whether the drivers and the hypothesis that justified the system still hold. Because each new cycle starts from an approved model, later cycles do not need to redo every analysis; the impact of a change is traced through the model, and architectural evaluation reopens only on the quality scenarios that the change affects.
+
 
 \section{The DAIA-E Toolchain}
 \label{sec:toolchain}
 
 A method that relies on discipline alone degrades into checklists. The DAIA-E toolchain turns the method into rules that a program can check, following a single principle stated in its constitution: \emph{a gate is code, not a checklist; a principle without an executable gate is an aspiration}. It is distributed as an MIT-licensed Node.js package with no external dependencies \citep{daiae2026}; version 0.2.0 has about 2,900 lines of JavaScript in the kernel and command-line interface.
+
+\subsection{Lineage}
+\label{subsec:lineage}
+
+The toolchain is a derived work. It started as a fork of Synkra AIOX v5.4.1 (commit \texttt{4ef6530f}, August 2026) \citep{aiox2026}, an MIT-licensed agent orchestration framework that itself derives from the BMad Method \citep{bmad2025}. Three principles of the AIOX constitution were kept: \emph{CLI first}, absolute imports and squad portability, together with the notion of a \emph{squad} as the modular unit that packages agent roles for a host assistant. The rest was replaced. Story-driven development became baseline-driven development, in which a sprint is a unit of scope and not of time; the authority of agents became the authority of the human who signs each baseline; documentary checklists became executable gates; a catalogue of 35 general-purpose agents gave way to 23 roles tied to sprints and architectural views, twelve of which rewrite the knowledge of an AIOX counterpart under a new agent contract; the commercial layer (licensing and telemetry) was removed; and 24 npm dependencies were reduced to none. Articles VII to X of the constitution, which bind the method to ISO/IEC/IEEE 42010, to specification before generation, to recorded alternatives and to the bodies of knowledge, are new. No AIOX code remains: the kernel, the CLI and the squad were written from scratch, and the two original constitutions are kept in the repository only for documentary traceability. The full derivation is recorded in the repository's attribution file.
 
 \subsection{Constitution}
 
@@ -218,7 +237,7 @@ Figure~\ref{fig:toolchain} shows the toolchain. The practitioner and a host AI a
 
 \textbf{Baselines.} \texttt{daia baseline sign} closes a sprint only when its gate passes. The signature records who decided, when, with which rationale (at least ten characters) and which decision: \emph{accepted}, or \emph{accepted with debt}, which requires the debt items to be declared. The baseline stores a SHA-256 hash over the content of all model artifacts. If the model later changes, the gate reports baseline drift and the signature no longer covers the current state; the practitioner must re-sign deliberately. Agents are instructed to record a signature only after an explicit decision by the user and never to fabricate a signature or test evidence.
 
-\textbf{Traceability.} \texttt{daia trace} walks the derivation chain from any artifact, \texttt{trace --matrix} produces the requirement, scenario and test matrix, and \texttt{daia impact} lists what is affected by a change to a given artifact.
+\textbf{Traceability.} \texttt{daia trace} walks the derivation chain from any artifact, \texttt{trace --matrix} produces the requirement, scenario and test matrix, and \texttt{daia impact} lists the views, decisions, quality scenarios and tests affected by a change to a given artifact, delimiting where ATAM must reopen in a new cycle. Together with drift detection, which forces a deliberate re-signature whenever an approved model changes, this is how the current version supports successive cycles; it does not yet version baselines per cycle.
 
 \subsection{Workflow}
 
@@ -341,7 +360,7 @@ The toolchain is itself verified by a suite of 68 automated tests, which pass, c
 
 \textbf{Construct validity.} The quality indicators are static approximations: complexity was estimated by counting decision points, duplication by line comparison, and performance efficiency by the presence of patterns rather than by runtime measurement. The retrospective encoding was made after the fact and is evaluated by a rule set that evolved after the baselines were signed; part of the violations reflects this evolution.
 
-\textbf{External validity.} The study involves a single system of moderate size, a single domain, a single language and a single model. The scenario analysis was not conducted with stakeholders, and the system was not evaluated with teachers or real teams, so nothing is claimed about its educational usefulness.
+\textbf{External validity.} The study involves a single system of moderate size, a single domain, a single language and a single model. It covers a single development cycle, so the loop from SP5 back to SP1 is described but not yet observed. The scenario analysis was not conducted with stakeholders, and the system was not evaluated with teachers or real teams, so nothing is claimed about its educational usefulness.
 
 \textbf{Conclusion validity.} There is no control condition, such as unconstrained generation of the same system. The results describe the artifact; the interpretation that the specifications contributed to them is plausible but cannot be isolated by this design, and the results do not support claims of superiority over other approaches.
 
@@ -351,15 +370,15 @@ The toolchain is itself verified by a suite of 68 automated tests, which pass, c
 
 This paper presented DAIA-E, a method and an executable toolchain for AI-assisted software development in which generation is subordinated to specifications decided by people. The method organizes the work in five scope-delimited sprints anchored in BABOK, SWEBOK and SEBoK, expresses quality as measurable scenarios under ISO/IEC 25010:2023, runs architectural evaluation as a cycle, and closes each sprint with a baseline that requires a recorded human decision. The toolchain encodes the project as an ISO/IEC/IEEE 42010:2022 architecture description, enforces the method through correspondence rules and gates, records test evidence and seals baselines with a signed hash of the model state, without calling any LLM itself.
 
-In the case study, the method guided the generation of a web service whose code passed all tests written before generation and met the security and maintainability targets, missing one performance target by a small margin. Encoding the case in the toolchain exposed, as named rule violations, the parts of the method that had been followed only partially. Future work includes applying the toolchain from the start of new projects, comparing it with unconstrained generation and with other spec-driven toolkits in controlled studies, involving stakeholders in the QAW and ATAM steps, and evaluating the effort that keeping the model complete adds to a project.
+In the case study, the method guided the generation of a web service whose code passed all tests written before generation and met the security and maintainability targets, missing one performance target by a small margin. Encoding the case in the toolchain exposed, as named rule violations, the parts of the method that had been followed only partially. Future work includes applying the toolchain from the start of new projects, comparing it with unconstrained generation and with other spec-driven toolkits in controlled studies, involving stakeholders in the QAW and ATAM steps, observing the method over several development cycles with explicit per-cycle baseline versioning in the toolchain, and evaluating the effort that keeping the model complete adds to a project.
 
 \begin{acknowledgements}
 The authors thank the faculty of Inteli for the context that motivated the case study. Claude (Anthropic) was the object of the case study, in generating the code of the system and assisting in drafting its specifications, and was also used to assist in drafting and revising this manuscript from previous texts by the authors. All generated content was critically reviewed by the authors, who take full responsibility for the work.
 \end{acknowledgements}
 
 \begin{funding}
-% TODO(authors): confirm funding statement.
-This work was supported in part by the Graduate Program in Electrical Engineering and Computing of Universidade Presbiteriana Mackenzie.
+% TODO(authors): replace with the actual funding statement before submission.
+This research was funded by lorem ipsum dolor sit amet, consectetur adipiscing elit.
 \end{funding}
 
 \begin{contributions}
@@ -372,7 +391,11 @@ The authors declare that they have no competing interests.
 \end{interests}
 
 \begin{materials}
-The DAIA-E toolchain, including the retrospective encoding of the case study under \texttt{examples/pblrepositorymetrics}, is available at \url{https://github.com/afonsolelis/daia-e-core} under the MIT license. The study involved no human participants and used only synthetic data generated by the system.
+% TODO(authors): replace before submission. Previous draft: the DAIA-E toolchain,
+% including the retrospective encoding of the case study under examples/pblrepositorymetrics,
+% is available at https://github.com/afonsolelis/daia-e-core under the MIT license; the study
+% involved no human participants and used only synthetic data generated by the system.
+The datasets generated and/or analysed during the current study are available in lorem ipsum dolor sit amet.
 \end{materials}
 
 

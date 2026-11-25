@@ -1,0 +1,48 @@
+% DAIA-E as an iterative loop: SP5 feeds SP1 of the next development cycle.
+\documentclass[border=6pt]{standalone}
+\input{estilo-diagramas}
+
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+
+\def\R{3.5}
+
+% --- Sprints on the ring (clockwise from the top) -----------------------
+\node[neg, text width=2.25cm, minimum height=1.0cm] (s1) at (90:\R)
+  {\textbf{SP1 Business}\\drivers and hypothesis};
+\node[req, text width=2.25cm, minimum height=1.0cm] (s2) at (18:\R)
+  {\textbf{SP2 Requirements}\\FR, NFR, scenarios};
+\node[comp, text width=2.25cm, minimum height=1.0cm] (s3) at (-54:\R)
+  {\textbf{SP3 Specification}\\architecture, red tests};
+\node[eng, text width=2.25cm, minimum height=1.0cm] (s4) at (-126:\R)
+  {\textbf{SP4 Implementation}\\generation, green tests};
+\node[tec, text width=2.25cm, minimum height=1.0cm] (s5) at (162:\R)
+  {\textbf{SP5 Validation}\\evidence, limitations};
+
+% --- Baseline transitions (human decision) ------------------------------
+\draw[fx] (s1) to[bend left=22] node[rots, pos=0.5, above right=-1pt] {B1} (s2);
+\draw[fx] (s2) to[bend left=22] node[rots, pos=0.5, right] {B2} (s3);
+\draw[fx] (s3) to[bend left=22] node[rots, pos=0.5, below] {B3} (s4);
+\draw[fx] (s4) to[bend left=22] node[rots, pos=0.5, left] {B4} (s5);
+
+% --- Closing of the cycle -----------------------------------------------
+\draw[-{Stealth[length=2.6mm]}, very thick, oiVermilion!80!black]
+  (s5) to[bend left=22]
+  node[rot, pos=0.45, above left=1pt, align=center, text=oiVermilion!70!black]
+  {B5 \textbf{new cycle}} (s1);
+
+% --- Centre: what is carried over ---------------------------------------
+\node[ctr, text width=3.0cm, align=center, font=\scriptsize] (centre) at (0,0.35)
+  {\textbf{Cycle $k \rightarrow k{+}1$}\\[1pt]
+   verdict, debt, limitations and feedback feed the next SP1};
+
+% --- Inner architectural loop -------------------------------------------
+\node[nota, font=\scriptsize, align=center] at (0,-1.15)
+  {QAW $\rightarrow$ ATAM $\rightarrow$ reassessment\\within each cycle};
+
+% --- Legend -------------------------------------------------------------
+\node[ster, anchor=north, align=center] at (0,-\R-1.05)
+  {B$n$: baseline closed by a recorded human decision};
+
+\end{tikzpicture}
+\end{document}

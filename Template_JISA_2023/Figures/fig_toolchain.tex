@@ -21,32 +21,35 @@
    \textperiodcentered{} \texttt{baselines/}: SP1--SP5 signatures};
 
 % --- Kernel -------------------------------------------------------------
-\node[comp, text width=2.1cm, minimum height=1.45cm] (k1) at (-3.10,-0.35)
-  {\textbf{Schema validator}\\14 artifact kinds};
-\node[comp, text width=2.1cm, minimum height=1.45cm] (k2) at (-0.55,-0.35)
-  {\textbf{Correspondence rules}\\31 rules tied to articles};
-\node[comp, text width=2.1cm, minimum height=1.45cm] (k3) at (2.00,-0.35)
-  {\textbf{Gate engine}\\per sprint; block, warn, info};
-\node[comp, text width=2.1cm, minimum height=1.45cm] (k4) at (4.55,-0.35)
-  {\textbf{Verification runner}\\executes tests, records evidence};
-\node[comp, text width=2.1cm, minimum height=1.45cm] (k5) at (7.10,-0.35)
-  {\textbf{Baseline manager}\\SHA-256 state hash, drift};
-\node[comp, text width=2.1cm, minimum height=1.45cm] (k6) at (9.65,-0.35)
-  {\textbf{Traceability}\\trace, impact, matrix};
+\begin{scope}[every node/.append style={text width=2.25cm, minimum height=1.5cm}]
+\node[comp] (k1) at (-3.30,-0.45) {\textbf{Schema validator}\\14 artifact kinds};
+\node[comp] (k2) at (-0.65,-0.45) {\textbf{Correspondence rules}\\31 rules tied to articles};
+\node[comp] (k3) at ( 2.00,-0.45) {\textbf{Gate engine}\\per sprint; block, warn, info};
+\node[comp] (k4) at ( 4.65,-0.45) {\textbf{Verification runner}\\executes tests, records evidence};
+\node[comp] (k5) at ( 7.30,-0.45) {\textbf{Baseline manager}\\SHA-256 state hash, drift};
+\node[comp] (k6) at ( 9.95,-0.45) {\textbf{Traceability}\\trace, impact, matrix};
+\end{scope}
 \node[grupo, fit=(k1)(k6), label={[ster]below:kernel (Node.js, no external dependencies, no LLM calls)}] (kernel) {};
 
 % --- CLI ----------------------------------------------------------------
-\node[eng, text width=2.3cm, minimum height=0.8cm] (cli) at (12.3,2.05)
+\node[eng, text width=2.5cm, minimum height=1.35cm] (cli) at (13.4,2.05)
   {\textbf{CLI} \texttt{daia}\\next, gate, verify,\\baseline sign, trace};
 
 % --- Flows --------------------------------------------------------------
-\draw[fx] (host.south) -- node[rot, right] {drafts artifacts} (host.south |- model.north);
-\draw[cfg] (human.south) -- node[rot, left] {reviews, decides} (human.south |- model.north);
-\draw[fxs] (host.east) -| node[rot, pos=0.25, above] {runs} (cli.north);
-\draw[cfg] (human.north) -- ++(0,0.45) -| node[rot, pos=0.25, above] {\texttt{baseline sign}} (cli.north west);
-\draw[fxs] (cli.west) -- (model.east);
-\draw[fxs] (model.south) -- node[rot, right] {read and checked} (model.south |- kernel.north);
-\draw[ctl] (cli.south) |- node[rot, pos=0.25, right] {exit $\neq 0$ on block} (kernel.east);
+% actors -> model
+\draw[cfg] (human.south) -- node[rot, left=2pt] {reviews, decides} (human.south |- model.north);
+\draw[fx]  (host.south)  -- node[rot, right=2pt] {drafts artifacts} (host.south |- model.north);
+% actors -> CLI (separate lanes, no crossing)
+\coordinate (cliL) at ($(cli.north)+(-0.6,0)$);
+\coordinate (cliR) at ($(cli.north)+( 0.6,0)$);
+\draw[fxs] (host.east) -- (host.east -| cliL)
+  node[rot, pos=0.5, above=3pt] {runs} -- (cliL);
+\draw[cfg] (human.north) -- ++(0,0.55) coordinate (hn) -- (hn -| cliR)
+  node[rot, pos=0.5, above=2pt] {\texttt{baseline sign}} -- (cliR);
+% CLI -> model and kernel
+\draw[fxs] (cli.west) -- node[rot, above=2pt] {invokes} (model.east);
+\draw[fxs] (model.south) -- node[rot, right=2pt] {read and checked} (model.south |- kernel.north);
+\draw[ctl] (cli.south) |- node[rot, pos=0.3, right=2pt, align=left] {exit $\neq 0$\\on block} (kernel.east);
 
 \end{tikzpicture}
 \end{document}
