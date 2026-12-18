@@ -8,6 +8,7 @@ Acesso pelo Portal de Periódicos CAPES via CAFe (Mackenzie). Base prioritária:
 | `protocolo-busca.md` | Strings exatas de cada base, histórico de buscas do WoS, métricas e lista de exports |
 | `contagens.csv` | Contagens por base e por eixo (na linha S5, `eixo_1` = S5a e `eixo_2` = S5b) |
 | `nucleo.csv` | 78 trabalhos selecionados para leitura prioritária, com coluna de triagem |
+| `posicionamento.html` | Estudo de posicionamento da pesquisa: escada de convergência, tendência anual, grafo de coocorrência entre eixos, matriz de cobertura, lacuna dos BoKs e perguntas de pesquisa (abra no navegador) |
 | `exports/` | Pasta local para os arquivos RIS e CSV das bases (ignorada pelo git; ver abaixo) |
 
 ## Resultado em uma linha
@@ -86,6 +87,10 @@ Arquivos que devem ficar em `exports/`:
 | ACM DL | `daiae_S5_acm_76.ris` / `.csv` | 76 |
 
 Descartar: `savedrecs (2).ris` (667 registros), `daiae_S5_scopus_1045` e `daiae_ieee_1257`. Os nomes `savedrecs (n).ris` dependem da ordem de download; confira pelo número de registros.
+
+## Estudo de posicionamento
+
+`posicionamento.html` usa as contagens das quatro bases e acrescenta medições feitas no OpenAlex em 18/12/2026, com as mesmas strings em título e resumo (sem curingas), porque a sessão CAFe expirou antes delas e porque o OpenAlex é aberto e reproduzível: séries anuais por eixo, coocorrência entre os eixos e a escada de convergência (IA + engenharia de software 3.779 → + processo 524 → + decisão humana 109 → + arquitetura 4 → + requisitos 0 → + BoKs 0). A série anual do eixo S1 não foi medida porque o OpenAlex atingiu o limite diário de consultas. A matriz de cobertura classifica os trabalhos só pelo título.
 
 ## Próximos passos
 
