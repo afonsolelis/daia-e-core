@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Posicionamento da pesquisa DAIA-E</title>
+<meta name="claude:search" content="Estudo de posicionamento de uma pesquisa de pós-doutorado sobre desenvolvimento de software assistido por IA generativa e orientado por especificação. Reúne contagens de Web of Science, Scopus, IEEE Xplore, ACM e OpenAlex em gráficos de barras, séries anuais, um grafo de coocorrência entre eixos temáticos e uma matriz de cobertura. Funciona como um relatório de mapeamento bibliográfico ou análise de lacuna.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e7eced);--soft:light-dark(#545b63,#a3aeb2);--rule:light-dark(#d9dde0,#26343a);--panel:light-dark(#f3f6f6,#132024);--teal:light-dark(#0b5d63,#4fb3b8);--teal2:light-dark(#9fc9cb,#1f5a5e);--acc:light-dark(#d4561c,#e8722f);--data:light-dark(#008f96,#13a3ab);--zero:light-dark(#b9c0c4,#46545a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.58 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;line-height:1.08;margin:0}
+h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:10px}h3{font-size:21px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:70ch}.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+section{padding:48px 0;border-top:1px solid var(--rule)}.lede{color:var(--soft);max-width:70ch}
+.note{font-size:13px;color:var(--soft)}pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}th{font-weight:600;font-size:13px;color:var(--soft)}td.n{text-align:right;font-variant-numeric:tabular-nums}
+.tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 9px;border-radius:4px;opacity:0;transition:opacity .1s;z-index:9;max-width:260px}
+details{margin-top:14px}summary{cursor:pointer;font-size:14px;color:var(--teal);font-weight:500;min-height:32px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{background:var(--teal);color:#fff;font-size:13px}.top .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;padding-block:10px}
+.hero{padding:40px 0 36px}.hero h1{font-size:clamp(32px,4.6vw,52px);max-width:22ch;margin-bottom:16px}
+.hgrid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:36px;margin-top:26px}
+.figs{border-left:1px solid var(--rule);padding-left:24px;display:grid;gap:18px;align-content:start}
+.fig b{display:block;font-family:"Libre Caslon Text",serif;font-size:38px;line-height:1;color:var(--teal);font-weight:400}.fig.acc b{color:var(--acc)}
+.fig span{font-size:14px;color:var(--soft)}
+.ladder{display:grid;gap:10px}.lrow{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 4.5em;gap:12px;align-items:center}
+.lname{font-size:14px;line-height:1.3}.lbar{height:26px;background:var(--panel);border-radius:0 4px 4px 0;position:relative}
+.lbar i{position:absolute;inset:0 auto 0 0;background:var(--data);border-radius:0 4px 4px 0}.lrow.z .lbar{background:none;border:1.5px dashed var(--zero)}
+.lval{font-variant-numeric:tabular-nums;font-weight:600;text-align:right}.lrow.z .lval{color:var(--acc)}
+@media(max-width:820px){.hgrid{grid-template-columns:minmax(0,1fr)}.figs{border-left:0;padding-left:0;border-top:1px solid var(--rule);padding-top:20px;grid-template-columns:repeat(2,minmax(0,1fr))}.lrow{grid-template-columns:minmax(0,1fr) 4em}.lname{grid-column:1/-1}}
+.nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--rule);z-index:5}.nav .scroll{display:flex;gap:4px;white-space:nowrap;padding-block:6px}
+.nav a{color:var(--ink);text-decoration:none;font-size:14px;padding:10px 12px;border-radius:4px}.nav a:hover,.nav a:focus-visible{background:var(--panel)}
+@media(max-width:900px){.nav{position:static}}
+</style>
+<div class="top"><div class="wrap"><span>DAIA-E · estudo de posicionamento para o pós-doutorado</span><span>Dados coletados em 18/12/2026</span></div></div>
+<header class="hero"><div class="wrap">
+<h1>Cada peça do DAIA-E já é estudada. A combinação delas, não.</h1>
+<p class="lede">IA generativa aplicada a processo de desenvolvimento, decisão humana, arquitetura, rastreabilidade e corpos de conhecimento formam linhas de pesquisa que crescem rápido, mas separadas. Quando os ingredientes do método são somados numa mesma busca, a literatura encolhe de milhares de trabalhos para quatro, e depois para nenhum.</p>
+<div class="hgrid">
+<div>
+<h3>Escada de convergência</h3>
+<p class="note">Trabalhos 2020–2026 que combinam IA generativa (L) com cada ingrediente do DAIA-E, acumulando de cima para baixo. OpenAlex, título e resumo. Barras em escala logarítmica.</p>
+<div class="ladder" id="ladder"></div>
+</div>
+<div class="figs">
+<div class="fig"><b>6.477</b><span>registros identificados em WoS, Scopus, IEEE e ACM, antes da deduplicação</span></div>
+<div class="fig"><b>×20</b><span>trabalhos de IA generativa nos eixos do método, de 2023 (60) para 2026 (1.240)</span></div>
+<div class="fig acc"><b>4</b><span>trabalhos no Web of Science juntam IA generativa e BABOK, SWEBOK ou SEBoK</span></div>
+<div class="fig acc"><b>0</b><span>trabalhos juntam processo, decisão humana, arquitetura e requisitos com IA</span></div>
+</div>
+</div>
+</div></header>
+
+<nav class="nav" aria-label="Seções"><div class="wrap scroll">
+<a href="#conclusao">Conclusão</a><a href="#corpus">Corpus</a><a href="#tendencia">Tendência</a><a href="#grafo">Grafo dos eixos</a><a href="#cobertura">Cobertura</a><a href="#lacuna">Lacuna dos BoKs</a><a href="#perguntas">Perguntas</a><a href="#metodo">Método e limites</a><a href="#referencias">Referências</a>
+</div></nav>
+
+<style>
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:22px}
+.cols div{border-top:3px solid var(--teal);padding-top:12px}.cols div.acc{border-color:var(--acc)}
+.cols p{font-size:15px}
+@media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="conclusao"><div class="wrap">
+<h2>O espaço do DAIA-E é a integração, ancorada em corpos de conhecimento</h2>
+<p>A literatura recente tem trabalhos sobre desenvolvimento orientado por especificação com LLMs, sobre humano no circuito, sobre IA para decisões arquiteturais e sobre rastreabilidade com LLMs. Na medição pelo OpenAlex, nenhum trabalho combina os quatro eixos, e quase nenhum usa BABOK, SWEBOK ou SEBoK como referência para verificar o que a IA produz. O DAIA-E propõe justamente isso: sprints fechadas por baselines com decisão humana registrada, verificadas por um CLI contra os corpos de conhecimento.</p>
+<div class="cols">
+<div><h3>O que já existe</h3><p>Muitos trabalhos isolados por eixo: 524 sobre processo, 547 sobre arquitetura, 654 sobre governança humana, todos com IA generativa (OpenAlex). Em 2026 surgiu uma primeira onda de trabalhos que se dizem spec-driven (52 no ano).</p></div>
+<div><h3>Onde a literatura se cruza pouco</h3><p>Processo com decisão humana tem 109 trabalhos. Com arquitetura, sobram 4. Arquitetura e requisitos se cruzam em só 8 trabalhos, e spec-driven com governança em 5.</p></div>
+<div class="acc"><h3>Onde ninguém está</h3><p>IA generativa com os quatro eixos juntos: 0. Spec-driven com corpos de conhecimento: 0. Corpos de conhecimento com arquitetura: 0. É aqui que a proposta se posiciona.</p></div>
+</div>
+</div></section>
+
+<style>
+.bt td.n{width:5.2em}.bt tr.wos td{font-weight:600}.bt .bar{display:block;height:8px;background:var(--data);border-radius:0 3px 3px 0;margin-top:5px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 8px}
+.tabs button{font:inherit;font-size:14px;min-height:44px;padding:0 16px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:4px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.tabs button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+</style>
+<section id="corpus"><div class="wrap">
+<h2>O corpus: 6.477 registros em quatro bases, com o Web of Science como referência</h2>
+<p class="lede">A busca principal cruza IA generativa (L) com quatro eixos do método. A complementar (S5) cobre corpos de conhecimento e modelagem e traz só o que não estava na principal. A coluna União já tira as duplicatas dentro de cada base.</p>
+<div class="tabs" role="group" aria-label="Busca">
+<button id="t14" aria-pressed="true">Busca principal (S1–S4)</button><button id="t5" aria-pressed="false">Busca complementar (S5)</button>
+</div>
+<div class="scroll"><table class="bt stack" id="basetab"></table></div>
+<p class="note">S1 processo e método · S2 arquitetura · S3 requisitos e rastreabilidade · S4 governança e decisão humana · S5a corpos de conhecimento · S5b modelagem. IEEE em título, resumo e palavras-chave; ACM só no resumo.</p>
+</div></section>
+
+<style>
+.chart{width:100%;height:280px;display:block}.chart text{fill:var(--soft);font:12px Inter,sans-serif}
+.chart .grid{stroke:var(--rule);stroke-width:1}.chart .b{fill:var(--data)}.chart .b.hl{fill:var(--acc)}
+.chart .b:hover,.chart .b:focus{opacity:.8}
+.sm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:26px}
+.sm figure{margin:0}.sm figcaption{font-size:14px;font-weight:600;margin-bottom:2px}.sm figcaption span{font-weight:400;color:var(--soft)}
+.sm .chart{height:150px}
+@media(max-width:820px){.sm{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.sm{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="tendencia"><div class="wrap">
+<h2>O tema explodiu em 2025 e 2026, e os corpos de conhecimento ficaram de fora</h2>
+<p class="lede">Trabalhos que cruzam IA generativa com qualquer eixo do método (S1 a S4), por ano de publicação. O crescimento começa em 2023, com o ChatGPT, e acelera nos dois anos seguintes.</p>
+<svg class="chart" id="yearAll" role="img" aria-label="Trabalhos por ano, 2020 a 2026"></svg>
+<p class="note">OpenAlex, título e resumo, artigos e trabalhos de congresso. 2026 vai até 18/12, e trabalhos do fim do ano ainda entram na base nos meses seguintes.</p>
+<h3 style="margin-top:30px">Cada eixo, em escala própria</h3>
+<p>Todos sobem, menos os corpos de conhecimento sem IA, que seguem em 22 a 31 trabalhos por ano. Spec-driven quase não existia até 2025 e somou 52 trabalhos em 2026.</p>
+<div class="sm" id="sm"></div>
+<details><summary>Ver os números por ano</summary><div class="scroll"><table id="yeartab"></table></div></details>
+</div></section>
+
+<style>
+.ggrid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:32px;align-items:start}
+#graph{width:100%;height:520px;display:block}#graph text{font:13px Inter,sans-serif;fill:var(--ink)}#graph .sub{fill:var(--soft);font-size:12px}
+#graph .edge{stroke:var(--data);stroke-linecap:round}#graph .edge.zero{stroke:var(--acc);stroke-dasharray:4 5}
+#graph .node{fill:var(--teal2);stroke:var(--bg);stroke-width:2}#graph .node.dai{fill:var(--data)}
+#graph g.hit{cursor:default}#graph g.hit:hover .edge,#graph g.hit:focus .edge{stroke:var(--acc)}
+.legend{display:grid;gap:8px;font-size:14px}.legend span{display:inline-block;width:34px;vertical-align:middle;margin-right:8px;border-top:3px solid var(--data)}.legend span.z{border-top:2px dashed var(--acc)}.legend span.t{border-top-width:1px}
+.mx td,.mx th{text-align:center;padding:6px}.mx th:first-child,.mx td:first-child{text-align:left}
+@media(max-width:820px){.ggrid{grid-template-columns:minmax(0,1fr)}#graph{height:420px}}
+</style>
+<section id="grafo"><div class="wrap">
+<h2>Os eixos mal se tocam: o grafo mostra pontes finas e buracos</h2>
+<p class="lede">Cada nó é um eixo combinado com IA generativa e seu tamanho é o número de trabalhos. A espessura da ligação é o número de trabalhos que tratam dos dois eixos ao mesmo tempo. As ligações tracejadas em laranja não têm nenhum trabalho.</p>
+<div class="ggrid">
+<svg id="graph" role="img" aria-label="Grafo de coocorrência entre os eixos de pesquisa"></svg>
+<div>
+<div class="legend">
+<div><span></span>ligação forte (10 trabalhos ou mais; a maior tem 109)</div>
+<div><span class="t" style="opacity:.5"></span>ligação fraca (1 a 9 trabalhos)</div>
+<div><span class="z"></span>nenhum trabalho</div>
+</div>
+<h3 style="margin-top:22px">O que o grafo diz</h3>
+<p>A ponte mais forte é processo com governança humana (109). Arquitetura, o centro da SP3 do DAIA-E, se liga mal a tudo: 8 trabalhos com requisitos, 18 com processo, 1 com spec-driven.</p>
+<p>Os corpos de conhecimento citados pelo nome ficam quase isolados: 0 ligação com arquitetura, com modelagem e com spec-driven, e 1 ou 2 trabalhos com os demais eixos.</p>
+<p class="note">Passe o cursor numa ligação para ver o número. OpenAlex, 2020–2026.</p>
+</div>
+</div>
+<details><summary>Ver a matriz de coocorrência</summary><div class="scroll"><table class="mx" id="mxtab"></table></div></details>
+</div></section>
+
+<style>
+.cov th{writing-mode:horizontal-tb}.cov td.c{text-align:center;font-size:15px}.cov td.c b{color:var(--teal)}
+.cov tr.me td{background:var(--panel);font-weight:600}.cov tr.me td.c b{color:var(--acc)}
+</style>
+<section id="cobertura"><div class="wrap">
+<h2>Os trabalhos mais próximos cobrem um ou dois ingredientes; o DAIA-E, seis</h2>
+<p class="lede">Os trabalhos do núcleo de leitura que mais se aproximam do DAIA-E, marcados pelos ingredientes que o título indica. É uma classificação preliminar, só pelo título, a confirmar na leitura completa.</p>
+<div class="scroll"><table class="cov" id="covtab"></table></div>
+<p class="note">● tratado no título · – não aparece no título. Spec: desenvolvimento orientado por especificação. Governança: decisão, supervisão ou governança humana. Arquitetura: descrição ou decisão arquitetural. Rastreab.: rastreabilidade. BoK: BABOK, SWEBOK ou SEBoK. Modelagem: BPMN, UML, SysML, MBSE.</p>
+</div></section>
+
+<style>
+.gap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:start}
+.pair{display:grid;gap:14px;margin-top:12px}.prow{display:grid;grid-template-columns:7em minmax(0,1fr);gap:12px;align-items:center;font-size:14px}
+.pbars{display:grid;gap:4px}.pbars div{height:18px;border-radius:0 3px 3px 0;background:var(--teal2);display:flex;align-items:center;padding-left:6px;font-size:12px;font-weight:600;color:var(--ink);white-space:nowrap}
+.pbars div.ia{background:var(--acc);color:#fff}
+@media(max-width:820px){.gap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="lacuna"><div class="wrap">
+<h2>Os corpos de conhecimento são citados, mas quase nunca junto com IA generativa</h2>
+<div class="gap">
+<div>
+<p>BABOK, SWEBOK e SEBoK aparecem em 107 trabalhos no Scopus e 184 no OpenAlex entre 2020 e 2026. Os que combinam esses guias com IA generativa são poucos o bastante para ler todos numa tarde: 7 no Scopus, 4 no WoS, 4 no IEEE, nenhum na ACM.</p>
+<p>Pelos títulos, esses poucos trabalhos usam os guias para outra coisa: avaliar currículos de ensino de engenharia de software contra o SWEBOK, medir produtividade com o Copilot ou elicitar requisitos de segurança. Nenhum título indica o uso do guia como ponto de checagem de um processo de desenvolvimento assistido por IA, que é o papel dos BoKs no DAIA-E (Art. X da constituição).</p>
+<p class="note">"Pelo nome" quer dizer BABOK, SWEBOK, SEBoK ou o título completo de cada guia. O termo genérico "body of knowledge" foi descartado porque traz artigos de outras áreas.</p>
+</div>
+<div>
+<h3>Trabalhos que citam os guias, com e sem IA</h3>
+<div class="pair" id="pair"></div>
+<p class="note" style="margin-top:12px">Barra clara: todos os trabalhos que citam os guias pelo nome. Barra laranja: os que também tratam de IA generativa. 2020–2026. O WoS, o IEEE e a ACM não foram medidos sem IA.</p>
+</div>
+</div>
+</div></section>
+
+<style>
+.rq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:20px}
+.rq div{background:var(--panel);padding:18px 18px 8px;border-radius:4px}.rq b{font-family:"Libre Caslon Text",serif;font-weight:400;font-size:26px;color:var(--teal);display:block;margin-bottom:4px}
+.rq p{font-size:15px}
+@media(max-width:820px){.rq{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="perguntas"><div class="wrap">
+<h2>Três perguntas de pesquisa que saem direto das lacunas</h2>
+<p class="lede">Cada pergunta ocupa um buraco do grafo e pode ser respondida com os artefatos que o DAIA-E já produz: baselines assinadas, cenários de qualidade, matrizes de rastreabilidade e relatórios do CLI.</p>
+<div class="rq">
+<div><b>P1</b><p><strong>Corpos de conhecimento como verificação.</strong> Pontos de checagem derivados de BABOK, SWEBOK e SEBoK, verificados por um CLI, reduzem requisitos inventados e quebras de rastreabilidade em desenvolvimento assistido por IA?</p><p class="note">Lacuna: BoK × IA, de 0 a 7 trabalhos por base.</p></div>
+<div><b>P2</b><p><strong>Decisão humana na arquitetura.</strong> Baselines fechadas por decisão humana registrada mudam a qualidade arquitetural, medida por cenários QAW e riscos ATAM, em relação a fluxos spec-driven sem esses portões?</p><p class="note">Lacuna: processo, governança e arquitetura juntos, 4 trabalhos.</p></div>
+<div><b>P3</b><p><strong>Rastreabilidade de ponta a ponta.</strong> Um modelo único de artefatos, do negócio (BPMN, IDEF0) ao teste, mantém a rastreabilidade quando a IA gera a maior parte do conteúdo?</p><p class="note">Lacuna: os quatro eixos juntos, 0 trabalho.</p></div>
+</div>
+</div></section>
+
+<style>
+.mt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.mt ul{margin:0;padding-left:18px}.mt li{margin-bottom:8px;font-size:15px}
+@media(max-width:820px){.mt{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="metodo"><div class="wrap">
+<h2>Como os números foram obtidos e onde eles podem enganar</h2>
+<div class="mt">
+<div>
+<h3>Método</h3>
+<ul>
+<li><strong>Bases e recorte.</strong> Web of Science (base prioritária), Scopus, IEEE Xplore e ACM DL, via Portal CAPES e CAFe, em 18/12/2026. 2020 a 2026, artigos de periódico e de congresso.</li>
+<li><strong>Strings.</strong> Bloco fixo de IA generativa (L) com cada eixo: S1 processo, S2 arquitetura, S3 requisitos, S4 governança humana, S5a corpos de conhecimento, S5b modelagem. As strings exatas estão em <code>docs/revisao-bibliografica/protocolo-busca.md</code> no daia-e-core.</li>
+<li><strong>Tendência, grafo e escada.</strong> OpenAlex, mesmas strings em título e resumo, sem curingas (o OpenAlex aplica radicalização), 2020–2026, tipos article e review. O OpenAlex foi usado porque a sessão CAFe expirou e porque qualquer pessoa pode reproduzir as consultas.</li>
+<li><strong>Cobertura.</strong> Classificação dos trabalhos pelo título, feita para orientar a leitura.</li>
+</ul>
+</div>
+<div>
+<h3>Limites</h3>
+<ul>
+<li><strong>Bases diferentes, números diferentes.</strong> O OpenAlex mede título e resumo e indexa conteúdo diferente do WoS e do Scopus. Os números servem para comparar eixos entre si, não para somar com os das outras bases.</li>
+<li><strong>2026 incompleto.</strong> A série anual vai até 18/12/2026, e as bases ainda incluem trabalhos do fim do ano nos meses seguintes. O crescimento real de 2026 tende a ser maior.</li>
+<li><strong>O bloco L é amplo.</strong> Sozinho, ele traz mais de um milhão de trabalhos no OpenAlex, porque "LLM" também é sigla de um título de pós-graduação em Direito e "AI-assisted" é comum na medicina. Por isso a escada começa em IA com engenharia de software.</li>
+<li><strong>Falta uma série.</strong> O OpenAlex atingiu o limite diário de consultas antes da série anual do eixo S1.</li>
+<li><strong>Zero na busca não é zero no mundo.</strong> Um trabalho pode tratar do tema com outras palavras. A triagem do corpus de 6.477 registros é o que confirma a lacuna.</li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<style>
+.refs{columns:2;column-gap:32px;font-size:14px;padding-left:18px}.refs li{break-inside:avoid;margin-bottom:10px}
+.refs a{color:var(--teal);overflow-wrap:anywhere}
+@media(max-width:820px){.refs{columns:1}}
+footer{background:var(--teal);color:#fff;font-size:13px;padding:22px 0}
+</style>
+<section id="referencias"><div class="wrap">
+<h2>Trabalhos mais próximos, para ler primeiro</h2>
+<p class="lede">Selecionados do núcleo de 78 trabalhos (<code>nucleo.csv</code>) pela proximidade com o DAIA-E.</p>
+<ol class="refs" id="refs"></ol>
+</div></section>
+<footer><div class="wrap">Estudo de posicionamento do DAIA-E · dados de Web of Science, Scopus, IEEE Xplore, ACM DL e OpenAlex coletados em 18/12/2026 · protocolo completo em docs/revisao-bibliografica no repositório daia-e-core</div></footer>
+<div class="tip" id="tip" role="status"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const fmt=n=>n==null?'–':n.toLocaleString('pt-BR');
+const tip=$('tip');
+const show=(e,t)=>{tip.textContent=t;tip.style.opacity=1;const x=Math.min(e.clientX+14,innerWidth-270);tip.style.left=x+'px';tip.style.top=(e.clientY+14)+'px'};
+const hide=()=>{tip.style.opacity=0};
+const NS='http://www.w3.org/2000/svg';
+
+/* escada */
+const ladder=[
+['IA generativa + engenharia de software',3779],
+['+ processo e método (S1)',524],
+['+ decisão humana (S4)',109],
+['+ arquitetura (S2)',4],
+['+ requisitos e rastreabilidade (S3)',0],
+['+ corpos de conhecimento (BoK)',0]];
+const lmax=Math.log10(ladder[0][1]+1);
+$('ladder').innerHTML=ladder.map(([n,v])=>`<div class="lrow${v===0?' z':''}"><div class="lname">${n}</div><div class="lbar">${v?`<i style="width:${(Math.log10(v+1)/lmax*100).toFixed(1)}%"></i>`:''}</div><div class="lval">${fmt(v)}</div></div>`).join('');
+
+/* corpus */
+const B14={cols:['S1','S2','S3','S4','União'],rows:[['Web of Science','TS',212,227,476,209,1034],['Scopus','TITLE-ABS-KEY',488,627,1060,451,2401],['IEEE Xplore','Título, resumo, palavras-chave',180,162,354,161,780],['ACM DL','Resumo',90,26,65,80,242]]};
+const B5={cols:['S5a BoKs','S5b Modelagem','S5','Novos','IA × BoK pelo nome'],rows:[['Web of Science','TS',183,522,624,544,4],['Scopus','TITLE-ABS-KEY',362,822,1046,860,7],['IEEE Xplore','Título, resumo, palavras-chave',130,527,610,544,4],['ACM DL','Resumo',15,74,80,76,0]]};
+function base(d,barCol){const mx=Math.max(...d.rows.map(r=>r[2+barCol]));
+$('basetab').innerHTML=`<thead><tr><th>Base</th><th>Campo</th>${d.cols.map(c=>`<th style="text-align:right">${c}</th>`).join('')}</tr></thead><tbody>${d.rows.map((r,i)=>`<tr class="${i===0?'wos':''}"><td>${r[0]}</td><td>${r[1]}</td>${r.slice(2).map((v,j)=>`<td class="n">${fmt(v)}${j===barCol?`<span class="bar" style="width:${(v/mx*100).toFixed(0)}%"></span>`:''}</td>`).join('')}</tr>`).join('')}</tbody>`}
+const setTab=w=>{$('t14').setAttribute('aria-pressed',w===14);$('t5').setAttribute('aria-pressed',w===5);w===14?base(B14,4):base(B5,3)};
+$('t14').addEventListener('click',()=>setTab(14));$('t5').addEventListener('click',()=>setTab(5));setTab(14);
+
+/* séries anuais */
+const Y=[2020,2021,2022,2023,2024,2025,2026];
+const S={
+'Todos os eixos (S1–S4)':[29,32,31,60,153,383,1240],
+'Arquitetura (S2)':[13,14,9,18,35,108,350],
+'Requisitos e rastreabilidade (S3)':[8,7,9,14,39,80,252],
+'Governança humana (S4)':[2,5,2,10,34,107,494],
+'Modelagem (S5b)':[36,35,44,24,56,158,361],
+'Spec-driven':[1,0,0,0,2,2,52],
+'Corpos de conhecimento, sem IA':[26,30,22,25,23,31,27]};
+function bars(svg,vals,opts={}){
+ const w=svg.clientWidth||600,h=svg.clientHeight||200,pl=opts.small?30:44,pb=24,pt=12,pr=6;
+ const mx=Math.max(...vals)||1;const nice=mx<=10?10:Math.ceil(mx/(10**Math.floor(Math.log10(mx))))*(10**Math.floor(Math.log10(mx)));
+ const iw=w-pl-pr,ih=h-pb-pt,bw=iw/vals.length;svg.innerHTML='';
+ const ticks=opts.small?[0,nice]:[0,nice/2,nice];
+ for(const t of ticks){const y=pt+ih-(t/nice)*ih;const l=document.createElementNS(NS,'line');l.setAttribute('class','grid');l.setAttribute('x1',pl);l.setAttribute('x2',w-pr);l.setAttribute('y1',y);l.setAttribute('y2',y);svg.appendChild(l);
+  const tx=document.createElementNS(NS,'text');tx.setAttribute('x',pl-6);tx.setAttribute('y',y+4);tx.setAttribute('text-anchor','end');tx.textContent=fmt(t);svg.appendChild(tx)}
+ vals.forEach((v,i)=>{const bh=Math.max(v?2:0,(v/nice)*ih),x=pl+i*bw+bw*0.18,bwid=bw*0.64,y=pt+ih-bh;
+  const p=document.createElementNS(NS,'path');const r=Math.min(4,bwid/2,bh);
+  p.setAttribute('d',bh?`M${x},${pt+ih}V${y+r}Q${x},${y} ${x+r},${y}H${x+bwid-r}Q${x+bwid},${y} ${x+bwid},${y+r}V${pt+ih}Z`:'');
+  p.setAttribute('class','b'+(opts.hl&&i===vals.length-1?' hl':''));p.setAttribute('tabindex','0');p.setAttribute('aria-label',`${Y[i]}: ${v}`);
+  const hit=document.createElementNS(NS,'rect');hit.setAttribute('x',pl+i*bw);hit.setAttribute('y',pt);hit.setAttribute('width',bw);hit.setAttribute('height',ih);hit.setAttribute('fill','transparent');
+  const msg=`${Y[i]}: ${fmt(v)} trabalhos`;for(const el of [p,hit]){el.addEventListener('pointermove',e=>show(e,msg));el.addEventListener('pointerleave',hide)}
+  p.addEventListener('focus',e=>{const b=p.getBoundingClientRect();show({clientX:b.left,clientY:b.top-30},msg)});p.addEventListener('blur',hide);
+  svg.appendChild(hit);svg.appendChild(p);
+  if(!opts.small||i%3===0||i===vals.length-1){const tx=document.createElementNS(NS,'text');tx.setAttribute('x',pl+i*bw+bw/2);tx.setAttribute('y',h-6);tx.setAttribute('text-anchor','middle');tx.textContent=Y[i];svg.appendChild(tx)}
+  if(!opts.small&&(i===vals.length-1||i===3)){const tv=document.createElementNS(NS,'text');tv.setAttribute('x',pl+i*bw+bw/2);tv.setAttribute('y',y-6);tv.setAttribute('text-anchor','middle');tv.style.fill='var(--ink)';tv.style.fontWeight='600';tv.textContent=fmt(v);svg.appendChild(tv)}
+ })}
+const sm=$('sm');const smKeys=Object.keys(S).slice(1);
+sm.innerHTML=smKeys.map((k,i)=>`<figure><figcaption>${k} <span>· ${fmt(S[k].reduce((a,b)=>a+b,0))} no período</span></figcaption><svg class="chart" id="sm${i}" role="img" aria-label="${k} por ano"></svg></figure>`).join('');
+$('yeartab').innerHTML=`<thead><tr><th>Eixo, com IA generativa</th>${Y.map(y=>`<th style="text-align:right">${y}</th>`).join('')}</tr></thead><tbody>${Object.entries(S).map(([k,v])=>`<tr><td>${k}</td>${v.map(x=>`<td class="n">${fmt(x)}</td>`).join('')}</tr>`).join('')}</tbody>`;
+function drawYears(){bars($('yearAll'),S['Todos os eixos (S1–S4)']);smKeys.forEach((k,i)=>bars($('sm'+i),S[k],{small:true,hl:k==='Spec-driven'}))}
+const roY=new ResizeObserver(drawYears);roY.observe($('yearAll'));
+
+/* grafo */
+const N=[
+{id:'S1',n:'Processo',v:524},{id:'S4',n:'Decisão humana',v:654},{id:'S2',n:'Arquitetura',v:547},{id:'S3',n:'Requisitos e rastreab.',v:409},
+{id:'BOK',n:'BoKs pelo nome',v:11},{id:'S5a',n:'BoKs e eng. de sistemas',v:527},{id:'S5b',n:'Modelagem',v:714},{id:'SPEC',n:'Spec-driven',v:57}];
+const P={'S1|S2':18,'S1|S3':34,'S1|S4':109,'S1|S5a':9,'S1|S5b':12,'S1|BOK':2,'S1|SPEC':16,'S2|S3':8,'S2|S4':27,'S2|S5a':12,'S2|S5b':12,'S2|BOK':0,'S2|SPEC':1,'S3|S4':23,'S3|S5a':12,'S3|S5b':33,'S3|BOK':1,'S3|SPEC':2,'S4|S5a':6,'S4|S5b':4,'S4|BOK':1,'S4|SPEC':5,'S5a|S5b':72,'S5a|BOK':11,'S5a|SPEC':0,'S5b|BOK':0,'S5b|SPEC':1,'BOK|SPEC':0};
+const pv=(a,b)=>P[a+'|'+b]??P[b+'|'+a];
+function graph(){const svg=$('graph');const w=svg.clientWidth||600,h=svg.clientHeight||500;svg.innerHTML='';
+ const cx=w/2,cy=h/2,R=Math.min(w,h)/2-(w<500?70:86);const pos={};
+ N.forEach((d,i)=>{const a=-Math.PI/2+i*2*Math.PI/N.length;pos[d.id]=[cx+R*Math.cos(a),cy+R*Math.sin(a),a]});
+ const ge=document.createElementNS(NS,'g');svg.appendChild(ge);
+ for(let i=0;i<N.length;i++)for(let j=i+1;j<N.length;j++){const a=N[i],b=N[j],v=pv(a.id,b.id);if(v==null)continue;
+  const [x1,y1]=pos[a.id],[x2,y2]=pos[b.id];const g=document.createElementNS(NS,'g');g.setAttribute('class','hit');g.setAttribute('tabindex','0');
+  const msg=`${a.n} + ${b.n}: ${fmt(v)} trabalho${v===1?'':'s'}`;g.setAttribute('aria-label',msg);
+  const hl=document.createElementNS(NS,'line');for(const [k,val] of [['x1',x1],['y1',y1],['x2',x2],['y2',y2]])hl.setAttribute(k,val);hl.setAttribute('stroke','transparent');hl.setAttribute('stroke-width',14);
+  const l=hl.cloneNode();l.setAttribute('class','edge'+(v===0?' zero':''));l.removeAttribute('stroke');l.setAttribute('stroke-width',v===0?1.5:(0.8+Math.sqrt(v)*0.85).toFixed(2));if(v>0&&v<10)l.setAttribute('stroke-opacity',.4);
+  g.appendChild(hl);g.appendChild(l);g.addEventListener('pointermove',e=>show(e,msg));g.addEventListener('pointerleave',hide);
+  g.addEventListener('focus',()=>{const b=svg.getBoundingClientRect();show({clientX:b.left+(x1+x2)/2,clientY:b.top+(y1+y2)/2},msg)});g.addEventListener('blur',hide);ge.appendChild(g)}
+ const vmax=Math.max(...N.map(d=>d.v));
+ N.forEach(d=>{const [x,y,a]=pos[d.id];const r=8+Math.sqrt(d.v/vmax)*24;
+  const c=document.createElementNS(NS,'circle');c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r',r);c.setAttribute('class','node'+(['BOK','SPEC'].includes(d.id)?' dai':''));
+  const msg=`${d.n}: ${fmt(d.v)} trabalhos com IA generativa`;c.addEventListener('pointermove',e=>show(e,msg));c.addEventListener('pointerleave',hide);svg.appendChild(c);
+  const ca=Math.cos(a),sa=Math.sin(a);const lx=x+ca*(r+8),ly=y+sa*(r+8)+(sa>0.3?10:sa<-0.3?-4:4);
+  const anchor=ca>0.3?'start':ca<-0.3?'end':'middle';
+  const t=document.createElementNS(NS,'text');t.setAttribute('x',lx);t.setAttribute('y',ly);t.setAttribute('text-anchor',anchor);t.textContent=d.n;svg.appendChild(t);
+  const t2=document.createElementNS(NS,'text');t2.setAttribute('x',lx);t2.setAttribute('y',ly+15);t2.setAttribute('text-anchor',anchor);t2.setAttribute('class','sub');t2.textContent=fmt(d.v);svg.appendChild(t2)})}
+const roG=new ResizeObserver(graph);roG.observe($('graph'));
+$('mxtab').innerHTML=`<thead><tr><th></th>${N.map(d=>`<th>${d.n}</th>`).join('')}</tr></thead><tbody>${N.map(a=>`<tr><td>${a.n}</td>${N.map(b=>`<td>${a.id===b.id?fmt(a.v):fmt(pv(a.id,b.id))}</td>`).join('')}</tr>`).join('')}</tbody>`;
+
+/* cobertura */
+const K=['Spec','Governança','Arquitetura','Rastreab.','BoK','Modelagem'];
+const C=[
+['Bello et al., 2026 · Spec-Driven AI: multiagent framework for specification-centric SDLC automation',[1,0,0,0,0,0]],
+['Garg, 2026 · Specifications as governance artifacts: human-AI collaboration and oversight',[1,1,0,0,0,0]],
+['Latifaj et al., 2026 · From generation to governance: specification-driven development with LLMs',[1,1,0,0,0,0]],
+['Paduraru et al., 2026 · CARET: spec-driven framework for governed agentic code generation',[1,1,0,0,0,0]],
+['Seyff e Glinz, 2026 · From sketches to specs: lightweight metamodeling for spec-driven development',[1,0,0,0,0,1]],
+['Takerngsaksiri et al., 2025 · Human-in-the-loop software development agents',[0,1,0,0,0,0]],
+['Manias et al., 2026 · Architecting human oversight in AI-enabled software systems',[0,1,1,0,0,0]],
+['Esposito et al., 2026 · Generative AI for software architecture',[0,0,1,0,0,0]],
+['Su et al., 2026 · Mining architectural decisions and trade-offs from ADRs with LLMs',[0,0,1,0,0,0]],
+['Fuchß et al., 2025 · LiSSA: traceability link recovery through retrieval-augmented generation',[0,0,0,1,0,0]],
+['Barrak, 2025 · Traceability and accountability in multi-agent LLM pipelines',[0,1,0,1,0,0]],
+['Algburi et al., 2026 · LLM-based evaluation of curriculum coverage against SWEBOK 4.0a',[0,0,0,0,1,0]],
+['Melo et al., 2026 · Enhancing the MBSE process with agentic AI',[0,0,0,0,0,1]],
+['DAIA-E · método proposto',[1,1,1,1,1,1]]];
+$('covtab').innerHTML=`<thead><tr><th>Trabalho</th>${K.map(k=>`<th style="text-align:center">${k}</th>`).join('')}</tr></thead><tbody>${C.map(([n,v],i)=>`<tr class="${i===C.length-1?'me':''}"><td>${n}</td>${v.map(x=>`<td class="c">${x?'<b>●</b>':'–'}</td>`).join('')}</tr>`).join('')}</tbody>`;
+$('covtab').classList.add('stack');
+
+/* lacuna BoK */
+const G=[['Scopus',107,7],['OpenAlex',184,11],['Web of Science',null,4],['IEEE Xplore',null,4],['ACM DL',null,0]];
+const gm=184;
+$('pair').innerHTML=G.map(([n,all,ia])=>`<div class="prow"><div>${n}</div><div class="pbars">${all!=null?`<div style="width:${(all/gm*100).toFixed(0)}%">${fmt(all)}</div>`:''}<div class="ia" style="width:${Math.max(ia/gm*100,ia?6:0).toFixed(0)}%;${ia?'':'background:none;color:var(--acc)'}">${fmt(ia)}</div></div></div>`).join('');
+
+/* referências */
+const R=[
+['Bello, J.C. et al. (2026). Spec-Driven AI: A Multiagent Framework for Specification-Centric SDLC Automation. ICSME 2026.','10.1109/ICSME67971.2026.00092'],
+['Latifaj, M. et al. (2026). From Generation to Governance: A Conceptual Framework for Specification-Driven Development with Large Language Models. MODELS 2026.','10.1145/3837062.3838892'],
+['Garg, N. (2026). Specifications as Governance Artifacts: Human-AI Collaboration and Oversight for AI-Generated Code. IEEE GAISS 2026.','10.1109/GAISS66401.2026.11779695'],
+['Paduraru, C. et al. (2026). CARET: A Spec-Driven Development Framework for Contract-Aware Repository Editing and Governed Agentic Code Generation. Procedia Computer Science.','10.1016/j.procs.2026.09.499'],
+['Takerngsaksiri, W. et al. (2025). Human-In-the-Loop Software Development Agents. ICSE-SEIP 2025.','10.1109/ICSE-SEIP66354.2025.00036'],
+['Manias, G. et al. (2026). Architecting Human Oversight in AI-Enabled Software Systems: From Principles to Implementation. ICSA-C 2026.','10.1109/ICSA-C68850.2026.00034'],
+['Esposito, M. et al. (2026). Generative AI for software architecture. Applications, challenges, and future directions. Journal of Systems and Software.','10.1016/j.jss.2025.112607'],
+['Dhar, R. et al. (2024). Can LLMs Generate Architectural Design Decisions? An Exploratory Empirical Study. ICSA 2024.','10.1109/ICSA59870.2024.00016'],
+['Fuchß, D. et al. (2025). LiSSA: Toward Generic Traceability Link Recovery Through Retrieval-Augmented Generation. ICSE 2025.','10.1109/ICSE55347.2025.00186'],
+['Algburi, A. et al. (2026). LLM-Based Evaluation of Software Engineering Curriculum Coverage Against SWEBOK 4.0a: A Case Study. IISEC 2026.','10.1109/IISEC69317.2026.11418484'],
+['Pereira, J. et al. (2024). Leveraging Open Source LLMs for Software Engineering Education and Training. CSEE&T 2024.','10.1109/CSEET62301.2024.10663055'],
+['Melo, W. et al. (2026). Enhancing the MBSE Process with Agentic AI. IEEE SysCon 2026.','10.1109/SysCon66367.2026.11503504'],
+['Fan, A. et al. (2023). Large Language Models for Software Engineering: Survey and Open Problems. ICSE-FoSE 2023.','10.1109/ICSE-FoSE59343.2023.00008'],
+['Abrahão, S. et al. (2025). Software Engineering by and for Humans in an AI Era. ACM TOSEM.','10.1145/3715111']];
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('refs').innerHTML=R.map(([t,d])=>`<li>${esc(t)} <a href="https://doi.org/${esc(d)}">doi:${esc(d)}</a></li>`).join('');
+}
+</script>
+</body>
+</html>

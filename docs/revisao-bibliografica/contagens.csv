@@ -1,0 +1,9 @@
+busca,base,campo,eixo_1,eixo_2,eixo_3,eixo_4,uniao_ou_S5,novos_ou_exportados,ia_x_boks_pelo_nome
+S1-S4,Web of Science,TS,212,227,476,209,1034,1034,
+S1-S4,Scopus,TITLE-ABS-KEY,488,627,1060,451,2401,2401,
+S1-S4,IEEE Xplore,Titulo+Resumo+Palavras-chave,180,162,354,161,780,780,
+S1-S4,ACM DL,Abstract,90,26,65,80,242,238,
+S5,Web of Science,TS,183,522,,,624,544,4
+S5,Scopus,TITLE-ABS-KEY,362,822,,,1046,860,7
+S5,IEEE Xplore,Titulo+Resumo+Palavras-chave,130,527,,,610,544,4
+S5,ACM DL,Abstract,15,74,,,80,76,0
