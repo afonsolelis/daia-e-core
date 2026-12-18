@@ -1,0 +1,79 @@
+eixo,titulo,ano,primeiro_autor,veiculo,tipo,doi,citacoes_18dez2026,bases,triagem
+S1 Processo,Spec-Driven AI: A Multiagent Framework for Specification-Centric SDLC Automation,2026,"Bello, J.C.",ICSME 2026,Congresso,10.1109/ICSME67971.2026.00092,0,Scopus; IEEE,A triar
+S1 Processo,Specifications as Governance Artifacts: Human-AI Collaboration and Oversight for AI-Generated Code,2026,"Garg, N.",IEEE GAISS 2026,Congresso,10.1109/GAISS66401.2026.11779695,0,Scopus,A triar
+S1 Processo,Spec-Graph Meta-framework for AI-Assisted Software Development: An Industry Case,2026,"Soto, D.",AgenticDev 2026 (ACM),Congresso,10.1145/3843282.3844432,0,Scopus,A triar
+S1 Processo,CARET: A Spec-Driven Development Framework for Contract-Aware Repository Editing and Governed Agentic Code Generation,2026,"Paduraru, C.",Procedia Computer Science,Congresso,10.1016/j.procs.2026.09.499,0,Scopus,A triar
+S1 Processo,A Spec-Driven Workflow for AI-Assisted Domain-Driven Development: Insights from Practice,2026,"de Barros Santos, J.",Workshop ACM sobre LLMs (2026),Congresso,10.1145/3786181.3788721,1,Scopus,A triar
+S1 Processo,Re-Imagining Software Visualization for Spec-Driven Development,2026,"Rosa, G.",VISSOFT 2026,Congresso,10.1109/VISSOFT71254.2026.00044,0,Scopus; IEEE,A triar
+S1 Processo,From Sketches to Specs: AI-Assisted Lightweight Metamodeling for Spec-Driven Development,2026,"Seyff, N.",REW 2026,Congresso,10.1109/REW72749.2026.00061,0,WoS; IEEE,A triar
+S1 Processo,Execution Control Harness for Governed LLM-Based Code Generation,2026,"Takeda, M.",IISA 2026,Congresso,10.1109/IISA71656.2026.11705535,0,Scopus; IEEE,A triar
+S1 Processo,Requirements are All You Need: From Requirements to Code with LLMs,2024,"Wei, B.",RE 2024,Congresso,10.1109/RE59067.2024.00049,58,WoS; Scopus,A triar
+S1 Processo,ProcPilot: Process-Aware Multi-Agent Orchestration for LLM-Based Software Engineering,2026,"Jalan, P.",IEMCON 2026,Congresso,10.1109/IEEEIEMCON202670252.2026.11794666,0,IEEE,A triar
+S1 Processo,SDLC AutoPilot AI: Agentic Automation of Software Development Life Cycle,2025,"Praneesh Roshan, P.",ICOIICS 2025,Congresso,10.1109/ICOIICS67115.2025.11390299,0,Scopus,A triar
+S1 Processo,"Agentic SDLC Automation for ERP Release Readiness: Design Patterns, Governance Guardrails, and Measurable Operational Outcomes",2026,"Gangaiah, Y.K.",ICAISET 2026,Congresso,10.1109/ICAISET66439.2026.11541997,0,Scopus; IEEE,A triar
+S1 Processo,ChatDev: Communicative Agents for Software Development,2024,"Qian, C.",ACL 2024,Congresso,10.18653/v1/2024.acl-long.810,575,Scopus,A triar
+S1 Processo,The Prompt–Refactor–Verify (PRV) Cycle: A Human-Centered Framework for AI-Assisted Programming,2025,"Yanev, N.",CIEES 2025,Congresso,10.1109/CIEES66347.2025.11300239,3,IEEE,A triar
+Panorama,Large Language Models for Software Engineering: Survey and Open Problems,2023,"Fan, A.",ICSE-FoSE 2023,Congresso,10.1109/ICSE-FoSE59343.2023.00008,542,WoS; Scopus,A triar
+Panorama,"LLM-Based Multi-Agent Systems for Software Engineering: Literature Review, Vision, and the Road Ahead",2025,"He, J.",ACM TOSEM,Periódico,10.1145/3712003,301,Scopus,A triar
+Panorama,Navigating the Complexity of Generative AI Adoption in Software Engineering,2024,"Russo, D.",ACM TOSEM,Periódico,10.1145/3652154,235,WoS; Scopus,A triar
+Panorama,Generative Artificial Intelligence for Software Engineering—A Research Agenda,2025,"Nguyen-Duc, A.",Software: Practice and Experience,Periódico,10.1002/spe.70005,63,WoS; Scopus,A triar
+Panorama,Software Engineering by and for Humans in an AI Era,2025,"Abrahão, S.",ACM TOSEM,Periódico,10.1145/3715111,48,WoS; Scopus,A triar
+Panorama,The Future of AI-Driven Software Engineering,2025,"Terragni, V.",ACM TOSEM,Periódico,10.1145/3715003,64,WoS; Scopus,A triar
+Panorama,"LLM Agents in Software Development: A Systematic Mapping Study of Capabilities, Failure Modes, and Governance Guardrails",2026,"Petrovič, P.",INES 2026,Congresso,10.1109/INES69513.2026.11661226,0,IEEE,A triar
+Panorama,"AI in Requirements Engineering, Software Design, and Software Architecture: A Systematic Mapping Study (2020–2026)",2026,"Ruparel, R.",ICAISET 2026,Congresso,10.1109/ICAISET66439.2026.11541813,0,Scopus; IEEE,A triar
+S2 Arquitetura,"Generative AI for software architecture. Applications, challenges, and future directions",2026,"Esposito, M.",Journal of Systems and Software,Periódico,10.1016/j.jss.2025.112607,41,WoS; Scopus,A triar
+S2 Arquitetura,Towards Human-Bot Collaborative Software Architecting with ChatGPT,2023,"Ahmad, A.",EASE 2023 (ACM),Congresso,10.1145/3593434.3593468,142,WoS; Scopus,A triar
+S2 Arquitetura,Can LLMs Generate Architectural Design Decisions? An Exploratory Empirical Study,2024,"Dhar, R.",ICSA 2024,Congresso,10.1109/ICSA59870.2024.00016,49,WoS; Scopus,A triar
+S2 Arquitetura,A Prompt Pattern Sequence Approach to Apply Generative AI in Assisting Software Architecture Decision-making,2024,"Maranhão, J.J.",EuroPLoP 2024 (ACM),Congresso,10.1145/3698322.3698324,7,WoS; Scopus; ACM,A triar
+S2 Arquitetura,Helping Novice Architects to Make Quality Design Decisions Using an LLM-Based Assistant,2024,"Díaz-Pace, J.A.",ECSA 2024 (LNCS),Congresso,10.1007/978-3-031-70797-1_21,28,WoS; Scopus,A triar
+S2 Arquitetura,Evaluating Large Language Models for Detecting Architectural Decision Violations,2026,"Su, R.",ICSA 2026,Congresso,10.1109/ICSA66085.2026.00007,2,WoS; IEEE,A triar
+S2 Arquitetura,Mining Architectural Decisions and Trade-Offs from ADRs with LLMs at Scale,2026,"Su, R.",ICSA-C 2026,Congresso,10.1109/ICSA-C68850.2026.00030,0,WoS; IEEE,A triar
+S2 Arquitetura,Architecture Without Architects: How AI Coding Agents Shape Software Architecture,2026,"Konrad, P.M.",ICSA-C 2026,Congresso,10.1109/ICSA-C68850.2026.00087,1,WoS; IEEE,A triar
+S2 Arquitetura,"AI Agents in Software Architecture Development: A Systematic Literature Review of Activities, Decision Capabilities, and Human-Control Bound…",2026,"Riady, H.",ICIC 2026,Congresso,10.1109/ICIC71916.2026.11798833,0,IEEE,A triar
+S2 Arquitetura,"Redefining OSINT Software Architecture With System-Centric Architecture Design: A Framework Shaped by QAW, ADD, and ATAM",2025,"Yurtalan, G.",IEEE Access,Periódico,10.1109/ACCESS.2025.3562718,4,WoS; IEEE,A triar
+S2 Arquitetura,Generating Software Architecture Description from Source Code using Reverse Engineering and Large Language Model,2025,"Hatahet, A.",MODELS-C 2025,Congresso,10.1109/MODELS-C68889.2025.00080,8,WoS; IEEE,A triar
+S2 Arquitetura,Do Large Language Models Contain Software Architectural Knowledge? An Exploratory Case Study with GPT,2025,"Soliman, M.",ICSA 2025,Congresso,10.1109/ICSA65012.2025.00012,12,IEEE,A triar
+S2 Arquitetura,From Requirements to Architecture: An AI-Based Journey to Semi-Automatically Generate Software Architectures,2024,"Eisenreich, T.",Designing 2024 (ICSE workshop),Congresso,10.1145/3643660.3643942,28,WoS; Scopus,A triar
+S2 Arquitetura,State of Practice: LLMs in Software Engineering and Software Architecture,2024,"Jahić, J.",ICSA-C 2024,Congresso,10.1109/ICSA-C63560.2024.00059,52,WoS; Scopus,A triar
+S2 Arquitetura,Application of AI in Software Architecture Development at Volvo Construction Equipment,2026,"Johansson, N.",LNCS,Congresso,10.1007/978-3-032-04403-7_12,3,WoS; Scopus,A triar
+S2 Arquitetura,A Brief Survey on Human-AI Collaboration for Architecture Design of Industrial Systems,2026,"Pegado, A.M.",IFIP AICT,Congresso,10.1007/978-3-032-05673-3_4,2,WoS; Scopus,A triar
+S2 Arquitetura,Enabling Architecture Traceability by LLM-based Architecture Component Name Extraction,2025,"Fuchß, D.",ICSA 2025,Congresso,10.1109/ICSA65012.2025.00011,15,WoS; IEEE,A triar
+S3 Requisitos,Using LLMs in Software Requirements Specifications: An Empirical Evaluation,2024,"Krishna, M.",RE 2024,Congresso,10.1109/RE59067.2024.00056,104,WoS; Scopus,A triar
+S3 Requisitos,Investigating ChatGPT's Potential to Assist in Requirements Elicitation Processes,2023,"Ronanki, K.",SEAA 2023,Congresso,10.1109/SEAA60479.2023.00061,96,Scopus,A triar
+S3 Requisitos,From Specifications to Prompts: On the Future of Generative Large Language Models in Requirements Engineering,2024,"Vogelsang, A.",IEEE Software,Periódico,10.1109/MS.2024.3410712,27,Scopus,A triar
+S3 Requisitos,Generative AI for Requirements Engineering: A Systematic Literature Review,2026,"Cheng, H.",Software: Practice and Experience,Periódico,10.1002/spe.70029,40,Scopus,A triar
+S3 Requisitos,Research directions for using LLM in software requirement engineering: a systematic review,2025,"Hemmat, A.",Frontiers in Computer Science,Periódico,10.3389/fcomp.2025.1519437,88,Scopus,A triar
+S3 Requisitos,LiSSA: Toward Generic Traceability Link Recovery Through Retrieval-Augmented Generation,2025,"Fuchß, D.",ICSE 2025,Congresso,10.1109/ICSE55347.2025.00186,45,WoS; Scopus,A triar
+S3 Requisitos,Prompts Matter: Insights and Strategies for Prompt Engineering in Automated Software Traceability,2023,"Rodriguez, A.D.",REW 2023,Congresso,10.1109/REW57809.2023.00087,79,WoS; Scopus,A triar
+S3 Requisitos,TraceLLM: leveraging large language models with prompt engineering for enhanced requirements traceability,2026,"Alturayeif, N.",Requirements Engineering,Periódico,10.1007/s00766-026-00460-1,5,WoS; Scopus,A triar
+S3 Requisitos,AI-Assisted Requirements Traceability for Industrial Software: An Empirical Study,2026,"Li, Y.",SANER 2026,Congresso,10.1109/SANER67736.2026.00100,0,WoS; Scopus,A triar
+S3 Requisitos,Traceability and Accountability in Role-Specialized Multi-Agent LLM Pipelines,2025,"Barrak, A.",ASE Workshops 2025,Congresso,10.1109/ASEW67777.2025.00064,7,IEEE,A triar
+S3 Requisitos,Intelligent Traceability to Support Software Maintainability and Accountability,2025,"Dearstyne, K.R.",RE 2025,Congresso,10.1109/RE63999.2025.00076,1,IEEE,A triar
+S3 Requisitos,Model Generation with LLMs: From Requirements to UML Sequence Diagrams,2024,"Ferrari, A.",REW 2024,Congresso,10.1109/REW61692.2024.00044,110,Scopus,A triar
+S3 Requisitos,Iterative Requirements-Driven Business Process Modeling and Verification with Large Language Models,2026,"Xie, H.",Applied Sciences,Periódico,10.3390/app16010518,2,WoS; Scopus,A triar
+S4 Governança,Human-In-the-Loop Software Development Agents,2025,"Takerngsaksiri, W.",ICSE-SEIP 2025,Congresso,10.1109/ICSE-SEIP66354.2025.00036,29,WoS; Scopus; IEEE,A triar
+S4 Governança,Architecting Human Oversight in AI-Enabled Software Systems: From Principles to Implementation,2026,"Manias, G.",ICSA-C 2026,Congresso,10.1109/ICSA-C68850.2026.00034,0,WoS; Scopus,A triar
+S4 Governança,Architecting Trust: Designing Human Oversight and Accountability for AI-Driven Software Engineering Under the EU AI Act,2025,"Tuape, M.",CONISOFT 2025,Congresso,10.1109/CONISOFT66928.2025.00048,0,WoS; IEEE,A triar
+S4 Governança,How Developers Interact with AI: A Taxonomy of Human-AI Collaboration in Software Engineering,2025,"Treude, C.",FORGE 2025,Congresso,10.1109/Forge66646.2025.00033,20,WoS; IEEE,A triar
+S4 Governança,Human-AI Collaboration in Software Engineering: Lessons Learned from a Hands-On Workshop,2024,"Hamza, M.",IWSiB 2024,Congresso,10.1145/3643690.3648236,36,WoS; Scopus; IEEE,A triar
+S4 Governança,ATeam: Governance-Aware LLM-Assisted Software Sustaining Engineering for Enterprise Systems,2026,"Vella, S.",ICECET 2026,Congresso,10.1109/ICECET65726.2026.11633274,1,Scopus; IEEE,A triar
+S4 Governança,Ethical Prompt Engineering for AI-driven SE: Evidence-informed Interaction-time Governance Roadmap to 2030,2026,Migliarini,ACM TOSEM,Periódico,10.1145/3801980,,WoS; ACM,A triar
+S4 Governança,Towards a Sociotechnical Maturity Model for the Use of Generative AI in Commercial Banking Software Development,2026,"Pereyra, J.H.V.",ICACIT 2026,Congresso,10.1109/ICACIT71935.2026.11792272,0,Scopus,A triar
+Educação,Orchestrating Intelligence: Towards A Framework for AI-Augmented Software Engineering Education,2025,"Durrani, U.",ICAMAC 2025,Congresso,10.1109/ICAMAC67779.2025.11398741,1,WoS; IEEE,A triar
+Educação,LLM-Assisted Software Development in Aerospace Engineering Education: A Structured Workflow,2026,"Kafafy, R.",ICAISET 2026,Congresso,10.1109/ICAISET66439.2026.11541825,1,Scopus,A triar
+Educação,Enhancing User Story Generation in Agile Software Development Through Open AI and Prompt Engineering,2024,"Ramasamy, V.",FIE 2024,Congresso,10.1109/FIE61694.2024.10893343,10,Scopus,A triar
+S5 BoKs,Leveraging Open Source LLMs for Software Engineering Education and Training,2024,"Pereira, J.",CSEE&T 2024,Congresso,10.1109/CSEET62301.2024.10663055,16,WoS; Scopus,A triar
+S5 BoKs,The Impact of GitHub Copilot on Developer Productivity From a Software Engineering Body of Knowledge Perspective,2024,"Smit, D.",AMCIS 2024,Congresso,Scopus EID 2-s2.0-85213036151,9,Scopus,A triar
+S5 BoKs,LLM-Based Evaluation of Software Engineering Curriculum Coverage Against SWEBOK 4.0a: A Case Study,2026,"Algburi, A.",IISEC 2026,Congresso,10.1109/IISEC69317.2026.11418484,1,Scopus,A triar
+S5 BoKs,Using LLMs to Elicit Security Requirements for Service-Oriented Cyber Ranges,2026,"Takaronis, M.",IEEE CSR 2026,Congresso,10.1109/CSR69374.2026.11760077,0,Scopus,A triar
+S5 BoKs,Toward model-driven automated code review: extracting quality intent knowledge from review comments and accepted code changes,2026,"Sasaki, R.",CEUR Workshop Proceedings,Congresso,Scopus EID 2-s2.0-105059916413,0,Scopus,A triar
+S5 BoKs,Developer Skills for Agentic AI in Software Architecture,2026,"Abubakar, M.A.",CEUR Workshop Proceedings,Congresso,10.83095/ceurws_04297_002,0,Scopus,A triar
+S5 BoKs,Generative Artificial Intelligence in Supporting Requirements Engineering: An Exploratory Study with Industry Professionals,2026,"Ferreira, J.V.",ENASE 2026,Congresso,10.5220/0014812900004015,0,Scopus,A triar
+S5 Modelagem,From Generation to Governance: A Conceptual Framework for Specification-Driven Development with Large Language Models,2026,"Latifaj, M.",MODELS 2026 (ACM/IEEE),Congresso,10.1145/3837062.3838892,0,Scopus,A triar
+S5 Modelagem,Enhancing the MBSE Process with Agentic AI,2026,"Melo, W.",IEEE SysCon 2026,Congresso,10.1109/SysCon66367.2026.11503504,0,Scopus,A triar
+S5 Modelagem,Iterative vs. Plan-Driven Approaches in Human-LLM Collaborative Modeling: An Empirical Study,2026,"Reinhartz-Berger, I.",LNCS,Congresso,10.1007/978-3-032-28117-3_1,0,Scopus,A triar
+S5 Modelagem,Integrating LLM in Business Process Management: A Conceptual Framework for Augmenting the Process Lifecycle,2026,"Dumitriu, F.",Systems (MDPI),Periódico,10.3390/systems14091076,1,Scopus,A triar
+S5 Modelagem,Assessment of large language models for use in generative design of model based spacecraft system architectures,2025,"Timperley, L.R.",Journal of Engineering Design,Periódico,10.1080/09544828.2025.2453401,35,Scopus,A triar
+S5 Modelagem,Assessing UML diagrams by GPT: Implications for education,2026,"Wang, C.",Journal of Systems and Software,Periódico,10.1016/j.jss.2025.112709,6,Scopus,A triar
+S5 Modelagem,An LLM-Enhanced Semantic Model Transformation for Structural Traceability Between Modelica Simulation Models and SysML v…,2026,"Cibrián, E.",IEEE Systems Journal,Periódico,10.1109/JSYST.2026.3755631,0,Scopus,A triar
+S5 Modelagem,Enabling Humans and AI Systems to Retrieve Information from System Architectures in Model-Based Systems Engineering,2026,"Quast, V.",Systems (MDPI),Periódico,10.3390/systems14010083,7,Scopus,A triar
