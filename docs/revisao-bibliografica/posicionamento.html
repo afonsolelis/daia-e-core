@@ -30,7 +30,7 @@ details{margin-top:14px}summary{cursor:pointer;font-size:14px;color:var(--teal);
 
 <style>
 .top{background:var(--teal);color:#fff;font-size:13px}.top .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;padding-block:10px}
-.hero{padding:40px 0 36px}.hero h1{font-size:clamp(32px,4.6vw,52px);max-width:22ch;margin-bottom:16px}
+.hero{padding:40px 0 36px}.hero h1{font-size:clamp(28px,3.6vw,40px);line-height:1.15;max-width:32ch;margin-bottom:16px}
 .hgrid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:36px;margin-top:26px}
 .figs{border-left:1px solid var(--rule);padding-left:24px;display:grid;gap:18px;align-content:start}
 .fig b{display:block;font-family:"Libre Caslon Text",serif;font-size:38px;line-height:1;color:var(--teal);font-weight:400}.fig.acc b{color:var(--acc)}
@@ -46,25 +46,25 @@ details{margin-top:14px}summary{cursor:pointer;font-size:14px;color:var(--teal);
 </style>
 <div class="top"><div class="wrap"><span>DAIA-E · estudo de posicionamento para o pós-doutorado</span><span>Dados coletados em 18/12/2026</span></div></div>
 <header class="hero"><div class="wrap">
-<h1>Cada peça do DAIA-E já é estudada. A combinação delas, não.</h1>
-<p class="lede">IA generativa aplicada a processo de desenvolvimento, decisão humana, arquitetura, rastreabilidade e corpos de conhecimento formam linhas de pesquisa que crescem rápido, mas separadas. Quando os ingredientes do método são somados numa mesma busca, a literatura encolhe de milhares de trabalhos para quatro, e depois para nenhum.</p>
+<h1>Posicionamento do DAIA-E na literatura sobre desenvolvimento de software com IA generativa</h1>
+<p class="lede">Este estudo mapeia, em cinco bases bibliográficas, a produção de 2020 a 2026 que relaciona IA generativa aos eixos do método DAIA-E: processo de desenvolvimento, decisão humana, arquitetura, rastreabilidade de requisitos e corpos de conhecimento. Cada eixo, tomado isoladamente, reúne centenas de trabalhos. Quando os eixos são combinados numa mesma consulta ao OpenAlex, o número de registros cai de 3.779 para 4 e, com o acréscimo de requisitos e rastreabilidade, a consulta não retorna trabalhos.</p>
 <div class="hgrid">
 <div>
-<h3>Escada de convergência</h3>
-<p class="note">Trabalhos 2020–2026 que combinam IA generativa (L) com cada ingrediente do DAIA-E, acumulando de cima para baixo. OpenAlex, título e resumo. Barras em escala logarítmica.</p>
+<h3>Convergência cumulativa dos eixos</h3>
+<p class="note">Trabalhos de 2020 a 2026 que combinam IA generativa (bloco L) com cada eixo do DAIA-E, acrescentados cumulativamente de cima para baixo. Fonte: OpenAlex, busca em título e resumo. Barras em escala logarítmica.</p>
 <div class="ladder" id="ladder"></div>
 </div>
 <div class="figs">
-<div class="fig"><b>6.477</b><span>registros identificados em WoS, Scopus, IEEE e ACM, antes da deduplicação</span></div>
-<div class="fig"><b>×20</b><span>trabalhos de IA generativa nos eixos do método, de 2023 (60) para 2026 (1.240)</span></div>
-<div class="fig acc"><b>4</b><span>trabalhos no Web of Science juntam IA generativa e BABOK, SWEBOK ou SEBoK</span></div>
-<div class="fig acc"><b>0</b><span>trabalhos juntam processo, decisão humana, arquitetura e requisitos com IA</span></div>
+<div class="fig"><b>6.477</b><span>registros identificados em Web of Science, Scopus, IEEE Xplore e ACM DL, antes da deduplicação</span></div>
+<div class="fig"><b>×20</b><span>aumento aproximado dos trabalhos de IA generativa nos eixos do método, de 60 em 2023 para 1.240 em 2026</span></div>
+<div class="fig acc"><b>4</b><span>trabalhos no Web of Science que combinam IA generativa com BABOK, SWEBOK ou SEBoK</span></div>
+<div class="fig acc"><b>0</b><span>trabalhos no OpenAlex que combinam processo, decisão humana, arquitetura e requisitos com IA generativa</span></div>
 </div>
 </div>
 </div></header>
 
 <nav class="nav" aria-label="Seções"><div class="wrap scroll">
-<a href="#conclusao">Conclusão</a><a href="#corpus">Corpus</a><a href="#tendencia">Tendência</a><a href="#grafo">Grafo dos eixos</a><a href="#cobertura">Cobertura</a><a href="#lacuna">Lacuna dos BoKs</a><a href="#perguntas">Perguntas</a><a href="#metodo">Método e limites</a><a href="#referencias">Referências</a>
+<a href="#conclusao">Síntese</a><a href="#corpus">Corpus</a><a href="#tendencia">Evolução anual</a><a href="#grafo">Coocorrência</a><a href="#cobertura">Cobertura</a><a href="#lacuna">Corpos de conhecimento</a><a href="#perguntas">Questões de pesquisa</a><a href="#metodo">Método e limitações</a><a href="#referencias">Referências</a>
 </div></nav>
 
 <style>
@@ -74,12 +74,12 @@ details{margin-top:14px}summary{cursor:pointer;font-size:14px;color:var(--teal);
 @media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="conclusao"><div class="wrap">
-<h2>O espaço do DAIA-E é a integração, ancorada em corpos de conhecimento</h2>
-<p>A literatura recente tem trabalhos sobre desenvolvimento orientado por especificação com LLMs, sobre humano no circuito, sobre IA para decisões arquiteturais e sobre rastreabilidade com LLMs. Na medição pelo OpenAlex, nenhum trabalho combina os quatro eixos, e quase nenhum usa BABOK, SWEBOK ou SEBoK como referência para verificar o que a IA produz. O DAIA-E propõe justamente isso: sprints fechadas por baselines com decisão humana registrada, verificadas por um CLI contra os corpos de conhecimento.</p>
+<h2>Síntese do posicionamento</h2>
+<p>A literatura recente trata separadamente do desenvolvimento orientado por especificação com LLMs, da participação humana no ciclo de decisão (human-in-the-loop), do uso de IA em decisões arquiteturais e da rastreabilidade apoiada por LLMs. Nas consultas ao OpenAlex, não foi identificado trabalho que combine os quatro eixos, e são raros os que adotam BABOK, SWEBOK ou SEBoK como referência para verificar o que a IA produz. O DAIA-E propõe essa integração: sprints encerradas por baselines com decisão humana registrada, verificadas por um CLI em relação aos corpos de conhecimento.</p>
 <div class="cols">
-<div><h3>O que já existe</h3><p>Muitos trabalhos isolados por eixo: 524 sobre processo, 547 sobre arquitetura, 654 sobre governança humana, todos com IA generativa (OpenAlex). Em 2026 surgiu uma primeira onda de trabalhos que se dizem spec-driven (52 no ano).</p></div>
-<div><h3>Onde a literatura se cruza pouco</h3><p>Processo com decisão humana tem 109 trabalhos. Com arquitetura, sobram 4. Arquitetura e requisitos se cruzam em só 8 trabalhos, e spec-driven com governança em 5.</p></div>
-<div class="acc"><h3>Onde ninguém está</h3><p>IA generativa com os quatro eixos juntos: 0. Spec-driven com corpos de conhecimento: 0. Corpos de conhecimento com arquitetura: 0. É aqui que a proposta se posiciona.</p></div>
+<div><h3>Produção por eixo</h3><p>Cada eixo, combinado com IA generativa, reúne centenas de trabalhos no OpenAlex: 524 sobre processo, 547 sobre arquitetura e 654 sobre governança humana. Em 2026 registram-se 52 trabalhos que se declaram spec-driven, ante 2 em 2025.</p></div>
+<div><h3>Interseções com poucos trabalhos</h3><p>A combinação de processo e decisão humana reúne 109 trabalhos e, com o acréscimo de arquitetura, restam 4. Arquitetura e requisitos coocorrem em 8 trabalhos, e spec-driven e governança, em 5.</p></div>
+<div class="acc"><h3>Interseções sem registros</h3><p>As consultas não retornaram trabalhos para três combinações: IA generativa com os quatro eixos, spec-driven com corpos de conhecimento e corpos de conhecimento com arquitetura. A proposta do DAIA-E situa-se nessas interseções.</p></div>
 </div>
 </div></section>
 
@@ -91,13 +91,13 @@ details{margin-top:14px}summary{cursor:pointer;font-size:14px;color:var(--teal);
 .tabs button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 </style>
 <section id="corpus"><div class="wrap">
-<h2>O corpus: 6.477 registros em quatro bases, com o Web of Science como referência</h2>
-<p class="lede">A busca principal cruza IA generativa (L) com quatro eixos do método. A complementar (S5) cobre corpos de conhecimento e modelagem e traz só o que não estava na principal. A coluna União já tira as duplicatas dentro de cada base.</p>
+<h2>Composição do corpus</h2>
+<p class="lede">O corpus soma 6.477 registros em quatro bases, com o Web of Science adotado como base prioritária. A busca principal combina o bloco de IA generativa (L) com quatro eixos do método (S1 a S4). A busca complementar (S5) abrange corpos de conhecimento e modelagem, e dela contam-se como novos apenas os registros ausentes da busca principal. A coluna União desconta as duplicatas dentro de cada base.</p>
 <div class="tabs" role="group" aria-label="Busca">
 <button id="t14" aria-pressed="true">Busca principal (S1–S4)</button><button id="t5" aria-pressed="false">Busca complementar (S5)</button>
 </div>
 <div class="scroll"><table class="bt stack" id="basetab"></table></div>
-<p class="note">S1 processo e método · S2 arquitetura · S3 requisitos e rastreabilidade · S4 governança e decisão humana · S5a corpos de conhecimento · S5b modelagem. IEEE em título, resumo e palavras-chave; ACM só no resumo.</p>
+<p class="note">S1 processo e método · S2 arquitetura · S3 requisitos e rastreabilidade · S4 governança e decisão humana · S5a corpos de conhecimento · S5b modelagem. No IEEE Xplore, a busca abrange título, resumo e palavras-chave; na ACM DL, apenas o resumo.</p>
 </div></section>
 
 <style>
@@ -111,14 +111,14 @@ details{margin-top:14px}summary{cursor:pointer;font-size:14px;color:var(--teal);
 @media(max-width:480px){.sm{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="tendencia"><div class="wrap">
-<h2>O tema explodiu em 2025 e 2026, e os corpos de conhecimento ficaram de fora</h2>
-<p class="lede">Trabalhos que cruzam IA generativa com qualquer eixo do método (S1 a S4), por ano de publicação. O crescimento começa em 2023, com o ChatGPT, e acelera nos dois anos seguintes.</p>
+<h2>Evolução anual da produção, 2020–2026</h2>
+<p class="lede">A série apresenta, por ano de publicação, os trabalhos que combinam IA generativa com qualquer eixo do método (S1 a S4). O crescimento inicia-se em 2023, período que coincide com a difusão do ChatGPT, e acelera nos anos seguintes: 153 trabalhos em 2024, 383 em 2025 e 1.240 em 2026.</p>
 <svg class="chart" id="yearAll" role="img" aria-label="Trabalhos por ano, 2020 a 2026"></svg>
-<p class="note">OpenAlex, título e resumo, artigos e trabalhos de congresso. 2026 vai até 18/12, e trabalhos do fim do ano ainda entram na base nos meses seguintes.</p>
-<h3 style="margin-top:30px">Cada eixo, em escala própria</h3>
-<p>Todos sobem, menos os corpos de conhecimento sem IA, que seguem em 22 a 31 trabalhos por ano. Spec-driven quase não existia até 2025 e somou 52 trabalhos em 2026.</p>
+<p class="note">Fonte: OpenAlex, título e resumo, artigos e trabalhos de congresso. A contagem de 2026 vai até 18/12, e a base continua a indexar trabalhos do fim do ano nos meses seguintes.</p>
+<h3 style="margin-top:30px">Séries por eixo, em escala própria</h3>
+<p>As séries que envolvem IA generativa crescem no período. A exceção é a série dos corpos de conhecimento sem IA, que se mantém entre 22 e 31 trabalhos por ano. A série spec-driven soma 5 trabalhos de 2020 a 2025 e 52 em 2026.</p>
 <div class="sm" id="sm"></div>
-<details><summary>Ver os números por ano</summary><div class="scroll"><table id="yeartab"></table></div></details>
+<details><summary>Valores por ano</summary><div class="scroll"><table id="yeartab"></table></div></details>
 </div></section>
 
 <style>
@@ -132,23 +132,23 @@ details{margin-top:14px}summary{cursor:pointer;font-size:14px;color:var(--teal);
 @media(max-width:820px){.ggrid{grid-template-columns:minmax(0,1fr)}#graph{height:420px}}
 </style>
 <section id="grafo"><div class="wrap">
-<h2>Os eixos mal se tocam: o grafo mostra pontes finas e buracos</h2>
-<p class="lede">Cada nó é um eixo combinado com IA generativa e seu tamanho é o número de trabalhos. A espessura da ligação é o número de trabalhos que tratam dos dois eixos ao mesmo tempo. As ligações tracejadas em laranja não têm nenhum trabalho.</p>
+<h2>Coocorrência entre os eixos</h2>
+<p class="lede">Cada nó representa um eixo combinado com IA generativa, e seu tamanho cresce com o número de trabalhos. A espessura de cada aresta cresce com o número de trabalhos que tratam dos dois eixos simultaneamente. As arestas tracejadas em laranja indicam os pares para os quais a consulta não retornou trabalhos.</p>
 <div class="ggrid">
 <svg id="graph" role="img" aria-label="Grafo de coocorrência entre os eixos de pesquisa"></svg>
 <div>
 <div class="legend">
-<div><span></span>ligação forte (10 trabalhos ou mais; a maior tem 109)</div>
-<div><span class="t" style="opacity:.5"></span>ligação fraca (1 a 9 trabalhos)</div>
-<div><span class="z"></span>nenhum trabalho</div>
+<div><span></span>aresta com 10 trabalhos ou mais (máximo de 109)</div>
+<div><span class="t" style="opacity:.5"></span>aresta com 1 a 9 trabalhos</div>
+<div><span class="z"></span>nenhum trabalho identificado</div>
 </div>
-<h3 style="margin-top:22px">O que o grafo diz</h3>
-<p>A ponte mais forte é processo com governança humana (109). Arquitetura, o centro da SP3 do DAIA-E, se liga mal a tudo: 8 trabalhos com requisitos, 18 com processo, 1 com spec-driven.</p>
-<p>Os corpos de conhecimento citados pelo nome ficam quase isolados: 0 ligação com arquitetura, com modelagem e com spec-driven, e 1 ou 2 trabalhos com os demais eixos.</p>
-<p class="note">Passe o cursor numa ligação para ver o número. OpenAlex, 2020–2026.</p>
+<h3 style="margin-top:22px">Leitura do grafo</h3>
+<p>A aresta de maior peso liga processo e governança humana (109 trabalhos). Arquitetura, eixo central da SP3 do DAIA-E, apresenta poucas coocorrências: 18 trabalhos com processo, 8 com requisitos e 1 com spec-driven.</p>
+<p>Os corpos de conhecimento citados pelo nome também têm poucas coocorrências: nenhuma com arquitetura, modelagem ou spec-driven, e 1 ou 2 trabalhos com processo, requisitos e decisão humana.</p>
+<p class="note">O número de cada aresta aparece ao passar o cursor sobre ela. Fonte: OpenAlex, 2020–2026.</p>
 </div>
 </div>
-<details><summary>Ver a matriz de coocorrência</summary><div class="scroll"><table class="mx" id="mxtab"></table></div></details>
+<details><summary>Matriz de coocorrência</summary><div class="scroll"><table class="mx" id="mxtab"></table></div></details>
 </div></section>
 
 <style>
@@ -156,10 +156,10 @@ details{margin-top:14px}summary{cursor:pointer;font-size:14px;color:var(--teal);
 .cov tr.me td{background:var(--panel);font-weight:600}.cov tr.me td.c b{color:var(--acc)}
 </style>
 <section id="cobertura"><div class="wrap">
-<h2>Os trabalhos mais próximos cobrem um ou dois ingredientes; o DAIA-E, seis</h2>
-<p class="lede">Os trabalhos do núcleo de leitura que mais se aproximam do DAIA-E, marcados pelos ingredientes que o título indica. É uma classificação preliminar, só pelo título, a confirmar na leitura completa.</p>
+<h2>Cobertura dos componentes do método nos trabalhos mais próximos</h2>
+<p class="lede">A tabela reúne os trabalhos do núcleo de leitura mais próximos do DAIA-E e indica os componentes do método que o título de cada um menciona. Nessa classificação, cada trabalho cobre um ou dois componentes, enquanto o DAIA-E propõe tratar dos seis. A classificação é preliminar, baseada apenas no título, e depende de confirmação pela leitura completa.</p>
 <div class="scroll"><table class="cov" id="covtab"></table></div>
-<p class="note">● tratado no título · – não aparece no título. Spec: desenvolvimento orientado por especificação. Governança: decisão, supervisão ou governança humana. Arquitetura: descrição ou decisão arquitetural. Rastreab.: rastreabilidade. BoK: BABOK, SWEBOK ou SEBoK. Modelagem: BPMN, UML, SysML, MBSE.</p>
+<p class="note">● componente mencionado no título · – componente ausente do título. Spec: desenvolvimento orientado por especificação. Governança: decisão, supervisão ou governança humana. Arquitetura: descrição ou decisão arquitetural. Rastreab.: rastreabilidade. BoK: BABOK, SWEBOK ou SEBoK. Modelagem: BPMN, UML, SysML, MBSE.</p>
 </div></section>
 
 <style>
@@ -170,17 +170,17 @@ details{margin-top:14px}summary{cursor:pointer;font-size:14px;color:var(--teal);
 @media(max-width:820px){.gap{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="lacuna"><div class="wrap">
-<h2>Os corpos de conhecimento são citados, mas quase nunca junto com IA generativa</h2>
+<h2>Corpos de conhecimento e IA generativa</h2>
 <div class="gap">
 <div>
-<p>BABOK, SWEBOK e SEBoK aparecem em 107 trabalhos no Scopus e 184 no OpenAlex entre 2020 e 2026. Os que combinam esses guias com IA generativa são poucos o bastante para ler todos numa tarde: 7 no Scopus, 4 no WoS, 4 no IEEE, nenhum na ACM.</p>
-<p>Pelos títulos, esses poucos trabalhos usam os guias para outra coisa: avaliar currículos de ensino de engenharia de software contra o SWEBOK, medir produtividade com o Copilot ou elicitar requisitos de segurança. Nenhum título indica o uso do guia como ponto de checagem de um processo de desenvolvimento assistido por IA, que é o papel dos BoKs no DAIA-E (Art. X da constituição).</p>
-<p class="note">"Pelo nome" quer dizer BABOK, SWEBOK, SEBoK ou o título completo de cada guia. O termo genérico "body of knowledge" foi descartado porque traz artigos de outras áreas.</p>
+<p>BABOK, SWEBOK e SEBoK são citados em 107 trabalhos no Scopus e em 184 no OpenAlex entre 2020 e 2026. Os trabalhos que combinam esses guias com IA generativa são 7 no Scopus, 4 no Web of Science, 4 no IEEE Xplore e nenhum na ACM DL, quantidade que permite a leitura integral de todos.</p>
+<p>Pelos títulos, esses trabalhos empregam os guias com outras finalidades: avaliar currículos de engenharia de software em relação ao SWEBOK, medir produtividade com o Copilot ou elicitar requisitos de segurança. Nenhum título indica o uso do guia como ponto de verificação de um processo de desenvolvimento assistido por IA, função que os corpos de conhecimento exercem no DAIA-E (Art. X da constituição).</p>
+<p class="note">A expressão "pelo nome" designa as siglas BABOK, SWEBOK e SEBoK ou o título completo de cada guia. O termo genérico "body of knowledge" foi excluído porque recupera artigos de outras áreas.</p>
 </div>
 <div>
-<h3>Trabalhos que citam os guias, com e sem IA</h3>
+<h3>Trabalhos que citam os guias, com e sem IA generativa</h3>
 <div class="pair" id="pair"></div>
-<p class="note" style="margin-top:12px">Barra clara: todos os trabalhos que citam os guias pelo nome. Barra laranja: os que também tratam de IA generativa. 2020–2026. O WoS, o IEEE e a ACM não foram medidos sem IA.</p>
+<p class="note" style="margin-top:12px">Barra clara: trabalhos que citam os guias pelo nome. Barra laranja: os que também tratam de IA generativa. Período de 2020 a 2026. Para Web of Science, IEEE Xplore e ACM DL, não foi feita a contagem sem IA.</p>
 </div>
 </div>
 </div></section>
@@ -192,12 +192,12 @@ details{margin-top:14px}summary{cursor:pointer;font-size:14px;color:var(--teal);
 @media(max-width:820px){.rq{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="perguntas"><div class="wrap">
-<h2>Três perguntas de pesquisa que saem direto das lacunas</h2>
-<p class="lede">Cada pergunta ocupa um buraco do grafo e pode ser respondida com os artefatos que o DAIA-E já produz: baselines assinadas, cenários de qualidade, matrizes de rastreabilidade e relatórios do CLI.</p>
+<h2>Questões de pesquisa derivadas das lacunas</h2>
+<p class="lede">Cada questão corresponde a uma interseção do grafo com poucos trabalhos ou sem registros e pode ser investigada com os artefatos que o DAIA-E já produz: baselines assinadas, cenários de qualidade, matrizes de rastreabilidade e relatórios do CLI.</p>
 <div class="rq">
-<div><b>P1</b><p><strong>Corpos de conhecimento como verificação.</strong> Pontos de checagem derivados de BABOK, SWEBOK e SEBoK, verificados por um CLI, reduzem requisitos inventados e quebras de rastreabilidade em desenvolvimento assistido por IA?</p><p class="note">Lacuna: BoK × IA, de 0 a 7 trabalhos por base.</p></div>
-<div><b>P2</b><p><strong>Decisão humana na arquitetura.</strong> Baselines fechadas por decisão humana registrada mudam a qualidade arquitetural, medida por cenários QAW e riscos ATAM, em relação a fluxos spec-driven sem esses portões?</p><p class="note">Lacuna: processo, governança e arquitetura juntos, 4 trabalhos.</p></div>
-<div><b>P3</b><p><strong>Rastreabilidade de ponta a ponta.</strong> Um modelo único de artefatos, do negócio (BPMN, IDEF0) ao teste, mantém a rastreabilidade quando a IA gera a maior parte do conteúdo?</p><p class="note">Lacuna: os quatro eixos juntos, 0 trabalho.</p></div>
+<div><b>P1</b><p><strong>Corpos de conhecimento como instrumento de verificação.</strong> Pontos de verificação derivados de BABOK, SWEBOK e SEBoK, conferidos por um CLI, reduzem a ocorrência de requisitos inventados e de quebras de rastreabilidade no desenvolvimento assistido por IA?</p><p class="note">Lacuna: corpos de conhecimento com IA generativa, de 0 a 7 trabalhos por base.</p></div>
+<div><b>P2</b><p><strong>Decisão humana na arquitetura.</strong> Baselines encerradas por decisão humana registrada alteram a qualidade arquitetural, medida por cenários QAW e riscos ATAM, em comparação com fluxos spec-driven sem esses pontos de aprovação?</p><p class="note">Lacuna: processo, governança e arquitetura combinados, 4 trabalhos.</p></div>
+<div><b>P3</b><p><strong>Rastreabilidade de ponta a ponta.</strong> Um modelo único de artefatos, do negócio (BPMN, IDEF0) ao teste, preserva a rastreabilidade quando a IA gera a maior parte do conteúdo?</p><p class="note">Lacuna: os quatro eixos combinados, nenhum trabalho identificado.</p></div>
 </div>
 </div></section>
 
@@ -207,25 +207,25 @@ details{margin-top:14px}summary{cursor:pointer;font-size:14px;color:var(--teal);
 @media(max-width:820px){.mt{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="metodo"><div class="wrap">
-<h2>Como os números foram obtidos e onde eles podem enganar</h2>
+<h2>Método e limitações</h2>
 <div class="mt">
 <div>
 <h3>Método</h3>
 <ul>
-<li><strong>Bases e recorte.</strong> Web of Science (base prioritária), Scopus, IEEE Xplore e ACM DL, via Portal CAPES e CAFe, em 18/12/2026. 2020 a 2026, artigos de periódico e de congresso.</li>
-<li><strong>Strings.</strong> Bloco fixo de IA generativa (L) com cada eixo: S1 processo, S2 arquitetura, S3 requisitos, S4 governança humana, S5a corpos de conhecimento, S5b modelagem. As strings exatas estão em <code>docs/revisao-bibliografica/protocolo-busca.md</code> no daia-e-core.</li>
-<li><strong>Tendência, grafo e escada.</strong> OpenAlex, mesmas strings em título e resumo, sem curingas (o OpenAlex aplica radicalização), 2020–2026, tipos article e review. O OpenAlex foi usado porque a sessão CAFe expirou e porque qualquer pessoa pode reproduzir as consultas.</li>
-<li><strong>Cobertura.</strong> Classificação dos trabalhos pelo título, feita para orientar a leitura.</li>
+<li><strong>Bases e recorte.</strong> Web of Science (base prioritária), Scopus, IEEE Xplore e ACM DL, consultadas pelo Portal CAPES com acesso CAFe em 18/12/2026. O recorte abrange 2020 a 2026 e inclui artigos de periódico e de congresso.</li>
+<li><strong>Strings.</strong> O bloco fixo de IA generativa (L) é combinado com cada eixo: S1 processo, S2 arquitetura, S3 requisitos, S4 governança humana, S5a corpos de conhecimento e S5b modelagem. As strings exatas constam de <code>docs/revisao-bibliografica/protocolo-busca.md</code>, no repositório daia-e-core.</li>
+<li><strong>Tendência, grafo e convergência cumulativa.</strong> Os dados provêm do OpenAlex, com as mesmas strings aplicadas a título e resumo, sem curingas (o OpenAlex aplica radicalização), para 2020–2026 e os tipos article e review. Recorreu-se ao OpenAlex porque a sessão CAFe expirou e porque suas consultas podem ser reproduzidas por qualquer pessoa.</li>
+<li><strong>Cobertura.</strong> Os trabalhos foram classificados pelo título, com a finalidade de orientar a leitura.</li>
 </ul>
 </div>
 <div>
-<h3>Limites</h3>
+<h3>Limitações</h3>
 <ul>
-<li><strong>Bases diferentes, números diferentes.</strong> O OpenAlex mede título e resumo e indexa conteúdo diferente do WoS e do Scopus. Os números servem para comparar eixos entre si, não para somar com os das outras bases.</li>
-<li><strong>2026 incompleto.</strong> A série anual vai até 18/12/2026, e as bases ainda incluem trabalhos do fim do ano nos meses seguintes. O crescimento real de 2026 tende a ser maior.</li>
-<li><strong>O bloco L é amplo.</strong> Sozinho, ele traz mais de um milhão de trabalhos no OpenAlex, porque "LLM" também é sigla de um título de pós-graduação em Direito e "AI-assisted" é comum na medicina. Por isso a escada começa em IA com engenharia de software.</li>
-<li><strong>Falta uma série.</strong> O OpenAlex atingiu o limite diário de consultas antes da série anual do eixo S1.</li>
-<li><strong>Zero na busca não é zero no mundo.</strong> Um trabalho pode tratar do tema com outras palavras. A triagem do corpus de 6.477 registros é o que confirma a lacuna.</li>
+<li><strong>Diferenças entre bases.</strong> O OpenAlex mede título e resumo e indexa um acervo diferente do Web of Science e do Scopus. Seus números servem para comparar os eixos entre si e não devem ser somados aos das outras bases.</li>
+<li><strong>Ano de 2026 incompleto.</strong> A série anual vai até 18/12/2026, e as bases continuam a indexar trabalhos do fim do ano nos meses seguintes. O total de 2026 tende, portanto, a ser maior do que o registrado.</li>
+<li><strong>Amplitude do bloco L.</strong> Isolado, o bloco recupera mais de um milhão de trabalhos no OpenAlex, porque "LLM" também é a sigla de um título de pós-graduação em Direito e "AI-assisted" é frequente na medicina. Por essa razão, a convergência cumulativa parte da combinação de IA generativa com engenharia de software.</li>
+<li><strong>Série ausente.</strong> O OpenAlex atingiu o limite diário de consultas antes da coleta da série anual do eixo S1.</li>
+<li><strong>Ausência de resultados.</strong> Uma consulta sem resultados não demonstra a inexistência de trabalhos, pois um estudo pode tratar do tema com outros termos. A confirmação da lacuna depende da triagem do corpus de 6.477 registros.</li>
 </ul>
 </div>
 </div>
@@ -238,8 +238,8 @@ details{margin-top:14px}summary{cursor:pointer;font-size:14px;color:var(--teal);
 footer{background:var(--teal);color:#fff;font-size:13px;padding:22px 0}
 </style>
 <section id="referencias"><div class="wrap">
-<h2>Trabalhos mais próximos, para ler primeiro</h2>
-<p class="lede">Selecionados do núcleo de 78 trabalhos (<code>nucleo.csv</code>) pela proximidade com o DAIA-E.</p>
+<h2>Trabalhos mais próximos do DAIA-E</h2>
+<p class="lede">Trabalhos selecionados do núcleo de 78 registros (<code>nucleo.csv</code>) pela proximidade com o DAIA-E e indicados para leitura prioritária.</p>
 <ol class="refs" id="refs"></ol>
 </div></section>
 <footer><div class="wrap">Estudo de posicionamento do DAIA-E · dados de Web of Science, Scopus, IEEE Xplore, ACM DL e OpenAlex coletados em 18/12/2026 · protocolo completo em docs/revisao-bibliografica no repositório daia-e-core</div></footer>

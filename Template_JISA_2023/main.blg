@@ -1,0 +1,56 @@
+This is BibTeX, Version 0.99d (TeX Live 2023/Debian)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: main.aux
+The style file: apalike-sol.bst
+Database file #1: refs.bib
+Warning--empty doi in bass2021architecture
+Warning--empty doi in brandao2026softwarex
+Warning--empty doi in brandao2026methodsx
+Warning--empty doi in cambronero2026abstain
+Warning--empty doi in chen2025promptware
+Warning--empty doi in babok_v3
+Warning--empty doi in kogler2024reliable
+Warning--empty doi in wang2025defects4c
+Warning--empty doi in swebok_v4
+You've used 28 entries,
+            1962 wiz_defined-function locations,
+            635 strings with 10175 characters,
+and the built_in function-call counts, 11046 in all, are:
+= -- 1045
+> -- 618
+< -- 18
++ -- 227
+- -- 218
+* -- 929
+:= -- 2036
+add.period$ -- 98
+call.type$ -- 28
+change.case$ -- 242
+chr.to.int$ -- 27
+cite$ -- 37
+duplicate$ -- 386
+empty$ -- 647
+format.name$ -- 248
+if$ -- 2076
+int.to.chr$ -- 2
+int.to.str$ -- 0
+missing$ -- 16
+newline$ -- 153
+num.names$ -- 85
+pop$ -- 220
+preamble$ -- 1
+purify$ -- 249
+quote$ -- 0
+skip$ -- 274
+stack$ -- 0
+substring$ -- 492
+swap$ -- 41
+text.length$ -- 5
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 162
+warning$ -- 9
+while$ -- 70
+width$ -- 0
+write$ -- 387
+(There were 9 warnings)

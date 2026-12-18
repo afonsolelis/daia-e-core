@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proposta do DAIA-E</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e7eced);--soft:light-dark(#545b63,#a3aeb2);--rule:light-dark(#d9dde0,#26343a);--panel:light-dark(#f3f6f6,#132024);--teal:light-dark(#0b5d63,#4fb3b8);--acc:light-dark(#b8480f,#e8722f);
+--c1:light-dark(#b9860a,#e0b040);--c2:light-dark(#2f86b8,#62b4e0);--c3:light-dark(#0a7d5c,#4fc09a);--c4:light-dark(#0b5a8c,#5aa2d6);--c5:light-dark(#8a4f80,#c58fbb);
+--f1:light-dark(#faeed3,#2a2412);--f2:light-dark(#dff0f8,#12242e);--f3:light-dark(#d9f0e8,#102820);--f4:light-dark(#deecf4,#11222e);--f5:light-dark(#f5eaf2,#261a24);--fb:light-dark(#f9e9dd,#2a1a10)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;line-height:1.15;margin:0}
+h1{font-size:clamp(28px,3.6vw,40px);max-width:32ch;margin-bottom:16px}
+h2{font-size:clamp(24px,3vw,32px);margin-bottom:12px}
+h3{font-size:20px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:72ch}
+a{color:var(--teal)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+section{padding:44px 0;border-top:1px solid var(--rule)}
+.lede{color:var(--soft)}
+.note{font-size:13px;color:var(--soft)}
+.scroll{overflow-x:auto}
+.top{background:var(--teal);color:#fff;font-size:13px}
+.top .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;padding-block:10px}
+:root[data-theme=dark] .top,footer{color:#fff}
+.hero{padding:40px 0 36px}
+.nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--rule);z-index:5}
+.nav .scroll{display:flex;gap:4px;white-space:nowrap;padding-block:6px}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:10px 12px;border-radius:4px}
+.nav a:hover,.nav a:focus-visible{background:var(--panel)}
+figure{margin:0}
+.fig1{background:#fff;border:1px solid var(--rule);border-radius:6px;padding:16px}
+.fig1 img{display:block;width:100%;min-width:760px;height:auto}
+figcaption{font-size:14px;color:var(--soft);margin-top:10px;max-width:90ch}
+figcaption b{color:var(--ink);font-weight:600}
+.read{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:28px}
+.read div{border-top:3px solid var(--teal);padding-top:12px}
+.read p{font-size:15px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin-top:20px}
+.two>div{background:var(--panel);border-radius:6px;padding:20px 20px 10px}
+.two>div.main{border-left:4px solid var(--acc)}
+.two p{font-size:15px}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:820px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;font-size:13px;color:var(--soft)}
+td.sp{font-weight:600;white-space:nowrap;border-left:4px solid var(--rule)}
+tr.s1 td.sp{border-left-color:var(--c1)}tr.s2 td.sp{border-left-color:var(--c2)}tr.s3 td.sp{border-left-color:var(--c3)}tr.s4 td.sp{border-left-color:var(--c4)}tr.s5 td.sp{border-left-color:var(--c5)}
+details.orig{margin-top:18px}details.orig summary{cursor:pointer;font-size:14px;color:var(--teal);font-weight:500;min-height:32px}
+#fluxo-svg{display:block;width:100%;min-width:900px;height:auto}
+#fluxo-svg text{font-family:Inter,system-ui,sans-serif;fill:var(--ink);font-size:12px}
+#fluxo-svg .row{fill:var(--soft);font-style:italic;font-size:12px}
+#fluxo-svg .fb{font-size:12px;font-weight:600}
+#fluxo-svg .fs{font-size:11px;fill:var(--soft)}
+#fluxo-svg .spn{font-size:16px;font-weight:600}
+#fluxo-svg .spt{font-size:13px}
+#fluxo-svg .bt{font-size:13px;font-weight:600}
+#fluxo-svg .dec{font-size:11px;fill:var(--acc);font-weight:600}
+#fluxo-svg .cy{fill:var(--acc);font-size:12px;font-weight:600}
+#fluxo-svg rect{stroke-width:1.4}
+#fluxo-svg .card{stroke-width:2}
+#fluxo-svg .k1{fill:var(--f1);stroke:var(--c1)}#fluxo-svg .k2{fill:var(--f2);stroke:var(--c2)}#fluxo-svg .k3{fill:var(--f3);stroke:var(--c3)}#fluxo-svg .k4{fill:var(--f4);stroke:var(--c4)}#fluxo-svg .k5{fill:var(--f5);stroke:var(--c5)}
+#fluxo-svg .s1{stroke:var(--c1)}#fluxo-svg .s2{stroke:var(--c2)}#fluxo-svg .s3{stroke:var(--c3)}#fluxo-svg .s4{stroke:var(--c4)}#fluxo-svg .s5{stroke:var(--c5)}
+#fluxo-svg .head{fill:var(--bg);stroke:none}
+#fluxo-svg .lb,#fluxo-svg .cyc{fill:var(--fb);stroke:var(--acc)}
+#fluxo-svg .fw{stroke:var(--soft);stroke-width:1.6;fill:none}
+#fluxo-svg .sup{stroke:var(--soft);stroke-width:1.3;fill:none;stroke-dasharray:5 4}
+#fluxo-svg .hd{stroke:var(--acc);stroke-width:1.6;fill:none}
+#fluxo-svg .back{stroke:var(--acc);stroke-width:2.4;fill:none}
+#fluxo-svg .mask{fill:var(--bg);stroke:none}
+#ciclos-svg{display:block;width:100%;min-width:820px;height:auto}
+#ciclos-svg text{font-family:Inter,system-ui,sans-serif;fill:var(--ink)}
+#ciclos-svg .sub{fill:var(--soft);font-size:12px}
+#ciclos-svg .lab{font-size:15px;font-weight:600}
+#ciclos-svg .spn{font-size:14px;font-weight:600}
+#ciclos-svg .spt{font-size:12px}
+#ciclos-svg .bl{font-size:11px;fill:var(--acc);font-weight:600}
+#ciclos-svg .fw{stroke:var(--soft);stroke-width:1.6;fill:none}
+#ciclos-svg .back{stroke:var(--acc);stroke-width:2;fill:none}
+#ciclos-svg .carry{font-size:12px;fill:var(--acc)}
+#ciclos-svg .b1{fill:var(--f1);stroke:var(--c1)}#ciclos-svg .b2{fill:var(--f2);stroke:var(--c2)}#ciclos-svg .b3{fill:var(--f3);stroke:var(--c3)}#ciclos-svg .b4{fill:var(--f4);stroke:var(--c4)}#ciclos-svg .b5{fill:var(--f5);stroke:var(--c5)}
+#ciclos-svg rect{stroke-width:1.4}
+#ciclos-svg .k rect{stroke-dasharray:5 4}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:26px}
+.three div{border-top:3px solid var(--teal);padding-top:12px}
+.three p{font-size:15px}
+ul.lim{margin:0;padding-left:18px;max-width:80ch}
+ul.lim li{margin-bottom:10px}
+ol.refs{font-size:14px;padding-left:18px;max-width:90ch}
+ol.refs li{margin-bottom:8px}
+footer{background:var(--teal);font-size:13px;padding:22px 0}
+@media(max-width:900px){.nav{position:static}.read{grid-template-columns:repeat(2,minmax(0,1fr))}.two,.three{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.read{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="wrap"><span>DAIA-E · proposta de pesquisa</span><span>Versão de 18/12/2026</span></div></div>
+
+<header class="hero"><div class="wrap">
+<h1>Proposta do DAIA-E: sprints com linhas de base para entregar uma prova de conceito e evoluí-la por ciclos de incremento</h1>
+<p class="lede">O DAIA-E organiza o desenvolvimento de software assistido por IA generativa em cinco sprints, cada uma apoiada em um corpo de conhecimento e encerrada por uma linha de base (baseline) que depende de decisão humana registrada. A primeira passagem pelas cinco sprints entrega uma prova de conceito. Cada incremento de entrega posterior percorre novamente a sequência da SP1 à SP5, tendo como ponto de partida as linhas de base já aprovadas.</p>
+</div></header>
+
+<nav class="nav" aria-label="Seções"><div class="wrap scroll">
+<a href="#fluxo">Fluxo do método</a><a href="#delimitacao">Delimitação</a><a href="#primeiro-ciclo">Primeiro ciclo</a><a href="#incrementos">Ciclos de incremento</a><a href="#evidencia">Evidência e limitações</a><a href="#referencias">Referências</a>
+</div></nav>
+
+<section id="fluxo"><div class="wrap">
+<h2>Fluxo do método</h2>
+<p class="lede">A Figura 1 é o elemento central da proposta. Ela revisa o fluxo apresentado no resumo expandido do Seminário de Práticas e Inovação Educacional 2026 e descreve um ciclo de desenvolvimento completo, da SP1 à entrega e ao retorno à SP1.</p>
+<figure>
+<div class="scroll"><svg id="fluxo-svg" viewBox="0 0 1270 600" role="img" aria-label="Fluxo revisto do método DAIA-E. Cinco colunas representam as sprints SP1 Negócio, SP2 Requisitos, SP3 Especificação técnica, SP4 Implementação e SP5 Validação, cada uma com o fundamento que a sustenta. Cada sprint leva, por decisão humana, a uma linha de base. Abaixo, o ciclo QAW, ATAM e reavaliação liga as linhas de base 2, 3 e 4. A linha de base 5 leva à entrega do ciclo, que é a prova de conceito no ciclo 1 e um incremento nos seguintes. Da entrega parte o retorno aos insumos do novo ciclo e à SP1. Na base, uma faixa indica a assistência transversal da IA generativa."></svg></div>
+<figcaption><b>Figura 1.</b> Fluxo do método DAIA-E, versão revista. Em relação à versão do seminário, o fundamento passa a integrar o cartão de cada sprint, a entrega do ciclo e o retorno à SP1 tornam-se explícitos (setas em laranja) e a assistência da IA generativa é representada como camada de apoio. As setas tracejadas indicam sustentação metodológica. Fonte: elaborado a partir da Figura 1 do resumo expandido do seminário.</figcaption>
+</figure>
+<details class="orig"><summary>Versão apresentada no seminário</summary>
+<figure>
+<div class="fig1 scroll"><imgsrc="../img/daia-e-fluxo.png" width="2379" height="1312" alt="Fluxo do método DAIA-E. No topo, uma faixa indica a assistência transversal da IA generativa. Abaixo, três linhas com cinco colunas: os fundamentos (BABOK; SWEBOK e ISO/IEC 25010:2023; SEBoK, SWEBOK, ISO/IEC/IEEE 42010:2022 e RM-ODP; SWEBOK; SEBoK), as sprints de execução SP1 Negócio, SP2 Requisitos, SP3 Especificação técnica, SP4 Implementação e SP5 Validação, e as linhas de base 1 a 5, cada uma alcançada por decisão humana. Na parte inferior, o ciclo QAW, ATAM e reavaliação liga as linhas de base 2, 3 e 4."></div>
+<figcaption>Fluxo do método DAIA-E na versão original. As setas tracejadas indicam sustentação metodológica. Fonte: resumo expandido apresentado no Seminário de Práticas e Inovação Educacional 2026 (Inteli, 9 de dezembro de 2026), elaborado pelos autores.</figcaption>
+</figure>
+</details>
+<div class="read">
+<div><h3>Fundamentos</h3><p>Cada sprint apoia-se em um corpo de conhecimento. O BABOK sustenta a SP1, o SWEBOK e a ISO/IEC 25010:2023 sustentam a SP2, o SEBoK, o SWEBOK, a ISO/IEC/IEEE 42010:2022 e o RM-ODP sustentam a SP3, o SWEBOK sustenta a SP4 e o SEBoK sustenta a SP5.</p></div>
+<div><h3>Execução</h3><p>As sprints são unidades de delimitação de escopo, e não de duração. Cada uma define a questão em exame e o conjunto de artefatos que precisa estar estável antes da questão seguinte.</p></div>
+<div><h3>Evidência controlada</h3><p>Cada sprint termina em uma linha de base, que só se encerra mediante decisão humana registrada. A ordem das sprints torna-se verificável porque o avanço depende das linhas de base, e não de prazos.</p></div>
+<div><h3>Avaliação arquitetural</h3><p>O QAW ocorre após a linha de base 2, o ATAM analisa a arquitetura candidata antes da linha de base 3 e a reavaliação confronta, durante a SP4, as decisões planejadas com a evidência medida.</p></div>
+</div>
+</div></section>
+
+<section id="delimitacao"><div class="wrap">
+<h2>Delimitação da proposta</h2>
+<p>O nome do método, Desenvolvimento Assistido por Inteligência Artificial Orientado por Especificação, e o título do resumo do seminário, "Especificação antes da geração", podem sugerir que a contribuição consiste em empregar a IA para especificar software. A leitura da Figura 1 indica outra delimitação. A estrutura do método está nas cinco sprints, nos fundamentos que as sustentam, nas linhas de base e no retorno da entrega à SP1. A IA generativa aparece na faixa inferior, como assistência transversal a todas as sprints.</p>
+<div class="two">
+<div class="main"><h3>Objeto da proposta</h3><p>O objeto é o arcabouço de sprints. Ele compreende a sequência da SP1 à SP5, o corpo de conhecimento que sustenta cada sprint, a linha de base que a encerra por decisão humana e o ciclo de avaliação arquitetural entre as sprints 2 e 4. A primeira passagem por essa sequência entrega uma prova de conceito, e cada incremento de entrega repete a sequência.</p></div>
+<div><h3>Papel da IA generativa</h3><p>A IA generativa pode assistir à produção de qualquer artefato, em qualquer sprint: estrutura artefatos, deriva e verifica rastreabilidade, propõe alternativas, gera código e sintetiza evidências. O método não a restringe à especificação nem a alguma etapa em particular. A restrição recai sobre o encerramento das linhas de base, que nunca ocorre sem decisão humana registrada.</p></div>
+</div>
+<p style="margin-top:20px">A especificação mantém uma função definida nesse arcabouço. Quando o código é gerado na SP4, uma especificação decidida por pessoas na SP3 já restringe a geração e define os critérios pelos quais o resultado será verificado. Ela é, portanto, um dos artefatos que o arcabouço produz e controla, e não o objeto ao qual a proposta se limita.</p>
+</div></section>
+
+<section id="primeiro-ciclo"><div class="wrap">
+<h2>Primeiro ciclo: da SP1 à SP5 até a prova de conceito</h2>
+<p class="lede">O primeiro ciclo percorre as cinco sprints da Figura 1 uma vez. Seu resultado é uma prova de conceito acompanhada de cinco linhas de base, que registram o negócio aprovado, os requisitos aprovados, a especificação aprovada, o produto verificado e o resultado validado.</p>
+<div class="scroll"><table>
+<thead><tr><th>Sprint</th><th>Escopo</th><th>Fundamento</th><th>Artefatos</th><th>Linha de base</th></tr></thead>
+<tbody>
+<tr class="s1"><td class="sp">SP1 Negócio</td><td>Modelagem do negócio que justifica o sistema</td><td>BABOK, com decomposição funcional em IDEF0</td><td>Problema, partes interessadas e hipótese de valor</td><td>1. Negócio aprovado</td></tr>
+<tr class="s2"><td class="sp">SP2 Requisitos</td><td>Formulação dos requisitos e das metas de qualidade</td><td>SWEBOK e ISO/IEC 25010:2023</td><td>Requisitos funcionais, requisitos não funcionais e cenários mensuráveis de qualidade</td><td>2. Requisitos aprovados</td></tr>
+<tr class="s3"><td class="sp">SP3 Especificação técnica</td><td>Definição da estrutura e dos contratos antes da implementação</td><td>SEBoK e SWEBOK, ISO/IEC/IEEE 42010:2022 e RM-ODP</td><td>Arquitetura, ADR, contratos, infraestrutura e testes vermelhos</td><td>3. Especificação aprovada</td></tr>
+<tr class="s4"><td class="sp">SP4 Implementação</td><td>Construção do produto em conformidade com a especificação</td><td>SWEBOK (construção, testes e gerência da qualidade)</td><td>Geração guiada, verificação e refinamento do código</td><td>4. Produto verificado</td></tr>
+<tr class="s5"><td class="sp">SP5 Validação</td><td>Exame do resultado em relação à hipótese de valor</td><td>SEBoK (verificação e validação do sistema)</td><td>Demonstração, métricas, evidências e limitações</td><td>5. Resultado validado</td></tr>
+</tbody>
+</table></div>
+<p class="note" style="margin-top:12px">Conteúdo extraído da Figura 1 e do desenho do método descrito no resumo do seminário. Os testes vermelhos são os testes escritos na SP3 para falhar enquanto o código não existe.</p>
+</div></section>
+
+<section id="incrementos"><div class="wrap">
+<h2>Ciclos de incremento: retorno da SP5 à SP1 a cada entrega</h2>
+<p class="lede">O método não se encerra na prova de conceito. O fechamento da linha de base 5 inicia um novo ciclo de desenvolvimento, que retorna à SP1 e percorre outra vez as cinco sprints para produzir o incremento de entrega seguinte.</p>
+<figure>
+<div class="scroll">
+<svg id="ciclos-svg" viewBox="0 0 1000 452" role="img" aria-label="Três ciclos de desenvolvimento em sequência. O ciclo 1 percorre SP1 a SP5 e entrega a prova de conceito. Da linha de base 5 parte uma seta de retorno para a SP1 do ciclo 2, que entrega o primeiro incremento. O mesmo retorno liga o ciclo 2 aos ciclos seguintes.">
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--soft)"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--acc)"/></marker>
+</defs>
+
+<g>
+<text class="lab" x="0" y="42">Ciclo 1</text><text class="sub" x="0" y="60">prova de conceito</text>
+<rect class="b1" x="180" y="18" width="136" height="56" rx="5"/><text class="spn" x="248" y="42" text-anchor="middle">SP1</text><text class="spt" x="248" y="60" text-anchor="middle">Negócio</text>
+<rect class="b2" x="346" y="18" width="136" height="56" rx="5"/><text class="spn" x="414" y="42" text-anchor="middle">SP2</text><text class="spt" x="414" y="60" text-anchor="middle">Requisitos</text>
+<rect class="b3" x="512" y="18" width="136" height="56" rx="5"/><text class="spn" x="580" y="42" text-anchor="middle">SP3</text><text class="spt" x="580" y="60" text-anchor="middle">Especificação técnica</text>
+<rect class="b4" x="678" y="18" width="136" height="56" rx="5"/><text class="spn" x="746" y="42" text-anchor="middle">SP4</text><text class="spt" x="746" y="60" text-anchor="middle">Implementação</text>
+<rect class="b5" x="844" y="18" width="136" height="56" rx="5"/><text class="spn" x="912" y="42" text-anchor="middle">SP5</text><text class="spt" x="912" y="60" text-anchor="middle">Validação</text>
+<path class="fw" d="M316,46H344" marker-end="url(#ah)"/><path class="fw" d="M482,46H510" marker-end="url(#ah)"/><path class="fw" d="M648,46H676" marker-end="url(#ah)"/><path class="fw" d="M814,46H842" marker-end="url(#ah)"/>
+<text class="bl" x="331" y="34" text-anchor="middle">LB1</text><text class="bl" x="497" y="34" text-anchor="middle">LB2</text><text class="bl" x="663" y="34" text-anchor="middle">LB3</text><text class="bl" x="829" y="34" text-anchor="middle">LB4</text>
+</g>
+<path class="back" d="M912,74V112H248V160" marker-end="url(#ahb)"/>
+<text class="bl" x="922" y="98">LB5</text>
+<text class="carry" x="580" y="104" text-anchor="middle">veredito da hipótese, dívida declarada, limitações e retorno dos usuários</text>
+
+<g transform="translate(0,146)">
+<text class="lab" x="0" y="42">Ciclo 2</text><text class="sub" x="0" y="60">1º incremento de entrega</text>
+<rect class="b1" x="180" y="18" width="136" height="56" rx="5"/><text class="spn" x="248" y="42" text-anchor="middle">SP1</text><text class="spt" x="248" y="60" text-anchor="middle">Negócio</text>
+<rect class="b2" x="346" y="18" width="136" height="56" rx="5"/><text class="spn" x="414" y="42" text-anchor="middle">SP2</text><text class="spt" x="414" y="60" text-anchor="middle">Requisitos</text>
+<rect class="b3" x="512" y="18" width="136" height="56" rx="5"/><text class="spn" x="580" y="42" text-anchor="middle">SP3</text><text class="spt" x="580" y="60" text-anchor="middle">Especificação técnica</text>
+<rect class="b4" x="678" y="18" width="136" height="56" rx="5"/><text class="spn" x="746" y="42" text-anchor="middle">SP4</text><text class="spt" x="746" y="60" text-anchor="middle">Implementação</text>
+<rect class="b5" x="844" y="18" width="136" height="56" rx="5"/><text class="spn" x="912" y="42" text-anchor="middle">SP5</text><text class="spt" x="912" y="60" text-anchor="middle">Validação</text>
+<path class="fw" d="M316,46H344" marker-end="url(#ah)"/><path class="fw" d="M482,46H510" marker-end="url(#ah)"/><path class="fw" d="M648,46H676" marker-end="url(#ah)"/><path class="fw" d="M814,46H842" marker-end="url(#ah)"/>
+<text class="bl" x="331" y="34" text-anchor="middle">LB1</text><text class="bl" x="497" y="34" text-anchor="middle">LB2</text><text class="bl" x="663" y="34" text-anchor="middle">LB3</text><text class="bl" x="829" y="34" text-anchor="middle">LB4</text>
+</g>
+<path class="back" d="M912,220V258H248V306" marker-end="url(#ahb)"/>
+<text class="bl" x="922" y="244">LB5</text>
+<text class="carry" x="580" y="250" text-anchor="middle">registros da linha de base 5 do ciclo 2, com as linhas de base assinadas como estado inicial</text>
+
+<g class="k" transform="translate(0,292)">
+<text class="lab" x="0" y="42">Ciclo k</text><text class="sub" x="0" y="60">incrementos seguintes</text>
+<rect class="b1" x="180" y="18" width="136" height="56" rx="5"/><text class="spn" x="248" y="42" text-anchor="middle">SP1</text><text class="spt" x="248" y="60" text-anchor="middle">Negócio</text>
+<rect class="b2" x="346" y="18" width="136" height="56" rx="5"/><text class="spn" x="414" y="42" text-anchor="middle">SP2</text><text class="spt" x="414" y="60" text-anchor="middle">Requisitos</text>
+<rect class="b3" x="512" y="18" width="136" height="56" rx="5"/><text class="spn" x="580" y="42" text-anchor="middle">SP3</text><text class="spt" x="580" y="60" text-anchor="middle">Especificação técnica</text>
+<rect class="b4" x="678" y="18" width="136" height="56" rx="5"/><text class="spn" x="746" y="42" text-anchor="middle">SP4</text><text class="spt" x="746" y="60" text-anchor="middle">Implementação</text>
+<rect class="b5" x="844" y="18" width="136" height="56" rx="5"/><text class="spn" x="912" y="42" text-anchor="middle">SP5</text><text class="spt" x="912" y="60" text-anchor="middle">Validação</text>
+<path class="fw" d="M316,46H344" marker-end="url(#ah)"/><path class="fw" d="M482,46H510" marker-end="url(#ah)"/><path class="fw" d="M648,46H676" marker-end="url(#ah)"/><path class="fw" d="M814,46H842" marker-end="url(#ah)"/>
+<text class="bl" x="331" y="34" text-anchor="middle">LB1</text><text class="bl" x="497" y="34" text-anchor="middle">LB2</text><text class="bl" x="663" y="34" text-anchor="middle">LB3</text><text class="bl" x="829" y="34" text-anchor="middle">LB4</text>
+</g>
+<path class="back" d="M912,366V404H248" stroke-dasharray="5 4" marker-end="url(#ahb)"/>
+<text class="bl" x="922" y="390">LB5</text>
+<text class="carry" x="580" y="424" text-anchor="middle">o retorno à SP1 repete-se a cada incremento de entrega</text>
+</svg>
+</div>
+<figcaption><b>Figura 2.</b> Ciclos de desenvolvimento do DAIA-E. Cada linha repete a sequência de execução da Figura 1. LB1 a LB5 são as linhas de base, encerradas por decisão humana registrada. As setas em laranja representam o retorno da linha de base 5 à SP1 do ciclo seguinte. Fonte: elaborado a partir da descrição dos ciclos iterativos no manuscrito do DAIA-E.</figcaption>
+</figure>
+
+<div class="three">
+<div><h3>Registros que passam ao ciclo seguinte</h3><p>A linha de base 5 registra o veredito sobre a hipótese, as limitações remanescentes e a dívida aceita na assinatura. Depois que a entrega entra em uso, soma-se a esses registros o retorno de seus usuários. O conjunto serve de insumo à análise de negócio da SP1 do ciclo seguinte, na qual pode confirmar os direcionadores vigentes, revisá-los ou originar novos.</p></div>
+<div><h3>Estado inicial de cada ciclo</h3><p>As linhas de base assinadas no ciclo k constituem o estado inicial do ciclo k+1. O novo ciclo altera, portanto, um modelo já aprovado, e toda alteração passa novamente pelas cinco linhas de base e por suas decisões humanas.</p></div>
+<div><h3>Custo dos ciclos posteriores</h3><p>Como cada ciclo parte de um modelo aprovado, os ciclos posteriores não precisam refazer todas as análises. O impacto de uma alteração é rastreado pelo modelo, e a avaliação arquitetural é reaberta apenas para os cenários de qualidade que a alteração afeta.</p></div>
+</div>
+
+<h3 style="margin-top:32px">Dois ciclos distintos</h3>
+<p>O método contém dois ciclos, que respondem a questões diferentes. O ciclo de avaliação arquitetural (QAW, ATAM e reavaliação) é interno a um ciclo de desenvolvimento e examina a estrutura do sistema entre a SP2 e a SP4, como mostra a parte inferior da Figura 1. O ciclo de desenvolvimento da Figura 2 é externo e examina o próprio problema, isto é, se os direcionadores e a hipótese que justificaram o sistema continuam válidos.</p>
+</div></section>
+
+<section id="evidencia"><div class="wrap">
+<h2>Evidência disponível e limitações</h2>
+<ul class="lim">
+<li>O estudo de caso apresentado no seminário cobre um único ciclo de desenvolvimento. A base resultante, de 2.332 linhas em 18 módulos, passou nos 61 testes unitários escritos antes da implementação. Esse resultado constitui evidência preliminar de viabilidade do primeiro ciclo e não autoriza inferir superioridade sobre outras abordagens.</li>
+<li>O retorno da SP5 à SP1 está descrito no método, mas ainda não foi observado em um segundo ciclo. As afirmações da seção anterior sobre os ciclos de incremento descrevem o desenho proposto e dependem de verificação empírica.</li>
+<li>O caso envolveu um único sistema, um único modelo de linguagem e um único pesquisador, sem condição de controle. A análise por cenários não foi conduzida em oficina com as partes interessadas.</li>
+<li>O estudo de posicionamento bibliográfico (<a href="../revisao-bibliografica/posicionamento.html">posicionamento.html</a>) não identificou, nas consultas ao OpenAlex, trabalhos que combinem processo, decisão humana, arquitetura e requisitos com IA generativa. Uma consulta sem resultados não demonstra a inexistência de trabalhos, e a confirmação dessa lacuna depende da triagem do corpus.</li>
+</ul>
+</div></section>
+
+<section id="referencias"><div class="wrap">
+<h2>Referências</h2>
+<ol class="refs">
+<li>Barbacci, M. R. et al. (2003). Quality attribute workshops (QAWs) (3rd ed., CMU/SEI-2003-TR-016). Software Engineering Institute, Carnegie Mellon University.</li>
+<li>BKCASE Editorial Board. (2024). The guide to the Systems Engineering Body of Knowledge (SEBoK). Stevens Institute of Technology.</li>
+<li>International Institute of Business Analysis. (2015). A guide to the Business Analysis Body of Knowledge (BABOK Guide) (Version 3.0).</li>
+<li>International Organization for Standardization. (2023). Systems and software Quality Requirements and Evaluation (SQuaRE): Product quality model (ISO/IEC 25010:2023).</li>
+<li>Kazman, R., Klein, M., &amp; Clements, P. (2000). ATAM: Method for architecture evaluation (CMU/SEI-2000-TR-004). Software Engineering Institute, Carnegie Mellon University.</li>
+<li>Washizaki, H. (Ed.). (2024). Guide to the Software Engineering Body of Knowledge (SWEBOK Guide) (Version 4.0). IEEE Computer Society.</li>
+</ol>
+</div></section>
+
+<footer><div class="wrap">Proposta do DAIA-E · Figura 1 reproduzida do resumo expandido do Seminário de Práticas e Inovação Educacional 2026 · descrição dos ciclos conforme o manuscrito em Template_JISA_2023 no repositório daia-e-core</div></footer>
+
+<script>
+{
+/* Figura 1: fluxo revisto do método */
+const X=i=>160+i*222, W=200, C=i=>X(i)+W/2;
+const T=(x,y,s,c='',a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}"${c?` class="${c}"`:''}>${s}</text>`;
+const S=[
+ ['BABOK','análise de negócio · IDEF0','SP1','Negócio',['problema, partes interessadas','e hipótese de valor'],'Linha de base 1','negócio aprovado'],
+ ['SWEBOK','ISO/IEC 25010:2023','SP2','Requisitos',['RF, RNF e cenários','mensuráveis de qualidade'],'Linha de base 2','requisitos aprovados'],
+ ['SEBoK e SWEBOK','ISO/IEC/IEEE 42010:2022 · RM-ODP','SP3','Especificação técnica',['arquitetura, ADR, contratos,','infraestrutura e testes vermelhos'],'Linha de base 3','especificação aprovada'],
+ ['SWEBOK','construção, testes e qualidade','SP4','Implementação',['geração guiada, verificação','e refinamento'],'Linha de base 4','produto verificado'],
+ ['SEBoK','verificação e validação','SP5','Validação',['demonstração, métricas,','evidências e limitações'],'Linha de base 5','resultado validado']];
+const D=[
+ ['cyc','Insumos do novo ciclo',['veredito, dívida, limitações','e retorno dos usuários']],
+ ['k2','QAW',['cenários priorizados','e árvore de utilidade']],
+ ['k3','ATAM',['riscos, sensibilidades','e compromissos']],
+ ['k4','Reavaliação',['planejado confrontado','com evidência medida']],
+ ['cyc','Entrega do ciclo',['prova de conceito no ciclo 1,','incremento nos seguintes']]];
+let h=`<defs>
+<marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--soft)"/></marker>
+<marker id="fb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--acc)"/></marker>
+</defs>`;
+h+=T(120,46,'fundamento','row','end')+T(120,124,'execução','row','end')+T(120,256,'evidência','row','end')+T(120,272,'controlada','row','end')+T(120,381,'avaliação','row','end')+T(120,397,'e ciclo','row','end')+T(120,556,'apoio','row','end');
+S.forEach((s,i)=>{const x=X(i),c=C(i),k=i+1;
+ h+=`<rect class="card k${k}" x="${x}" y="20" width="${W}" height="150" rx="6"/>`;
+ h+=`<path class="head" d="M${x+1.5},62V26a4.5,4.5 0 0 1 4.5,-4.5H${x+W-6}a4.5,4.5 0 0 1 4.5,4.5V62z"/>`;
+ h+=`<path class="sup s${k}" d="M${x},62H${x+W}"/>`;
+ h+=T(c,39,s[0],'fb')+T(c,54,s[1],'fs');
+ h+=T(c,88,s[2],'spn')+T(c,107,s[3],'spt');
+ h+=`<path class="s${k}" d="M${x+14},118H${x+W-14}" stroke-width="1" fill="none" opacity=".6"/>`;
+ h+=T(c,137,s[4][0])+T(c,153,s[4][1]);
+ if(i<4)h+=`<path class="fw" d="M${x+W},95H${X(i+1)-2}" marker-end="url(#fa)"/>`;
+ h+=`<path class="hd" d="M${c},170V232" marker-end="url(#fb)"/><rect class="mask" x="${c-50}" y="192" width="100" height="16"/>`+T(c,204,'decisão humana','dec');
+ h+=`<rect class="lb" x="${x}" y="234" width="${W}" height="56" rx="6"/>`+T(c,258,s[5],'bt')+T(c,276,s[6]);
+});
+D.forEach((d,i)=>{const x=X(i),c=C(i);
+ h+=`<rect class="${d[0]}" x="${x}" y="350" width="${W}" height="70" rx="6"/>`+T(c,373,d[1],'bt')+T(c,392,d[2][0])+T(c,408,d[2][1]);
+});
+/* ciclo de avaliação arquitetural */
+h+=`<path class="fw" d="M${C(1)},290V348" marker-end="url(#fa)"/>`;
+h+=`<path class="fw" d="M${X(1)+W},385H${X(2)-2}" marker-end="url(#fa)"/><path class="fw" d="M${X(2)+W},385H${X(3)-2}" marker-end="url(#fa)"/>`;
+h+=`<path class="fw" d="M${C(3)},350V292" marker-end="url(#fa)"/>`;
+h+=`<path class="sup" d="M${C(2)},350V292" marker-end="url(#fa)"/>`;
+h+=`<path class="sup" d="M${C(3)},420V446H${C(2)}V422" marker-end="url(#fa)"/>`+T((C(2)+C(3))/2,461,'riscos e decisões revistos','fs');
+/* entrega e retorno à SP1 */
+h+=`<path class="back" d="M${C(4)},290V348" marker-end="url(#fb)"/>`;
+h+=`<path class="back" d="M${C(4)},420V492H${C(0)}V422" marker-end="url(#fb)"/>`;
+h+=`<rect class="mask" x="${C(2)-190}" y="482" width="380" height="20"/>`+T(C(2),497,'novo ciclo de desenvolvimento, a cada incremento de entrega','cy');
+h+=`<path class="back" d="M${X(0)},385H136V95H${X(0)-2}" marker-end="url(#fb)"/>`;
+/* camada de apoio */
+h+=`<rect class="k5" x="${X(0)}" y="528" width="${X(4)+W-X(0)}" height="56" rx="6" stroke-dasharray="6 4"/>`;
+h+=T((X(0)+X(4)+W)/2,551,'Assistência transversal da IA generativa','bt')+T((X(0)+X(4)+W)/2,570,'estrutura artefatos · deriva e verifica rastreabilidade · propõe alternativas · gera código · sintetiza evidências · não encerra linhas de base');
+document.getElementById('fluxo-svg').innerHTML=h;
+}
+</script>
+</body>
+</html>

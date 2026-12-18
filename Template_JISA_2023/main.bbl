@@ -1,0 +1,194 @@
+\begin{thebibliography}{}
+
+\bibitem[Arakaki {\em et~al}., 2026]{Arakaki2026DigitalTwinPBL}
+Arakaki, R., da~Silva, L.~A., and Brand{\~a}o, A. C.~L. (2026).
+\newblock A digital twin architecture for cybernetic event processing for an
+  academic project-based learning (pbl) environment.
+\newblock In {\em 2026 International Conference on Artificial Intelligence,
+  Computer, Data Sciences and Applications (ACDSA)}, pages 1--6, Boracay
+  Island, Philippines. IEEE.
+\newblock Conference dates: 5--7 February 2026. DOI:
+  10.1109/ACDSA67686.2026.11468018.
+
+\bibitem[Barbacci {\em et~al}., 2003]{barbacci2003qaw}
+Barbacci, M.~R., Ellison, R., Lattanze, A.~J., Stafford, J.~A., Weinstock,
+  C.~B., and Wood, W.~G. (2003).
+\newblock Quality attribute workshops ({QAWs}), third edition.
+\newblock Technical Report CMU/SEI-2003-TR-016, Software Engineering Institute,
+  Carnegie Mellon University, Pittsburgh, PA.
+
+\bibitem[Bass {\em et~al}., 2021]{bass2021architecture}
+Bass, L., Clements, P., and Kazman, R. (2021).
+\newblock {\em Software Architecture in Practice}.
+\newblock Addison-Wesley, Boston, MA, 4 edition.
+
+\bibitem[Beck {\em et~al}., 2001]{beck2001manifesto}
+Beck, K., Beedle, M., van Bennekum, A., Cockburn, A., Cunningham, W., Fowler,
+  M., Grenning, J., Highsmith, J., Hunt, A., Jeffries, R., Kern, J., Marick,
+  B., Martin, R.~C., Mellor, S., Schwaber, K., Sutherland, J., and Thomas, D.
+  (2001).
+\newblock Manifesto for agile software development.
+\newblock \url{https://agilemanifesto.org}.
+
+\bibitem[Bird {\em et~al}., 2023]{bird2023taking}
+Bird, C., Ford, D., Zimmermann, T., Forsgren, N., Kalliamvakou, E., Lowdermilk,
+  T., and Gazit, I. (2023).
+\newblock Taking flight with copilot: Early results and lessons learned.
+\newblock {\em Communications of the ACM}, 66(6):56--62. DOI: 10.1145/3589996.
+
+\bibitem[{BKCASE Editorial Board}, 2024]{sebok}
+{BKCASE Editorial Board} (2024).
+\newblock {\em The Guide to the Systems Engineering Body of Knowledge (SEBoK)}.
+\newblock Stevens Institute of Technology; INCOSE; IEEE Systems Council,
+  Hoboken, NJ.
+\newblock Available at: www.sebokwiki.org.
+
+\bibitem[{BMad Code}, 2025]{bmad2025}
+{BMad Code} (2025).
+\newblock {BMad Method}: Agile {AI}-driven development.
+\newblock \url{https://github.com/bmadcode/BMAD-METHOD}.
+\newblock MIT License.
+
+\bibitem[Brand{\~a}o, 2026]{daiae2026}
+Brand{\~a}o, A. C.~L. (2026).
+\newblock {DAIA-E} core, version 0.2.0.
+\newblock \url{https://github.com/afonsolelis/daia-e-core}.
+\newblock MIT License.
+
+\bibitem[Brand{\~a}o {\em et~al}., 2026a]{brandao2026softwarex}
+Brand{\~a}o, A. C.~L., Arakaki, R., Gon{\c{c}}alves, M. L. d.~A., and Silva, L.
+  A.~d. (2026a).
+\newblock {PBLRepositoryMetrics}: {SCM}-grounded conformance evaluation for
+  {PBL} digital twins.
+\newblock {\em SoftwareX}.
+\newblock In press.
+
+\bibitem[Brand{\~a}o {\em et~al}., 2026b]{brandao2026methodsx}
+Brand{\~a}o, A. C.~L., Arakaki, R., and Silva, L. A.~d. (2026b).
+\newblock An {RM-ODP} method to model {PBL} digital twins for supporting
+  closed-loop supervision.
+\newblock {\em MethodsX}.
+\newblock In press.
+
+\bibitem[Cambronero {\em et~al}., 2026]{cambronero2026abstain}
+Cambronero, J., Tufano, M., Shi, S., Wei, R., Uy, G., Cheng, R., Liu, C.-J.,
+  Pan, S., Chandra, S., and Rondon, P. (2026).
+\newblock Abstain and validate: A dual-llm policy for reducing noise in agentic
+  program repair.
+\newblock In {\em Proceedings of the 48th IEEE/ACM International Conference on
+  Software Engineering: Software Engineering in Practice (ICSE-SEIP 2026)}.
+  IEEE/ACM.
+\newblock To appear. Preprint: arXiv:2510.03217.
+
+\bibitem[Chen {\em et~al}., 2026]{chen2025promptware}
+Chen, Z., Wang, C., Sun, W., Liu, X., Zhang, J.~M., and Liu, Y. (2026).
+\newblock Promptware engineering: Software engineering for prompt-enabled
+  systems.
+\newblock {\em ACM Transactions on Software Engineering and Methodology}.
+\newblock Accepted, to appear. Preprint: arXiv:2503.02400.
+
+\bibitem[{Dell'Acqua} {\em et~al}., 2023]{dellacqua2023jagged}
+{Dell'Acqua}, F., {McFowland III}, E., Mollick, E.~R., Lifshitz-Assaf, H.,
+  Kellogg, K., Rajendran, S., Krayer, L., Candelon, F., and Lakhani, K.~R.
+  (2023).
+\newblock Navigating the jagged technological frontier: Field experimental
+  evidence of the effects of ai on knowledge worker productivity and quality.
+\newblock Technical Report 24-013, Harvard Business School.
+
+\bibitem[{GitHub}, 2025]{speckit2025}
+{GitHub} (2025).
+\newblock Spec kit: Toolkit for spec-driven development.
+\newblock \url{https://github.com/github/spec-kit}.
+
+\bibitem[{International Institute of Business Analysis}, 2015]{babok_v3}
+{International Institute of Business Analysis} (2015).
+\newblock {\em A Guide to the Business Analysis Body of Knowledge (BABOK
+  Guide), Version 3.0}.
+\newblock International Institute of Business Analysis, Toronto, Canada.
+
+\bibitem[{International Organization for Standardization}, 1998]{iso10746_1998}
+{International Organization for Standardization} (1998).
+\newblock {\em ISO/IEC 10746-1:1998 Information technology --- Open Distributed
+  Processing --- Reference Model: Overview}.
+\newblock International Organization for Standardization, Geneva, Switzerland.
+
+\bibitem[{International Organization for Standardization}, 2022]{iso42010_2022}
+{International Organization for Standardization} (2022).
+\newblock {\em ISO/IEC/IEEE 42010:2022 Software, systems and enterprise ---
+  Architecture description}.
+\newblock International Organization for Standardization, Geneva, Switzerland.
+
+\bibitem[{International Organization for Standardization}, 2023]{iso25010_2023}
+{International Organization for Standardization} (2023).
+\newblock {\em ISO/IEC 25010:2023 Systems and software engineering --- Systems
+  and software Quality Requirements and Evaluation (SQuaRE) --- Product quality
+  model}.
+\newblock International Organization for Standardization, Geneva, Switzerland.
+
+\bibitem[Kazman {\em et~al}., 2000]{kazman2000atam}
+Kazman, R., Klein, M., and Clements, P. (2000).
+\newblock {ATAM}: Method for architecture evaluation.
+\newblock Technical Report CMU/SEI-2000-TR-004, Software Engineering Institute,
+  Carnegie Mellon University, Pittsburgh, PA.
+
+\bibitem[Kogler {\em et~al}., 2024]{kogler2024reliable}
+Kogler, P., Falkner, A., and Sperl, S. (2024).
+\newblock Reliable generation of formal specifications using large language
+  models.
+\newblock In {\em Software Engineering 2024 --- Companion Proceedings (Workshop
+  GENSE)}, pages 141--153. Gesellschaft f{\"u}r Informatik.
+
+\bibitem[Liang {\em et~al}., 2024]{liang2024gpt4}
+Liang, J.~T., Badea, C., Bird, C., DeLine, R., Ford, D., Forsgren, N., and
+  Zimmermann, T. (2024).
+\newblock Can gpt-4 replicate empirical software engineering research?
+\newblock {\em Proceedings of the ACM on Software Engineering},
+  1(FSE):1330--1353. DOI: 10.1145/3660767.
+
+\bibitem[{National Institute of Standards and Technology}, 1993]{fips183_idef0}
+{National Institute of Standards and Technology} (1993).
+\newblock {\em Integration Definition for Function Modeling ({IDEF0})}.
+\newblock National Institute of Standards and Technology, Gaithersburg, MD.
+
+\bibitem[Nygard, 2011]{nygard2011adr}
+Nygard, M. (2011).
+\newblock Documenting architecture decisions.
+\newblock
+  \url{https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions}.
+
+\bibitem[Sun and Staron, 2026]{sun2026literate}
+Sun, S. and Staron, M. (2026).
+\newblock Literate programming with llms? --- a study on rosetta code and
+  codenet.
+\newblock {\em IEEE Transactions on Software Engineering}, 52(2):468--487. DOI:
+  10.1109/TSE.2025.3629828.
+
+\bibitem[{SynkraAI}, 2026]{aiox2026}
+{SynkraAI} (2026).
+\newblock {AIOX} core, version 5.4.1.
+\newblock \url{https://github.com/SynkraAI/aiox-core}.
+\newblock MIT License.
+
+\bibitem[Valente {\em et~al}., 2025]{valente2025inteli}
+Valente, J.~A., Bittencourt, I.~I., Santoro, F.~M., Garcia, M., Isotani, S.,
+  Garcia, A., and Habimorad, M. (2025).
+\newblock O ensino superior de computa{\c{c}}{\~a}o baseado em projetos: o
+  inteli no caminho da inova{\c{c}}{\~a}o.
+\newblock {\em Revista Brasileira de Inform{\'a}tica na Educa{\c{c}}{\~a}o},
+  33:605--642. DOI: 10.5753/rbie.2025.4320.
+
+\bibitem[Wang {\em et~al}., 2025]{wang2025defects4c}
+Wang, J., Xie, X., Hu, Q., Liu, S., Yu, J., Kong, J., and Li, Y. (2025).
+\newblock Defects4c: Benchmarking large language model repair capability with
+  c/c++ bugs.
+\newblock In {\em Proceedings of the 40th IEEE/ACM International Conference on
+  Automated Software Engineering (ASE 2025)}. IEEE.
+
+\bibitem[Washizaki, 2024]{swebok_v4}
+Washizaki, H., editor (2024).
+\newblock {\em Guide to the Software Engineering Body of Knowledge (SWEBOK
+  Guide), Version 4.0}.
+\newblock IEEE Computer Society.
+\newblock Available at: www.swebok.org.
+
+\end{thebibliography}
